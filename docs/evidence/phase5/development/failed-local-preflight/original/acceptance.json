@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "phase": 5,
+  "status": "failed",
+  "release_accepted": false,
+  "development": false,
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "source_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "source_clean_at_start": true,
+  "started_utc": "2026-12-01T19:58:26.744984+00:00",
+  "commands": [
+    {
+      "label": "dependencies-before",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/verify_submodules.py",
+        "--require-checkout"
+      ],
+      "exit_code": 1,
+      "stdout": "logs/01-dependencies-before.stdout.txt",
+      "stderr": "logs/01-dependencies-before.stderr.txt"
+    }
+  ],
+  "repeat_identity_checks": [],
+  "synthetic": true,
+  "calibrated_alev4": false,
+  "native_matlab_executed": false,
+  "error": "dependencies-before failed with exit 1; see /workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance/logs/01-dependencies-before.stdout.txt and /workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance/logs/01-dependencies-before.stderr.txt",
+  "finished_utc": "2026-12-01T19:58:26.816546+00:00"
+}

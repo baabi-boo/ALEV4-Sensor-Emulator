@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "retention_of_failed_local_preflight",
+  "retained_at_utc": "2026-12-01T20:05:10.773665+00:00",
+  "original_output_root": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance",
+  "original_receipt_path": "original/acceptance.json",
+  "original_files_unchanged": true,
+  "original_file_count": 3,
+  "original_total_bytes": 1276,
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "source_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "execution_started_utc": "2026-12-01T19:58:26.744984+00:00",
+  "execution_finished_utc": "2026-12-01T19:58:26.816546+00:00",
+  "receipt_status": "failed",
+  "receipt_release_accepted": false,
+  "receipt_development_flag": false,
+  "receipt_source_clean_at_start": true,
+  "executed_command_count": 1,
+  "failed_command_label": "dependencies-before",
+  "failed_command_exit_code": 1,
+  "failure_stderr": "FAIL: Checkout origin differs from the declared dependency: third_party/isetcam.",
+  "python_unit_test_suite_executed": false,
+  "native_numerical_gate_executed": false,
+  "repeat_checks_executed": 0,
+  "final_dependency_gate_executed": false,
+  "final_source_cleanliness_recorded": false,
+  "final_execution_file_inventory_recorded": false,
+  "retention_time_dependency_metadata": [
+    {
+      "path": "third_party/isetcam",
+      "head": "3e0253421752eb72f2d1353327dffd0d433abdaf",
+      "origin": "https://github.com/ISET/isetcam.git"
+    },
+    {
+      "path": "third_party/isethdrsensor",
+      "head": "ee2dacceb456516de3ecefadd72955154cf3cabe",
+      "origin": "https://github.com/ISET/isethdrsensor.git"
+    }
+  ],
+  "notes": [
+    "This separate retention record is not an original runner receipt and is not release acceptance.",
+    "The only executed command was the Python dependency verifier; no Python unit-test suite or native numerical suite ran in this attempt.",
+    "The original failed receipt contains neither ending source-cleanliness evidence nor a final execution file inventory. The inventory below was generated at retention time.",
+    "The coordinator corrected shared-clone origin URLs to the declared canonical URLs without changing pinned commits, then began a separate attempt in outputs/phase5-acceptance-f58da76.",
+    "Retention-time dependency URLs and HEADs were read directly after the correction; they do not rewrite the failed preflight result.",
+    "The unavailable earlier e539c0f output tree was not reconstructed."
+  ],
+  "retained_original_files": [
+    {
+      "source_relative_path": "acceptance.json",
+      "retained_relative_path": "original/acceptance.json",
+      "bytes": 1195,
+      "sha256": "46c5676e1dac887ade85b2a89bc2ea861f7bf8efcab304f056dde37068d74b91"
+    },
+    {
+      "source_relative_path": "logs/01-dependencies-before.stderr.txt",
+      "retained_relative_path": "original/logs/01-dependencies-before.stderr.txt",
+      "bytes": 81,
+      "sha256": "d62b5d96a4f33acf1b0c4286403cdd0efeff30c488c84c43588f5e286d3ad028"
+    },
+    {
+      "source_relative_path": "logs/01-dependencies-before.stdout.txt",
+      "retained_relative_path": "original/logs/01-dependencies-before.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

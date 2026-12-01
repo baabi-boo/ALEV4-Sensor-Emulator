@@ -1,0 +1,1380 @@
+{
+  "schema_version": "1.0",
+  "audit_kind": "exact_committed_source_preservation",
+  "audit_status": "completed",
+  "delegate": 81,
+  "base": {
+    "commit": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+    "tree": "59d9ed0b98f6b2f27de414ef28af8cfa3668af60"
+  },
+  "candidate": {
+    "commit": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+    "tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a"
+  },
+  "method": [
+    "git ls-tree -r -z for both exact commits",
+    "Compare every pre-existing path mode, object type and object SHA",
+    "git cat-file blob for changed-file classification and bounded content review",
+    "Inspect new ZIP bytes without extracting files"
+  ],
+  "scope_exclusions": [
+    "No working-tree cleanliness inference",
+    "No numerical suites or artifact semantic replay",
+    "No live CI observation",
+    "No native MATLAB execution",
+    "No comprehensive security or licensing audit"
+  ],
+  "counts": {
+    "base_entries": 497,
+    "candidate_entries": 643,
+    "identical_preexisting_entries": 491,
+    "modified_preexisting_entries": 6,
+    "deleted_preexisting_entries": 0,
+    "new_entries": 146,
+    "preserved_matlab_files": 98,
+    "preserved_prior_python_files": 23,
+    "preserved_prior_workflow_files": 5
+  },
+  "modified_preexisting": [
+    {
+      "path": "AGENTS.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "6250ab2bd79cf3718eefc34f4fef153120e90c5b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "5373a161fb5bed56ca2c0726261c26628aa5e084"
+      }
+    },
+    {
+      "path": "README.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "6805b6c3c25fc10adf2c3f80df16da1376c2f1bd"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "4386f51d9569ebb1510edf52cbb71819fa035423"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "9a7da3ed756434d191c8797af18bb61b2bc649b5"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "471056043867ffc469f208e136818a4a1b76595b"
+      }
+    },
+    {
+      "path": "docs/PHASE5_PLAN.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "d320c37d21fb6abadd6d1e5dedbe09520ab95135"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "4858d3b93507c84492899c9c5a6fb05d6024f3df"
+      }
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "56e8771161fc71c927f5813c1292082ab8888187"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "7699c91716de2227246ea5917fde7dfd354873d1"
+      }
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "base": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "1614d4d01bfbecbf3281940201afdd57fd54544d"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "git_object_sha": "68f97d953c27c42ad5fac0fef8c5c25038387355"
+      }
+    }
+  ],
+  "deleted_preexisting": [],
+  "preserved_file_sets": {
+    "matlab_package": {
+      "count": 52,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "matlab/+alev4/alexa35Geometry.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "dbc6bc9f02c63a925cbd2e21127c2c641beb6032"
+        },
+        {
+          "path": "matlab/+alev4/applyDualGainNoise.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "05a9f32a8842d4bd2708e89c0cdee0143a8a5b57"
+        },
+        {
+          "path": "matlab/+alev4/applyNoise.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a4b2f8a6b0d0bf73335ac98b57dee07f80731168"
+        },
+        {
+          "path": "matlab/+alev4/applyOpticalPsf.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d74a305b63ce0524e88ae9d37b4afcb912ba3534"
+        },
+        {
+          "path": "matlab/+alev4/bindSensorGeometry.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "aa7da48914a40bf093c99ec1cd1ec31d8a8a1f6c"
+        },
+        {
+          "path": "matlab/+alev4/bundlePathExists.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "850eee41e59b5bc2917d194fc9dcb8ace447e4a4"
+        },
+        {
+          "path": "matlab/+alev4/cfaMap.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "29049eb9b504a60b1473359d776137890c0d0c76"
+        },
+        {
+          "path": "matlab/+alev4/createBaselineSensor.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "123202ce5cb5a2339c1604e1be8b24645cd2b3e2"
+        },
+        {
+          "path": "matlab/+alev4/createDualGainSensor.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a77ae785d59c3d4b51aadd0f8520efc72cbfd686"
+        },
+        {
+          "path": "matlab/+alev4/createFixture.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "82f10ae73cc367dad0b085a576470bf1b04c5c6e"
+        },
+        {
+          "path": "matlab/+alev4/createOpticalPsf.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "345088c37c496337a548b598e6bd3477750d396b"
+        },
+        {
+          "path": "matlab/+alev4/createSensorGeometry.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5b9438ee764e51ab2e97817d9387ba5fe03bf8f6"
+        },
+        {
+          "path": "matlab/+alev4/createSpatialGrid.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ff94e1d0661c6da8c874198fb04b51a5585e3ceb"
+        },
+        {
+          "path": "matlab/+alev4/createStructuredNoise.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "44417b3bbef23b42b9fb37ed2808be12a8ec79af"
+        },
+        {
+          "path": "matlab/+alev4/decodeBundleJson.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "87c85e1e5e1ea55add00099b2f2bea12f3c2b7e9"
+        },
+        {
+          "path": "matlab/+alev4/encodeBundleJson.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "fb3826ab69765911f5ebf677a6fdc6bd2b16e128"
+        },
+        {
+          "path": "matlab/+alev4/energyToPhotons.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "73b8d2b228e2f1e195ea4b2d421a3a53a566beaf"
+        },
+        {
+          "path": "matlab/+alev4/exportDualGainBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "6aa35a3a54b34965c7bb6d399b24e283ea8aacc8"
+        },
+        {
+          "path": "matlab/+alev4/exportSpatialBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1c4efea2779688b194ad48e0523db875d1486273"
+        },
+        {
+          "path": "matlab/+alev4/exportStructuredBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1577d792a0719cec28d0fb2fca82b3a7f2ecc1f7"
+        },
+        {
+          "path": "matlab/+alev4/exportSyntheticRaw.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "7cb3701ee95669379cf946b38fe2f9153631ee7d"
+        },
+        {
+          "path": "matlab/+alev4/integrateExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8dbc07dc417877cefd95934afccde82c2a6fab5d"
+        },
+        {
+          "path": "matlab/+alev4/isetBaseline.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "7776ebc3b53c0d76bd561702b0e1a6a5a4264fb6"
+        },
+        {
+          "path": "matlab/+alev4/isetPointGrid.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ec9706303b0246c832c91083cce872f59dc2295b"
+        },
+        {
+          "path": "matlab/+alev4/isetSpatialFixture.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d6f452c6c3c0d4b3767f5592c4f6e993042d30f4"
+        },
+        {
+          "path": "matlab/+alev4/mergeDualGain.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e34ab3002985e2fd63dce1bf598cfa17e3ab1f43"
+        },
+        {
+          "path": "matlab/+alev4/opticalMtf.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "caadf613cc793db8c5aab93975cf494eedb7c1ec"
+        },
+        {
+          "path": "matlab/+alev4/phase4Fixtures.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2c37da144453f5d333b1f0c4ee3668fa596b2721"
+        },
+        {
+          "path": "matlab/+alev4/readDualGainBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "48323b40d5784c0278b5170e08da7960814b8aa4"
+        },
+        {
+          "path": "matlab/+alev4/readSpatialBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1fd1720c26e912c3936ef9398af8cb66963deec5"
+        },
+        {
+          "path": "matlab/+alev4/readStructuredBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "df3eb94fbefd9bf5fcde26ac848ed4b98b3884f8"
+        },
+        {
+          "path": "matlab/+alev4/readSyntheticRaw.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "3d3643d0d9f903d2e7d7dea53b4d4bc98ea94344"
+        },
+        {
+          "path": "matlab/+alev4/resampleSensorIrradiance.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5d3ff363e58d61c557e839a44b03ea62813fdcb8"
+        },
+        {
+          "path": "matlab/+alev4/samplePoisson.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "13388d63251e18e62c2e77b2595752e379359823"
+        },
+        {
+          "path": "matlab/+alev4/sensorGrid.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "50d297869612c013bb7ec3ad26612394ca4e544d"
+        },
+        {
+          "path": "matlab/+alev4/simulateDualGainExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f9389ce1cd227d8598e217941c480a2ddaf8ffe7"
+        },
+        {
+          "path": "matlab/+alev4/simulateExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "7fec53a33678a866f5eac16bff6ff77c41aa0838"
+        },
+        {
+          "path": "matlab/+alev4/simulateNoiseSequence.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "38763d27b5c56f4ef2ca2efedd608739013d7b69"
+        },
+        {
+          "path": "matlab/+alev4/simulateSpatialExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f33a021857742a31c079a006f50cd8cadb32bf68"
+        },
+        {
+          "path": "matlab/+alev4/simulateStructuredExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "01475def849a042fa70a4302c3cc2178edf06415"
+        },
+        {
+          "path": "matlab/+alev4/simulateStructuredSpatialExposure.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "104f6681dba98def84775e6e3b6c0a8675659615"
+        },
+        {
+          "path": "matlab/+alev4/sourceProvenance.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e86f77648fd68f24ac25786238ccc72cf645798b"
+        },
+        {
+          "path": "matlab/+alev4/spatialBundleUtil.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "3d0e0e9f707b25300dd2eb6e4ce104c86e6d9c0a"
+        },
+        {
+          "path": "matlab/+alev4/spatialDecodeJson.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d975daf2efb87519ae82f81f3453fd3a92066c43"
+        },
+        {
+          "path": "matlab/+alev4/spatialValidateResult.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0d4aa42d30fd2b9a2ce5484499eedd482c76428c"
+        },
+        {
+          "path": "matlab/+alev4/structuredBundleUtil.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "388e941674ae1c09a42fbaf26cbe6bf7097d6da4"
+        },
+        {
+          "path": "matlab/+alev4/structuredNoiseMaps.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "6720d4144788a242465d5218b7fbb3fb6cb5cf92"
+        },
+        {
+          "path": "matlab/+alev4/structuredNoiseSeed.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2e0f7f698963c4a1aa19c4ccadf0d543ad93c92a"
+        },
+        {
+          "path": "matlab/+alev4/structuredNumericSamples.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "734d1a8d9fbb43d762f6e4fcaa7a67b6e50bca79"
+        },
+        {
+          "path": "matlab/+alev4/structuredValidateResult.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ad403c12638ef9069e10b59fc2c29b5a80f9d9e1"
+        },
+        {
+          "path": "matlab/+alev4/validateBundleBase.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4634fea4636b9f0f57ac6b6c3a787bae2f6e6666"
+        },
+        {
+          "path": "matlab/+alev4/validateSpatialIrradiance.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e48f285e0450758818e04692a278c8c71396c1df"
+        }
+      ]
+    },
+    "matlab_tests": {
+      "count": 37,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "matlab/tests/test_config_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "6c8780c2c40ac7d1396f2a8255189b20ead5589c"
+        },
+        {
+          "path": "matlab/tests/test_demo_contract.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "861e3a66d55590d3d76ce85e897e9ee682ab865d"
+        },
+        {
+          "path": "matlab/tests/test_fixture_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2411260b38e9507436f2d0bd0923de5254ba46af"
+        },
+        {
+          "path": "matlab/tests/test_input_representation.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "b3ef9a508fc61dbdcdbaa40de5ea62d1b505237b"
+        },
+        {
+          "path": "matlab/tests/test_iset_integration.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "b490989799f3fe486b010929b8347b639db95f76"
+        },
+        {
+          "path": "matlab/tests/test_numerical_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "99e9067f004010eb340b248787884b7fc1c4216b"
+        },
+        {
+          "path": "matlab/tests/test_phase1_core.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1c1d4694573c2692a3d6d10bd3eaa0843d2d4a6c"
+        },
+        {
+          "path": "matlab/tests/test_phase2_config.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "da28cf23cb851099c3d6f0a00e877b627dbea4da"
+        },
+        {
+          "path": "matlab/tests/test_phase2_core.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "3b6e35eefe53f6b5e3c4592ae8836d91030481e8"
+        },
+        {
+          "path": "matlab/tests/test_phase2_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8672ac7073c8001bc544b57e1c41d325da7107d6"
+        },
+        {
+          "path": "matlab/tests/test_phase2_noise.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d6374adc31e805574f7ae5e4d2676533a6468b44"
+        },
+        {
+          "path": "matlab/tests/test_phase2_numerical_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "eb63f2dfc6f9709f09bf8f4b821f936137c65594"
+        },
+        {
+          "path": "matlab/tests/test_phase2_raw.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "be4952b9aac8688d1609b4cb98bc9f74ef2b021e"
+        },
+        {
+          "path": "matlab/tests/test_phase2_spectral.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e07f168a99b192f7d8a0064c69ee2d2d641c3738"
+        },
+        {
+          "path": "matlab/tests/test_phase3_artifacts.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "382f9f0109e65539206a1510b64c2dacef57b690"
+        },
+        {
+          "path": "matlab/tests/test_phase3_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "17531c353298a085b6456812a2a899a575cc2df3"
+        },
+        {
+          "path": "matlab/tests/test_phase3_geometry.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "60961107c0c5854b888fcdc23651006e852a2233"
+        },
+        {
+          "path": "matlab/tests/test_phase3_geometry_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0cba41522941d7182751cae5036f1db850b791c7"
+        },
+        {
+          "path": "matlab/tests/test_phase3_integration.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "3d72b11585f5e417685dc10c6f6b6cd3d9e3d475"
+        },
+        {
+          "path": "matlab/tests/test_phase3_iset.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0a2c1a6b9587588b4158f2ad7a2c445f4f4c5738"
+        },
+        {
+          "path": "matlab/tests/test_phase3_numerical_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "eb5847559c966dfc66567efb63e179d3c78c6cc5"
+        },
+        {
+          "path": "matlab/tests/test_phase3_optics.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f89139cec903323cb81f645473fd7974cad992ac"
+        },
+        {
+          "path": "matlab/tests/test_phase3_sampling.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0a5c640d15c110786ef38834c588d691716ba545"
+        },
+        {
+          "path": "matlab/tests/test_phase3_staging_ownership.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "b1326e6e2ae4c48d69d1f85f07aaba8dd91bb5ed"
+        },
+        {
+          "path": "matlab/tests/test_phase4_artifacts.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8f9108711baed3c423d43401959e74423ead8c5f"
+        },
+        {
+          "path": "matlab/tests/test_phase4_config.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0f1a8e323f41a79a2b09de4e22d001064d90a696"
+        },
+        {
+          "path": "matlab/tests/test_phase4_core.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "b0fb4f4615e979a332716268bddc3d3d2ef45c7d"
+        },
+        {
+          "path": "matlab/tests/test_phase4_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5a2dbbeda0fdd47c42c48adaff30ae3de43a1ecd"
+        },
+        {
+          "path": "matlab/tests/test_phase4_noise.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8a3c7f3747b5b0e178ad79f4a6e4014f28a8cdbe"
+        },
+        {
+          "path": "matlab/tests/test_phase4_numerical_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1fdf543a89f34a7e9e3039d35d95d254b191b582"
+        },
+        {
+          "path": "matlab/tests/test_phase4_rng.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "32fcf79999c00f8df7d4c802ba3a22282ded7c60"
+        },
+        {
+          "path": "matlab/tests/test_phase4_sequence.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "61915b6b02ccec6b3c12ebea10d48da464673832"
+        },
+        {
+          "path": "matlab/tests/test_phase4_spatial.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "92b82eacb311c5f35f5d1c01734cf790a127c2af"
+        },
+        {
+          "path": "matlab/tests/test_poisson_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "de2f0a8984bf0135d074f98ee7627c893f942180"
+        },
+        {
+          "path": "matlab/tests/test_provenance.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "529d907926b37fa8256aa7d70a9b74ff5dd29f15"
+        },
+        {
+          "path": "matlab/tests/test_raw_io.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d606099c84be6ec180524448051c73a9043a0123"
+        },
+        {
+          "path": "matlab/tests/test_spectral_properties.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "93f8bcef598289db5a1c8886ce15e6a5c997e4e1"
+        }
+      ]
+    },
+    "matlab_top_level": {
+      "count": 5,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "matlab/run_phase1_tests.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ef91ea9c74c1d806690bc6b6cc534c79d47add79"
+        },
+        {
+          "path": "matlab/run_phase2_tests.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a4261a64631e5abd58ddb8182ab111861516c893"
+        },
+        {
+          "path": "matlab/run_phase3_tests.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "81e9ec9f6fa05229c7de8c4857d4bac5021d9eb3"
+        },
+        {
+          "path": "matlab/run_phase4_tests.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "571808b2b72da4597f9308a7a646d9b4394e6b87"
+        },
+        {
+          "path": "matlab/setup_project.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "172fedf27e037d703f8cf79d68b97395c25f3e3a"
+        }
+      ]
+    },
+    "python_top_level": {
+      "count": 11,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "scripts/run_phase3_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "9e48e820c05fb3fcd0ea1208a6217ef4152991e9"
+        },
+        {
+          "path": "scripts/run_phase4_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "c2f118caf8bf4c3f8f38de8aa28269cbaa9a90f9"
+        },
+        {
+          "path": "scripts/test_phase2_runner_failure.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1fee10ac20023826031e940d71a89d0001010b9f"
+        },
+        {
+          "path": "scripts/test_phase3_runner_failure.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "23bba2a39e0ad415911edf688409f68c0d30d4ad"
+        },
+        {
+          "path": "scripts/test_phase4_runner_failure.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ed94bf86d6a7efd9be9f4507e7e301d601ff6358"
+        },
+        {
+          "path": "scripts/test_runner_failure.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2ccd5fc78af17cd4e13cb4e0f2b824ac25679d06"
+        },
+        {
+          "path": "scripts/verify_phase1_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "fda16dbf143258d366b77f08bee284a6ba4d1d78"
+        },
+        {
+          "path": "scripts/verify_phase2_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "c1509afaf5186c8ade3c4c8e869f9b359f3333a3"
+        },
+        {
+          "path": "scripts/verify_phase3_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0cdb8669e7effd63be36cba9fe2696bc0c5f9a03"
+        },
+        {
+          "path": "scripts/verify_phase4_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "352054c12d8c8c3ea1910751bb2e3c794b30165a"
+        },
+        {
+          "path": "scripts/verify_submodules.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e7940f1ec0c6dd7a40b5d5ae681ed33daaaf3367"
+        }
+      ]
+    },
+    "python_tests_and_support": {
+      "count": 12,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "scripts/tests/phase2_fixture_support.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8750471a54fff7fc9bc2d8fad6a7bc9a005888fe"
+        },
+        {
+          "path": "scripts/tests/phase3_fixture_support.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "c19a503fa335cc69c216f4930ed4426d6c490366"
+        },
+        {
+          "path": "scripts/tests/phase4_fixture_support.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "bc55c42dd1d5d0d09dbc5370657251178cc89d3b"
+        },
+        {
+          "path": "scripts/tests/test_phase3_acceptance_runner.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1dc094703808d50454d52fa2497f9602f88ea8e7"
+        },
+        {
+          "path": "scripts/tests/test_phase4_acceptance_runner.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "46386b13882c8025c2a31cf34c4984a2a9ca07bb"
+        },
+        {
+          "path": "scripts/tests/test_phase4_demo_contract.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1afaf467adcfe0c71bfc77ced0e2aafd63329fe6"
+        },
+        {
+          "path": "scripts/tests/test_phase4_numerical_report.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "70bf50273211cc5791e30787cc11b5dd05196fa1"
+        },
+        {
+          "path": "scripts/tests/test_verify_phase1_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "36f5c8236a5b1d26f813aad4342e408230246793"
+        },
+        {
+          "path": "scripts/tests/test_verify_phase2_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1d5a8f607b136a57dd6e4737eabb753697a4a25e"
+        },
+        {
+          "path": "scripts/tests/test_verify_phase3_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d0b7325a4de568ddafdfdcdfb7fa3059bcb8b284"
+        },
+        {
+          "path": "scripts/tests/test_verify_phase4_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4eee0bc3c19fd4747ee2b90800178545d98a79a9"
+        },
+        {
+          "path": "scripts/tests/test_verify_submodules.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "7d8c77ac0557065f53211fc27b1561454594fb9c"
+        }
+      ]
+    },
+    "earlier_workflows": {
+      "count": 5,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": ".github/workflows/phase1-tests.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a07f6003b3a223edc8f9174410d0aed213011fc3"
+        },
+        {
+          "path": ".github/workflows/phase2-tests.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "14cf5ad98dfff192e3a9448a2edf5682875e9831"
+        },
+        {
+          "path": ".github/workflows/phase3-tests.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "9c0ae63979b3268514fd1c5c07ed872a7ad2204c"
+        },
+        {
+          "path": ".github/workflows/phase4-tests.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "468196270974d9c6da06ab9fb327c79d852b55f8"
+        },
+        {
+          "path": ".github/workflows/repository-integrity.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "6746d939305d51e76b065b85df8be58bcdcb5ede"
+        }
+      ]
+    },
+    "gitmodules": {
+      "count": 1,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": ".gitmodules",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a6f218eb03c5c432774a68cac30c5ec931c02f95"
+        }
+      ]
+    },
+    "matlab_examples": {
+      "count": 4,
+      "all_identical": true,
+      "entries": [
+        {
+          "path": "matlab/examples/phase1_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4701b9d4d71349ea26239e3d8b62e9f7eb8a3dbb"
+        },
+        {
+          "path": "matlab/examples/phase2_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "eee936086dab12824efd17bb2530b4342afbc913"
+        },
+        {
+          "path": "matlab/examples/phase3_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1685206ae86082a5a3bbebd78510e248fec699af"
+        },
+        {
+          "path": "matlab/examples/phase4_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "069b5387989cfdb66d97db840031dbdf6a463c51"
+        }
+      ]
+    }
+  },
+  "dependency_gitlinks": [
+    {
+      "path": "third_party/isetcam",
+      "base": {
+        "mode": "160000",
+        "type": "commit",
+        "git_object_sha": "3e0253421752eb72f2d1353327dffd0d433abdaf"
+      },
+      "candidate": {
+        "mode": "160000",
+        "type": "commit",
+        "git_object_sha": "3e0253421752eb72f2d1353327dffd0d433abdaf"
+      },
+      "identical": true
+    },
+    {
+      "path": "third_party/isethdrsensor",
+      "base": {
+        "mode": "160000",
+        "type": "commit",
+        "git_object_sha": "ee2dacceb456516de3ecefadd72955154cf3cabe"
+      },
+      "candidate": {
+        "mode": "160000",
+        "type": "commit",
+        "git_object_sha": "ee2dacceb456516de3ecefadd72955154cf3cabe"
+      },
+      "identical": true
+    }
+  ],
+  "new_phase5_sets": {
+    "matlab_package": {
+      "count": 18,
+      "entries": [
+        {
+          "path": "matlab/+alev4/awg4ToACES.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "662dde849eb7b27e7ea2d9f53969cd912fb65014"
+        },
+        {
+          "path": "matlab/+alev4/awg4ToXYZ.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "69fb491725f4c42a6a3ea38cca7cc824972d2db5"
+        },
+        {
+          "path": "matlab/+alev4/cameraToAWG4.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "acf49a17ac68c06c39cc6f78914c6900cb0f8d39"
+        },
+        {
+          "path": "matlab/+alev4/colorBundleUtil.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "c9ee2b47a721fdb546ab5b7748bcfd6eecca48a1"
+        },
+        {
+          "path": "matlab/+alev4/colorNumericSamples.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "9e28536b7b27fb41912caf4e28f7f59a2054d9a1"
+        },
+        {
+          "path": "matlab/+alev4/colorSourceBinding.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "660c18d217d142be0ce187fe0a77a8a77f26d877"
+        },
+        {
+          "path": "matlab/+alev4/colorValidateResult.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5c8767ec2af38ddeaddc019b050befafaf65fe5e"
+        },
+        {
+          "path": "matlab/+alev4/createColorProfile.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f7b1282c95ec3eada253dd844ed7698785dcde51"
+        },
+        {
+          "path": "matlab/+alev4/demosaicBayerLinear.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0fe71a954dfe52fc34023c9e262e81d07b1de779"
+        },
+        {
+          "path": "matlab/+alev4/developSyntheticBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "36ceb89cee25ec104123ee21800d1cc4c7207b69"
+        },
+        {
+          "path": "matlab/+alev4/developSyntheticRaw.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4687ebf5d237570ca4b71bd449a02b7947e0c741"
+        },
+        {
+          "path": "matlab/+alev4/exportColorBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ffba6effd8f5405cdeb60f54ac0c7c37c0ba2f25"
+        },
+        {
+          "path": "matlab/+alev4/logC4Decode.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "8574a09193bf23e91550c5d33b6b8e6281f5666d"
+        },
+        {
+          "path": "matlab/+alev4/logC4Encode.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4b709d46a46d350b7c7e8297a11af7873d259bd8"
+        },
+        {
+          "path": "matlab/+alev4/normalizeSyntheticRaw.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "526f92a21eaea290513b0eb97129dc67a80c9b81"
+        },
+        {
+          "path": "matlab/+alev4/phase5Fixtures.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f545fe9138902363d74241e4d53e0c10de25e76b"
+        },
+        {
+          "path": "matlab/+alev4/readColorBundle.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "6a0b080fcfd82e700f8e6f078c862c6b8a082fee"
+        },
+        {
+          "path": "matlab/+alev4/renderColorPreview.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "eefb05a17d11e017b0f30ae66cd7725ae8305974"
+        }
+      ]
+    },
+    "matlab_test_suites": {
+      "count": 10,
+      "entries": [
+        {
+          "path": "matlab/tests/test_phase5_artifacts.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "b7d664352355ea6a679dce0b1d0a0d33735d06dc"
+        },
+        {
+          "path": "matlab/tests/test_phase5_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2189a7732a0f08eb896c39a494cd937e33e2d8b2"
+        },
+        {
+          "path": "matlab/tests/test_phase5_demosaic.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5aca9dcc3209476981213fa6c8a9f4931780e1d1"
+        },
+        {
+          "path": "matlab/tests/test_phase5_logc4.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "9d8d599a85662b970fcf2b1fdaecc0b6deb2ee09"
+        },
+        {
+          "path": "matlab/tests/test_phase5_mapping.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "e12a867897e23afedffccb198b9967f3cc7fe1a0"
+        },
+        {
+          "path": "matlab/tests/test_phase5_normalization.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "7d9d295f4f196742c305bc0171762c09cba50a84"
+        },
+        {
+          "path": "matlab/tests/test_phase5_numerical_edges.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "139078ba8954b32d41d1ecb0a99d2020f0bec33d"
+        },
+        {
+          "path": "matlab/tests/test_phase5_pipeline.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "fc6bc6f23aa1da7255cd474d112c82e0865c9d73"
+        },
+        {
+          "path": "matlab/tests/test_phase5_preview.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4c9daa14dacc58b1bce41e7281e8e39d0a0523e2"
+        },
+        {
+          "path": "matlab/tests/test_phase5_profile.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0c6a4f2f93e393d06f77b20ee9e3f2b390cfa335"
+        }
+      ]
+    },
+    "matlab_demo_and_runner": {
+      "count": 2,
+      "entries": [
+        {
+          "path": "matlab/phase5_demo.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "54671f5aed0a96807db88c675aa067c1fd1ca45d"
+        },
+        {
+          "path": "matlab/run_phase5_tests.m",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "967fcd47637cdbfb2b8b6f77e779ac6eeff3ef40"
+        }
+      ]
+    },
+    "python_top_level": {
+      "count": 5,
+      "entries": [
+        {
+          "path": "scripts/phase5_reference.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a3b4e693dfeaa7d68d6d44621f76c1ff344886bf"
+        },
+        {
+          "path": "scripts/phase5_report_contract.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4040ada0d1cc1ed0830036b4ac9c739a60948c41"
+        },
+        {
+          "path": "scripts/run_phase5_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1489a68c46f193515d884159c2d9369055557d57"
+        },
+        {
+          "path": "scripts/test_phase5_runner_failure.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "79f3ab81ecd3d6d327963db6e19658b83a5a48c3"
+        },
+        {
+          "path": "scripts/verify_phase5_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f5da562bcab89859d430687cfbc0bd7ecf04e8a0"
+        }
+      ]
+    },
+    "python_tests_and_support": {
+      "count": 10,
+      "entries": [
+        {
+          "path": "scripts/tests/phase5_fixture_support.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "10a116af7c82829fc4519752433e07e1dd20e863"
+        },
+        {
+          "path": "scripts/tests/test_phase5_acceptance_runner.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "1548e3e3146f74128185780b4bc3d7693e428fc6"
+        },
+        {
+          "path": "scripts/tests/test_phase5_demo_binding_policy.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "0152b1fd52b444d540ce9108eec1c0358d8367e1"
+        },
+        {
+          "path": "scripts/tests/test_phase5_demo_contract.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "5ab044a48e6a01f1a37978bb7456a7f8e39b102f"
+        },
+        {
+          "path": "scripts/tests/test_phase5_numerical_report.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "47264cd7382b2d87d0c9b4b5485bf4d333df3697"
+        },
+        {
+          "path": "scripts/tests/test_phase5_preserved_reports.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a35a2c0ba0148471134ea1b2567ad52d0651986c"
+        },
+        {
+          "path": "scripts/tests/test_phase5_reference.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "48e388d3873a8d3426d9c6e433577862155887ca"
+        },
+        {
+          "path": "scripts/tests/test_phase5_report_json.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "85be514f05b9516a3862f2c5a4856951bf2d3ad3"
+        },
+        {
+          "path": "scripts/tests/test_phase5_source_binding.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ccd30522afc52fb4cd6a0e8a5501d46408e580a8"
+        },
+        {
+          "path": "scripts/tests/test_verify_phase5_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "a915a14629b83a7d64d9669335c414ea1068db3d"
+        }
+      ]
+    },
+    "reference_fixtures": {
+      "count": 2,
+      "entries": [
+        {
+          "path": "fixtures/phase5/reference-vectors.json",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "f1c7a2bb194c817745b38d285ec470b4507df151"
+        },
+        {
+          "path": "fixtures/phase5/sources.json",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "2af79d77b29a8a148e4ac1c6e474177118c7f815"
+        }
+      ]
+    },
+    "workflow": {
+      "count": 1,
+      "entries": [
+        {
+          "path": ".github/workflows/phase5-tests.yml",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "4df182ad71a0cf36c8f61f14ea89c42d273f27ae"
+        }
+      ]
+    },
+    "runtime_recovery_development_only": {
+      "count": 4,
+      "entries": [
+        {
+          "path": "docs/development/phase5/runtime/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "825f31ab49d12de153688d892b8cc19655756671"
+        },
+        {
+          "path": "docs/development/phase5/runtime/packages.json",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "d6e19bf4dbea4f2741a44373efe953432e6718eb"
+        },
+        {
+          "path": "docs/development/phase5/runtime/release-signature.txt",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "068d8d02fe3ee0a958d8857883c91921f19333e5"
+        },
+        {
+          "path": "docs/development/phase5/runtime/restore_octave_runtime.py",
+          "mode": "100644",
+          "type": "blob",
+          "git_object_sha": "ef210fc2b9d78da2191b1c73b77e69d21e4929ad"
+        }
+      ]
+    }
+  },
+  "asset_boundary_inspection": {
+    "scope": "Changed tracked Git blobs: path, mode, UTF-8 classification, selected credential markers and executable/PDF signatures. Sole new archive: member path/type/duplicate/symlink checks and executable/PDF signatures, plus its declared entry receipt and recorded digest. Not a comprehensive security or licensing audit.",
+    "new_file_suffix_counts": {
+      ".json": 6,
+      ".m": 30,
+      ".md": 88,
+      ".py": 16,
+      ".txt": 4,
+      ".yml": 1,
+      ".zip": 1
+    },
+    "unexpected_modes": [],
+    "new_third_party_paths": [],
+    "new_private_camera_data_paths": [],
+    "credential_marker_patterns": [
+      "PEM private-key header",
+      "GitHub classic-token prefix with at least 20 token characters",
+      "GitHub fine-grained-token prefix with at least 20 token characters"
+    ],
+    "credential_marker_paths": [],
+    "executable_or_pdf_signature_paths": [],
+    "new_binary_blobs": [
+      {
+        "path": "docs/evidence/phase5/entry/entry-e0deb1c-octave-9.4.0.zip",
+        "git_blob": "c25b54165a579e69830e93b2d3e1539006ccbc7e",
+        "bytes": 1343476,
+        "sha256": "fd6c4781c130369a28eb402c3303343e6c91411d92e70930cd7e375fa6f02ea0",
+        "archive_inspection": {
+          "member_count": 402,
+          "uncompressed_bytes": 18400840,
+          "member_suffix_counts": {
+            ".bin": 48,
+            ".f64": 90,
+            ".json": 136,
+            ".pgm": 20,
+            ".raw": 62,
+            ".txt": 32,
+            ".u8": 14
+          },
+          "duplicate_names": [],
+          "unsafe_names": [],
+          "symlink_names": [],
+          "executable_or_pdf_signature_names": [],
+          "declared_entry_receipt": {
+            "phase": 4,
+            "source_revision": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+            "source_tree": "59d9ed0b98f6b2f27de414ef28af8cfa3668af60",
+            "status": "passed",
+            "release_accepted": true,
+            "development": false,
+            "synthetic": true,
+            "calibrated_alev4": false
+          }
+        },
+        "matches_entry_record_digest_and_size": true
+      }
+    ]
+  },
+  "conclusion": {
+    "all_existing_matlab_scripts_workflows_and_gitmodules_identical": true,
+    "dependency_pins_unchanged": true,
+    "only_modified_preexisting_paths_are_instructions_and_documentation": true,
+    "no_new_tracked_third_party_or_private_camera_data_paths": true,
+    "phase5_release_acceptance_established_by_this_audit": false
+  }
+}
