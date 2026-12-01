@@ -32,7 +32,7 @@ function report = test_phase5_normalization()
     testDualTruthIndependence();
     testConfigurationResolution();
     cfa_cases = testDirectGeometry();
-    testGeometryConflicts();
+    geometry_schema_rejections = testGeometryConflicts();
     testSpatialAdapters();
     testStructuredAdapters();
     testStructuredSpatialSelection();
@@ -45,7 +45,9 @@ function report = test_phase5_normalization()
     tests = repmat(struct('name', '', 'status', 'passed', 'passed', true), 1, numel(names));
     for k = 1:numel(names), tests(k).name = names{k}; end
     metrics = struct('cfa_crop_cases', cfa_cases, 'disabled_dispatch_cases', disabled_cases, ...
-        'diagnostic_rejections', rejected_diagnostics, 'maximum_scalar_merge_error_e', merge_error, ...
+        'diagnostic_rejections', rejected_diagnostics, ...
+        'geometry_schema_rejections', geometry_schema_rejections, ...
+        'maximum_scalar_merge_error_e', merge_error, ...
         'reservation_values_per_photosite', 128, 'maximum_represented_values', 1e8, ...
         'source_kinds', {{'direct', 'spatial', 'structured', 'structured_spatial'}}, ...
         'source_stages', {{'direct', 'readout'}}, 'expected_random_draws', 0);
@@ -331,14 +333,43 @@ function count = testDirectGeometry()
     % explicitly stricter requirement that both dimensions are at least two.
 end
 
-function testGeometryConflicts()
+function schema_rejections = testGeometryConflicts()
     [single, dual, geometry] = spatialFixture(); profile = colorProfile(1);
+    geometry.origin_xy_m = [-3 5];
     sources = {struct('raw_dn', ones(2, 3)), dualObservation(ones(2, 3), ones(2, 3))};
-    configs = {single, dual};
+    configs = {single, dual}; modes = {'single', 'dual'}; schema_rejections = 0;
     for k = 1:2
         source = sources{k}; source.geometry = geometry;
         actual = alev4.normalizeSyntheticRaw(source, profile, configs{k});
         assert(isequal(actual.geometry, geometry));
+        % Retained geometry is a complete record, not constructor overrides.
+        % In particular, missing origin must never replace [-3 5] with [0 0].
+        spatial = struct('schema_version', '1.0', 'readout_mode', modes{k}, ...
+            'configuration', configs{k}, 'geometry', geometry, 'readout', sources{k});
+        structured = spatial;
+        structured.format = 'ALEV4-SYNTHETIC-STRUCTURED-NOISE';
+        structured.result_kind = 'exposure';
+        structured_spatial = structured; structured_spatial.result_kind = 'spatial_exposure';
+        variants = {source, spatial, structured, structured_spatial};
+        kinds = {'direct', 'spatial', 'structured', 'structured_spatial'};
+        fields = [{'origin_xy_m'}; setdiff(fieldnames(geometry), {'origin_xy_m'})];
+        for v = 1:numel(variants)
+            complete = alev4.normalizeSyntheticRaw(variants{v}, profile, configs{k});
+            assert(isequal(complete.geometry, geometry));
+            assert(isequal(complete.electrons, actual.electrons));
+            assert(strcmp(complete.source_kind, kinds{v}));
+            for f = 1:numel(fields)
+                incomplete = variants{v};
+                incomplete.geometry = rmfield(incomplete.geometry, fields{f});
+                expectError(@() alev4.normalizeSyntheticRaw(incomplete, profile, configs{k}), ...
+                    'ALEV4:InvalidRawObservation');
+                schema_rejections = schema_rejections + 1;
+            end
+            unknown = variants{v}; unknown.geometry.guessed_origin = true;
+            expectError(@() alev4.normalizeSyntheticRaw(unknown, profile, configs{k}), ...
+                'ALEV4:InvalidRawObservation');
+            schema_rejections = schema_rejections + 1;
+        end
         wrong = geometry; wrong.pixel_pitch_m = .5; source.geometry = wrong;
         expectError(@() alev4.normalizeSyntheticRaw(source, profile, configs{k}), 'ALEV4:GeometryBindingConflict');
         wrong = geometry; wrong.active_roi = [1 2 2 3]; source.geometry = wrong;

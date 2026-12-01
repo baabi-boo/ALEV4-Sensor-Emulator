@@ -20,7 +20,7 @@ numbering. These are methodological references, not measurements of our camera.
 | ID | Exact source/version | Use and limit |
 | --- | --- | --- |
 | S6-01 | [EMVA 1288 Release 4.0 Linear][emva-linear], **16 June 2021**, §§1.2, 2, 6–9 | Linear-model assumptions; temporal/spatial statistics and calibrated spectral response. |
-| S6-02 | [EMVA 1288 Release 4.0 General][emva-general], **16 June 2021**, §§1–2, 6–10 | Characterize observable response when preprocessing or nonlinearity prevents physical-parameter identification. |
+| S6-02 | [EMVA 1288 Release 4.0 General][emva-general], **16 June 2021**, §§1–2, 6–10 | Characterize observable response when preprocessing or nonlinearity prevents physical-parameter identification, subject to temporal independence and stationary, spatially invariant noise parameters. |
 | S6-03 | [ALEXA 35 User Manual][arri-manual], **SUP 6.2.0, version 6.2, October 2026, K11816**, §§6.6, 8.5, 10, 16.2 | Temperature/settings records; ES temporal reduction, textures and pixel correction affect the observation. Recheck against the actual installed SUP. |
 | S6-04 | [ARRIRAW FAQ][arri-raw], undated mutable page, “What is ARRIRAW?”, development options and verified copies | ARRIRAW is a logarithmic Bayer representation; external processing has selectable behavior. It is not this project's synthetic RAW format. |
 | S6-05 | [REVEAL Color Science][arri-reveal], undated mutable page, “Building blocks” | Camera-native RGB, ACE4 mapping, AWG4 and LogC4 are distinct stages. No numerical native-camera calibration is supplied here. |
@@ -51,10 +51,17 @@ Use an existing authorized tool; decoder implementation is outside this phase.
 ARRIRAW logarithmic sample codes must not be treated as linear ADC DN or decoded
 with the Phase 5 scene-linear LogC4 function merely because both are logarithmic.
 
-Default to a **camera-system output characterization** under S6-02. Move to
-physical fits only after demonstrating the requisite observation and assumptions.
-Even ARRIRAW may contain early texture or correction effects [S6-03]; choosing
-a default texture or disabling ES does not establish unprocessed sensor access.
+Begin with **camera-system output characterization**. Before applying S6-02,
+Unit 6A must establish temporal noise independence between successive images
+and stationary, spatially invariant noise parameters [S6-02, §1.2, printed
+page 6]. General does not remove these applicability requirements. If persistent
+temporal correlation or history-dependent processing prevents them from being
+established, use a separately declared empirical, correlation-aware output
+protocol; do not report its estimates as EMVA-derived physical parameters.
+Move to physical fits only after demonstrating their requisite observation and
+assumptions. Even ARRIRAW may contain early texture or correction effects
+[S6-03]; choosing a default texture or disabling ES does not establish
+unprocessed sensor access.
 
 | Candidate quantity | Required evidence and what remains unidentified |
 | --- | --- |
@@ -172,8 +179,11 @@ For processed AWG4 references, compare the whole declared output pipeline instea
 Freeze training, model-selection and final held-out manifests before fitting.
 Reserve complete repeat sessions, unfit exposure levels and distinct patches/
 illuminant spectra; adjacent frames from one clip must not straddle these groups.
-Use at least three separately acquired sessions for those roles; more are needed
-if between-session precision is inadequate. Do not tune to the held-out residuals.
+Predeclare independent session replication within each role and its sample
+budget from the pilot precision/correlation results. Three sessions assigned
+one each to training, selection and held-out evaluation establish roles, not
+between-session replication or precision. Increase replication where needed
+before fitting. Do not tune to the held-out residuals.
 
 Report estimates, covariance/confounding, residual plots and 95% intervals.
 Use temporal/spatial blocks appropriate to measured correlation, not every pixel
@@ -187,6 +197,11 @@ exclusions, metrics and uncertainty propagation; insufficient precision is incon
 These are initial **project targets**, not ARRI specifications or EMVA limits.
 Freeze them before fit acquisition; changes require a new protocol and held-out
 set. Require the 95% upper uncertainty bound on each error to meet its target.
+For each median or percentile gate, predeclare the target population, weighting,
+aggregation across sessions/patches/conditions, quantile definition and a method
+for the upper uncertainty bound that accounts for measured dependence. Frame or
+pixel counts cannot substitute for independent session replication. If the
+planned data cannot support that bound, retain an inconclusive gate.
 
 | Gate | Required result on held-out data |
 | --- | --- |

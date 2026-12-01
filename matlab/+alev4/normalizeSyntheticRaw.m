@@ -22,7 +22,8 @@ function normalized = normalizeSyntheticRaw(result, profile, configuration)
 %
 %   source_kind is direct, spatial, structured, or structured_spatial;
 %   source_stage is direct for a direct observation and readout otherwise.
-%   Geometry remains [] when absent, and any supplied binding is validated.
+%   Geometry remains [] when absent. Supplied geometry must retain every
+%   existing schema field before its values and readout binding are validated.
 %   Whole represented inputs plus 128 values/photosite are bounded before
 %   sparse expansion. This pure adapter consumes no random samples.
 
@@ -77,6 +78,11 @@ function normalized = normalizeSyntheticRaw(result, profile, configuration)
             'Observed RAW must have exactly the configured image_size.');
     end
     if ~isempty(geometry)
+        if ~isequal(sort(fieldnames(geometry)), ...
+                sort(fieldnames(alev4.createSensorGeometry())))
+            error('ALEV4:InvalidRawObservation', ...
+                'Retained geometry must contain exactly the complete existing geometry schema.');
+        end
         geometry = alev4.createSensorGeometry(geometry);
         configuration = alev4.bindSensorGeometry(configuration, geometry, 'validate');
     end

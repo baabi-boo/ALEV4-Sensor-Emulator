@@ -295,6 +295,16 @@ verification recomputes each pixel, clipping/invalid/unknown count and display
 declaration from scientific color data; matching recorded hashes alone is not
 sufficient.
 
+The preview counters retain distinct populations. `invalid_pixel_count` counts
+pixels with any unusable or known-invalid source channel.
+`unknown_reconstruction_pixel_count` counts only non-invalid pixels with at
+least one unknown reconstruction channel, so those two pixel populations are
+disjoint. `low_clipped_component_count` and `high_clipped_component_count`
+count every linear display component below zero or above one after exposure
+and conversion, before clipping, transfer, quantization or invalid-color
+replacement. These component counts include pixels later replaced by the
+declared invalid color; they are not counts restricted to the visible output.
+
 The summary records schema `1.0`, phase `5`, the fixture-set identity, ordered
 frames and count `14`, runtime/provenance, source stage/readout/domain/image
 size associations, per-file hashes, export/readback flags and counters, and

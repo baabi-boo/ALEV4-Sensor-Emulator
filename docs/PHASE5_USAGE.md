@@ -257,9 +257,19 @@ rgb8 = preview.rgb;
 The default preview applies an explicit power-of-two exposure, AWG4-to-XYZ D65
 and XYZ-to-linear-sRGB matrices, hard clipping to `[0,1]`, the sRGB transfer
 curve, and nearest uint8 quantization. It records clipping, unusable/invalid
-pixels, and unknown physical state. Magenta replaces unusable or known-invalid
-pixels. Unknown physical state remains identified in metadata and is not
-silently classified as valid.
+pixels, and unknown reconstruction. Magenta replaces pixels with any unusable or
+known-invalid source channel. The counters use these exact populations:
+
+| Preview metadata field | Counted population |
+| --- | --- |
+| `invalid_pixel_count` | Pixels with any unusable or known-invalid source channel. |
+| `unknown_reconstruction_pixel_count` | Only non-invalid pixels with at least one source channel of unknown reconstruction state. |
+| `low_clipped_component_count` | All linear display components below zero after exposure/conversion and before clipping, transfer, quantization or invalid-color replacement. |
+| `high_clipped_component_count` | All linear display components above one at that same pre-clipping stage. |
+
+The two pixel populations are disjoint. Clipping counts include components of
+pixels subsequently replaced by the invalid color. Unknown reconstruction is
+never silently classified as known valid.
 
 An unmapped result requires `input_domain='camera_rgb_as_linear_srgb'` for a
 preview. That is an explicit display assumption. Exposure is limited to

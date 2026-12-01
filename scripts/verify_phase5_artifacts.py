@@ -1807,6 +1807,36 @@ def _nonzero_exit(value, label):
     return value
 
 
+def read_numerical_report_json(path):
+    """Read bounded numerical evidence without imposing a native wire schema.
+
+    Octave diagnostic metric names can exceed MATLAB's 63-character field
+    limit. Reports are consumed by the strict numerical gate below, not
+    decoded as portable typed/source structs. Preserve their exact ASCII
+    identifier spelling with a 256-character bound; artifact/source readers
+    retain their separate 63-character portability contract unchanged.
+    """
+    def pairs(items):
+        value = phase2.unique_pairs(items)
+        require(len(value) <= 256, "Numerical-report JSON object exceeds the field bound")
+        require(all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,255}", key)
+                    and key not in phase3.PORTABLE_KEYWORDS for key in value),
+                "Numerical-report keys must retain exact bounded identifier spelling")
+        return value
+
+    content = bounded(path, MAX_JSON)
+    try:
+        result = json.loads(content.decode("utf-8"), object_pairs_hook=pairs,
+            parse_float=phase3._finite_float, parse_constant=phase2.reject_constant)
+    except (UnicodeError, json.JSONDecodeError, RecursionError, ValueError) as exc:
+        if isinstance(exc, ArtifactError):
+            raise
+        raise ArtifactError("Invalid numerical-report JSON: " + Path(path).name) from exc
+    require(isinstance(result, dict), "Numerical-report JSON requires a scalar object")
+    phase3._container_depth(result)
+    return result
+
+
 def read_runner_failure_json(path):
     """Bounded strict JSON, permitting the explicitly required source paths.
 
@@ -1920,7 +1950,7 @@ def verify_outputs(root, expected_commit=None, compare_dir=None):
     validation = directory_path(root / "validation")
     report_path = validation / "phase5-validation.json"
     source, engine, groups, phase4_groups, phase3_groups, phase2_groups = \
-        check_numerical_report(read_json(report_path), expected_commit)
+        check_numerical_report(read_numerical_report_json(report_path), expected_commit)
     evidence = [report_path]
     failure_counts, failure_hashes = {}, {}
     for phase in range(1, 6):

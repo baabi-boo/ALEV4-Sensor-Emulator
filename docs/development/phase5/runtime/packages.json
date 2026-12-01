@@ -1,0 +1,82 @@
+{
+  "libcxsparse4": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/suitesparse/libcxsparse4_7.10.1+dfsg-1_amd64.deb",
+    "Package": "libcxsparse4",
+    "SHA256": "fce916ace35e2ab4a08769e01390ecdbb8d55335e20d709d99035f2cb26fa85d",
+    "Size": "92412",
+    "Version": "1:7.10.1+dfsg-1"
+  },
+  "libgraphicsmagick++-q16-12t64": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/g/graphicsmagick/libgraphicsmagick++-q16-12t64_1.4+really1.3.45+hg17696-1_amd64.deb",
+    "Package": "libgraphicsmagick++-q16-12t64",
+    "SHA256": "f75e67793deba6a6ef9a949e51559ab9517063c92393759b69b046d702991b16",
+    "Size": "118372",
+    "Version": "1.4+really1.3.45+hg17696-1"
+  },
+  "libgraphicsmagick-q16-3t64": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/g/graphicsmagick/libgraphicsmagick-q16-3t64_1.4+really1.3.45+hg17696-1_amd64.deb",
+    "Package": "libgraphicsmagick-q16-3t64",
+    "SHA256": "131af2e5834dda7cea3aec428ace948637298e3f41b56b0ba8f2cc688d69b606",
+    "Size": "1222576",
+    "Version": "1.4+really1.3.45+hg17696-1"
+  },
+  "libqrupdate1": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/q/qrupdate/libqrupdate1_1.1.5-1_amd64.deb",
+    "Package": "libqrupdate1",
+    "SHA256": "f438585d6feb537094f80be8903a203839e4583d25c3de69e0b218ee0dab3f22",
+    "Size": "39888",
+    "Version": "1.1.5-1"
+  },
+  "libspqr4": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/s/suitesparse/libspqr4_7.10.1+dfsg-1_amd64.deb",
+    "Package": "libspqr4",
+    "SHA256": "38aba4010b9a29cd5bcffaa63837e470e531dd1c0d9dd2626c8677f79bc83c27",
+    "Size": "154512",
+    "Version": "1:7.10.1+dfsg-1"
+  },
+  "octave": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/o/octave/octave_9.4.0-1_amd64.deb",
+    "Package": "octave",
+    "SHA256": "ace088de791f79e3b6ddd5d81c08434f8511dcc4435f8d3608269e4cb1dbf6c6",
+    "Size": "9739508",
+    "Version": "9.4.0-1"
+  },
+  "octave-common": {
+    "Architecture": "all",
+    "Filename": "pool/main/o/octave/octave-common_9.4.0-1_all.deb",
+    "Package": "octave-common",
+    "SHA256": "435d31a9d3dfa436dc3afd75e8aa4b5f7eb95674d1f2a02fe118a59d596a5e1d",
+    "Size": "6593112",
+    "Version": "9.4.0-1"
+  },
+  "octave-image": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/o/octave-image/octave-image_2.16.0-2_amd64.deb",
+    "Package": "octave-image",
+    "SHA256": "52a6ac958dd2fa60571a94b4ddca8559a25e2aa65dad09c6e1cd2b68f095019f",
+    "Size": "596768",
+    "Version": "2.16.0-2"
+  },
+  "octave-statistics": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/o/octave-statistics/octave-statistics_1.7.3-2_amd64.deb",
+    "Package": "octave-statistics",
+    "SHA256": "7f87c473e909104673ed40272748fc19e75a7e6b79db11c48eb963b339d1826f",
+    "Size": "141336",
+    "Version": "1.7.3-2"
+  },
+  "octave-statistics-common": {
+    "Architecture": "all",
+    "Filename": "pool/main/o/octave-statistics/octave-statistics-common_1.7.3-2_all.deb",
+    "Package": "octave-statistics-common",
+    "SHA256": "b7d07978950b55238ba7830747d4fe153035888c0b477087915708ace9b79d06",
+    "Size": "880756",
+    "Version": "1.7.3-2"
+  }
+}

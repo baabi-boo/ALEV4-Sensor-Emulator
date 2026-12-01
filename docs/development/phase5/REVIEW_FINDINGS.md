@@ -20,6 +20,10 @@ all gates after integration.
 | [a048](agent-reports/a048.md): an initial tree-read failure could leave a reserved output directory without a receipt. | The coordinator moved that source read before directory creation. A targeted injected Git failure propagated, created no output and executed no gates. This was an evidence-lifecycle issue, not a false-release path. |
 | [a050](agent-reports/a050.md): the frozen demo did not reject an extra source-backed fixture. | [a051](agent-reports/a051.md) reproduced acceptance of an internally consistent artificial 61-file demo/repeat. [a047](agent-reports/a047.md) enforced in-memory binding for the other thirteen fixtures and exactly 59 demo files. All four focused controls passed, including a real general structured-single bundle positive; the general API remains flexible. |
 | [a054](agent-reports/a054.md): public prose attributed exposure/seed history to every color bundle. | Corrected the in-memory versus copied-source history distinction and made full Open Gate rejection under Phase 5 allocation guards explicit. Historical source and acceptance claims remain unchanged. |
+| [a062](agent-reports/a062.md): the future measurement plan needed explicit EMVA General applicability and independent session replication. | [a065](agent-reports/a065.md), restored by [a073](agent-reports/a073.md), required temporal independence and stationary, spatially invariant noise before that analysis; persistent correlation requires a separately declared empirical protocol. Training/selection/held-out roles are distinct from independent session replication. The plan remains unimplemented. |
+| [a064](agent-reports/a064.md): preview counters described different populations ambiguously. | [a066](agent-reports/a066.md), restored by [a073](agent-reports/a073.md), documented disjoint invalid/unknown pixel counts and clipping counts over all display components before invalid-pixel replacement. Renderer behavior is unchanged. |
+| [a067](agent-reports/a067.md): incomplete retained geometry could acquire constructor defaults and lose coordinate identity. | [a068](agent-reports/a068.md) required the exact complete seven-field schema before canonicalization. The 19-group normalization suite passed with 64 new omission/unknown-field rejection controls before executor replacement; the author restored the exact patch afterward. Fresh aggregate execution is still required. |
+| First complete candidate: numerical report parsing applied the artifact wire format's 63-character key limit to a 64-character diagnostic. | [a069](agent-reports/a069.md) separated bounded numerical-evidence parsing from unchanged artifact/source parsing. Ten new tests and 46 combined report tests passed after restoration. [a071](agent-reports/a071.md) also shortened the producer diagnostic to 58 characters without changing assertions or frozen group names. The first aggregate remains failed. |
 
 The combined Phase 5 Python regression after the source/report/demo fixes
 passed **201 tests** under Python **3.12.14**, with no skipped tests. This is
@@ -28,6 +32,12 @@ The native Phase 5 inventory remains **149 groups across ten suites**; the
 runner-failure inventory remains **219 scenarios**. The updated native artifact
 group adds one targeted cleanup case; its complete execution belongs to the
 new aggregate receipt.
+
+An unexpected executor replacement removed temporary working outputs after the
+first failed aggregate. Saved GitHub commits preserved the implementation and
+entry archive. The [recovery record](INTERRUPTION_AND_RECOVERY.md) distinguishes
+pre-reset observations, reconstructed task reports and the fresh acceptance
+evidence still required; no lost receipt was recreated or relabeled.
 
 No review finding established a calibrated camera response, authentic RAW
 capture, measured dynamic range, or native MATLAB execution. Read the exact

@@ -502,7 +502,7 @@ function metrics=testSourceCorruption(c)
     reject(@()alev4.exportColorBundle(rich,fullfile(parent,'rich_single'),source.descriptor), ...
         'single richer diagnostic attribution','ALEV4:ColorSourceMismatch'); count=count+1;
     assert(isempty(namesOf(parent)));
-    metrics=struct('case_count',count,'repaired_hashes_still_require_original_and_projection_validation',true);
+    metrics=struct('case_count',count,'repaired_hashes_require_original_and_projection_validation',true);
 end
 
 function metrics=testSourceDescriptors(c)

@@ -196,10 +196,25 @@ Exposure precedes AWG4-to-XYZ D65 and the S5-06 XYZ-to-linear-sRGB matrix.
 Camera-as-sRGB uses its declared identity assumption. Display components then
 clip to [0,1], receive the S5-06 piecewise sRGB transfer, and quantize by
 `floor(255*x+0.5)`. Unusable or known-invalid source contributors produce the
-declared invalid-pixel color. Unknown physical reconstruction remains counted
-separately and is never relabeled as known valid. Metadata records every
-policy and clipping/invalid/unknown count. No preview operation changes the
-scientific result or contributes sensor statistics or calibration evidence.
+declared invalid-pixel color. With the selected source's channel masks, the exact
+pixel formulas are:
+
+```matlab
+known_invalid = reconstruction_known & ~reconstruction_valid;
+invalid = ~all(observed_usable & ~known_invalid, 3);
+unknown = ~invalid & any(~reconstruction_known, 3);
+```
+
+`invalid_pixel_count=sum(invalid(:))` and
+`unknown_reconstruction_pixel_count=sum(unknown(:))` count disjoint pixel
+populations. A pixel with an unknown channel that is already invalid is not
+also counted as unknown. Unknown reconstruction is never relabeled as known
+valid. `low_clipped_component_count=sum(linear(:)<0)` and
+`high_clipped_component_count=sum(linear(:)>1)` count all linear display
+components after exposure/conversion, before clipping, transfer, quantization
+or invalid-color replacement. They include components of subsequently replaced
+pixels. Metadata records each policy and count. No preview operation changes
+the scientific result or contributes sensor statistics or calibration evidence.
 
 ## Verification and claims
 
