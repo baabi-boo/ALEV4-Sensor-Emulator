@@ -2,7 +2,7 @@
 
 A research-oriented, **independent and unaffiliated** project working toward an ALEV4-inspired camera sensor model.
 
-> **Phase 4 structured noise is implemented and its candidate passed complete local and CI acceptance.** The new opt-in model adds persistent PRNU and dark-current maps, shared/path electronics, independent frame sequences, and typed synthetic bundles. Start with the [Phase 4 usage guide](docs/PHASE4_USAGE.md), then see the [design](docs/PHASE4_DESIGN.md), [parameter source register](docs/PHASE4_SOURCES.md), and [artifact contract](docs/PHASE4_ARTIFACTS.md). All new parameter values and maps are assumed. There is **no calibrated ALEV4 model, demonstrated 17-stop performance, or genuine ARRIRAW encoder**. Native MATLAB execution remains unverified.
+> **Phase 5 synthetic color development is implemented and undergoing integration and acceptance.** It adds observed-RAW normalization, bilinear Bayer demosaic, an explicit assumed camera-to-AWG4 mapping, published AWG4/LogC4 transforms, typed source-bound color bundles, and separate display previews. Start with the [Phase 5 usage guide](docs/PHASE5_USAGE.md), [numerical design](docs/PHASE5_DESIGN.md), [sources](docs/PHASE5_SOURCES.md), and [artifact contract](docs/PHASE5_ARTIFACTS.md). The [development record](docs/development/phase5/README.md) separates focused execution from release acceptance. There is **no calibrated ALEV4 model, demonstrated 17-stop performance, or genuine ARRIRAW encoder**. Native MATLAB execution remains unverified.
 
 Candidate [`ad036efe6bb6d298545055df37cc4b4681c3e8da`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/ad036efe6bb6d298545055df37cc4b4681c3e8da) passed **all 20 acceptance commands, 400 numerical groups, and 316 Python tests** in GNU Octave **9.4.0 locally** and **8.4.0 in CI**, including all four phases' independently verified fresh-process demo/repeat pairs. All five candidate workflows passed; the downloaded CI archive was independently verified and is [retained with its receipts](docs/evidence/phase4/README.md). The [completion report](docs/PHASE4_COMPLETION.md) and [development record](docs/development/phase4/README.md) identify the exact tested source. A later test-only decimal-diagnostic correction has focused 14-group Octave 9.4.0 evidence; those candidate receipts do not claim full acceptance of subsequent edits. The accepted Phase 1–3 releases below remain historical evidence, and every earlier gate remains required by Phase 4.
 
@@ -14,7 +14,17 @@ Phase 2 remains complete and acceptance-tested at source [`ab1c0bad7cbcf993d0b95
 
 Phase 1 remains complete and acceptance-tested in GNU Octave 8.4.0. Its historical acceptance covered 91 numerical test groups, 29 Python tests, failure reporting, genuine ISETCam integration, and repeated-process artifacts. Those results and their exact revision remain recorded in the [Phase 1 completion report](docs/PHASE1_COMPLETION.md); they do not establish acceptance of later source revisions.
 
-## What Phase 4 adds
+## What Phase 5 adds
+
+- Signed electron reconstruction from observed single/dual RAW and complete configuration, divided by an explicit electron reference. Structured spatial development selects the recorded structured readout and retains crop/CFA geometry.
+- Deterministic bilinear demosaic for all four Bayer patterns, preserving own-channel samples and fixed contributor support. Rail usability, physical-state knownness, and reconstruction validity remain separate.
+- An explicit assumed white balance and camera-to-AWG4 matrix. Without a mapping, development ends at camera RGB. Published AWG4-to-XYZ D65, AWG4-to-ACES AP0, and signed LogC4 encode/decode helpers have independent scalar references.
+- A distinct typed color format retaining observed inputs and all developed stages. Optional source binding copies original synthetic bundles unchanged and verifies their bytes and mathematical association independently.
+- Fourteen small demonstration fixtures with separate declared sRGB previews, plus a 24-command acceptance runner preserving every Phase 1–4 gate. Integration evidence is recorded separately from clean-source release acceptance.
+
+These operations are post-capture mathematics. They do not fit the assumed sensor response to a real camera, infer a camera color matrix, or reproduce a proprietary ARRI rendering pipeline.
+
+## The preserved Phase 4 structured-noise layer
 
 - A separate structured-noise model with supplied full-grid maps. Achromatic PRNU, dark-current rates in electrons per photosite per second, and signed fixed electronic offsets retain their photosite identity through one-based crops. A scalar map denotes a uniform full grid; labels and seeds do not generate fixed maps.
 - PRNU applied to photoelectron expectation, plus exposure-dependent dark charge. Photo and dark shot noise have separate switches and named streams; their sampled charge enters one physical well shared by simultaneous gain paths.
@@ -57,11 +67,11 @@ Both readout paths use the same spectral integration helper, also used by the st
 
 | Component | Location | Role |
 | --- | --- | --- |
-| Standalone numerical core | `matlab/+alev4/` | Geometry, optics, spatial/spectral integration, single/dual and structured readout, independent sequences, observable merge, and synthetic I/O |
+| Standalone numerical core | `matlab/+alev4/` | Geometry, optics, spatial/spectral integration, single/dual and structured readout, independent sequences, observable merge, post-capture color development, and synthetic I/O |
 | ISETCam | `third_party/isetcam` | Pinned scene/optics/Bayer reference for the retained uniform baseline and restricted nonuniform fixtures |
 | ISETHdrsensor | `third_party/isethdrsensor` | Pinned HDR research dependency; not executed by the current single/dual core |
 | Numerical and file tests | `matlab/tests/`, `scripts/tests/` | Analytical physics, statistical noise, error handling, provenance, and corruption checks |
-| Acceptance workflows | `.github/workflows/` | Phase 4 with preserved Phase 1–3 gates, separate earlier-phase workflows, and repository integrity; all five passed on the recorded candidate |
+| Acceptance workflows | `.github/workflows/` | Phase 5 with preserved Phase 1–4 gates, separate earlier-phase workflows, and repository integrity; execution records identify each tested source |
 
 The upstream projects remain separately maintained Git submodules. The simultaneous dual-gain model is implemented in this repository; linking ISETHdrsensor's RGBW/multi-capture research does not supply ARRI's proprietary readout architecture.
 
@@ -70,19 +80,19 @@ The upstream projects remain separately maintained Git submodules. The simultane
 Use Git, Python 3.10 or newer, and GNU Octave with the `image` package for the complete ISETCam prerequisite. The standalone core does not require the ISET toolboxes or a statistics package. CI currently installs Octave, `octave-image`, and `octave-statistics`; the custom Poisson sampler does not call `poissrnd`.
 
 `main` is the canonical development branch and contains the accepted Phase 1–4
-implementation and evidence. Select it explicitly:
+implementation and evidence, plus Phase 5 development. Select it explicitly:
 
 ```bash
 git clone --branch main https://github.com/baabi-boo/ALEV4-Sensor-Emulator.git
 cd ALEV4-Sensor-Emulator
 git submodule update --init --recursive --depth 1
 python3 scripts/verify_submodules.py --require-checkout
-python3 scripts/run_phase4_acceptance.py --output-root outputs/phase4-acceptance
+python3 scripts/run_phase5_acceptance.py --output-root outputs/phase5-acceptance
 ```
 
-The acceptance command requires a clean checkout and a new output directory. Its 20 command gates execute all nine Phase 4 numerical suites and the complete Phase 1–3 numerical/ISET prerequisites, Python and runner-failure tests, all four phases' demos and fresh-process repeats, independent artifact verification, and dependency checks before and after execution. It records the exact source revision, commands, exit statuses and file hashes. For an edited working tree, `--development` runs the same gates but deliberately leaves `release_accepted=false`.
+The acceptance command requires a clean checkout and a new output directory. Its 24 command gates execute all ten Phase 5 numerical suites and the complete Phase 1–4 numerical/ISET prerequisites, Python and runner-failure tests, all five phases' demos and fresh-process repeats, independent artifact verification, and dependency checks before and after execution. It records the exact source revision, commands, exit statuses and file hashes. For an edited working tree, `--development` runs the same gates but deliberately leaves `release_accepted=false`.
 
-The [Phase 4 usage guide](docs/PHASE4_USAGE.md) is the primary guide for small direct/spatial examples, fixed-map crops, dual electronics, sequences, disabled compatibility, bundles, and individual numerical/demo/verifier commands. Use fresh demo directories on subsequent runs. Core-only Phase 4 execution deliberately leaves `phase4_passed=false`; a numerical pass alone is not complete release acceptance. All earlier entrypoints and their [Phase 1](docs/PHASE1_USAGE.md), [Phase 2](docs/PHASE2_USAGE.md), and [Phase 3](docs/PHASE3_USAGE.md) guides remain available, including the preserved PSF and ISET interfaces.
+The [Phase 5 usage guide](docs/PHASE5_USAGE.md) covers observed-input selection, profiles, color domains and masks, source-bound bundles, previews and complete acceptance. Core-only Phase 5 execution leaves `phase5_passed=false`. The [Phase 4 usage guide](docs/PHASE4_USAGE.md) remains the guide for small direct/spatial examples, fixed-map crops, dual electronics, sequences, disabled compatibility, bundles, and individual numerical/demo/verifier commands. Use fresh demo directories on subsequent runs. Core-only Phase 4 execution deliberately leaves `phase4_passed=false`; a numerical pass alone is not complete release acceptance. All earlier entrypoints and their [Phase 1](docs/PHASE1_USAGE.md), [Phase 2](docs/PHASE2_USAGE.md), and [Phase 3](docs/PHASE3_USAGE.md) guides remain available, including the preserved PSF and ISET interfaces.
 
 For MATLAB, use the same `.m` entrypoints after `addpath('matlab')`. The ISETCam integration path requires the Image Processing Toolbox. These interfaces are documented for verification; native MATLAB has not been executed as part of the retained acceptance evidence.
 
@@ -93,6 +103,7 @@ For MATLAB, use the same `.m` entrypoints after `addpath('matlab')`. The ISETCam
 | Phase 1 single gain | Row-major, little-endian uint16 DN plus JSON; optional grayscale Bayer preview | `ALEV4-SYNTHETIC-RAW`; [Phase 1 usage](docs/PHASE1_USAGE.md) |
 | Phase 2 simultaneous dual gain | Two uint16 DN planes, signed float64 electrons, diagnostic/validity flags, and JSON | `ALEV4-SYNTHETIC-DUAL-GAIN`; [bundle specification](docs/PHASE2_ARTIFACTS.md) |
 | Phase 3 spatial exposure | Float64 input, optical, sampled and expected-charge planes; optional PSF; preserved single/dual payloads; hashed manifest | `ALEV4-SYNTHETIC-SPATIAL`; [spatial specification](docs/PHASE3_ARTIFACTS.md) |
+| Phase 5 color development | `color.json` and typed little-endian `data.bin`, optionally unchanged originals under `source/`; scientific stages and masks are separate from display previews | `ALEV4-SYNTHETIC-COLOR`; [color specification](docs/PHASE5_ARTIFACTS.md) |
 | Phase 4 structured exposure | `structured.json` typed manifest and little-endian `data.bin`; retained double/uint16/logical values, exact shapes/units, fixed maps, components, and complete spatial history | `ALEV4-SYNTHETIC-STRUCTURED-NOISE`; [structured specification](docs/PHASE4_ARTIFACTS.md) |
 
 All formats identify configuration, exposure, seed, units, runtime, and observed Git revisions. None is ARRIRAW or DNG. Earlier readout limits are 100 million pixels and 2,000,000 UTF-8 metadata bytes; spatial cubes are limited to 100 million numeric samples. Phase 4 bounds total retained numeric/logical values and makes conservative allocation checks; see its [usage limits](docs/PHASE4_USAGE.md#supported-sizes-and-allocation-checks). These bounds are not full-frame memory or throughput guarantees.
@@ -103,16 +114,18 @@ The Phase 4 payload uses true C row-major order, distinct from Phase 3's plane-m
 
 The [Phase 4 completion report](docs/PHASE4_COMPLETION.md) records the accepted candidate and the scope of the later reporting correction. Its [retained local and CI evidence](docs/evidence/phase4/README.md) preserves original source identities and checksums; a later revision must be assessed from its own execution evidence.
 
-The next implementation phase is **Phase 5: demosaic and documented AWG4/LogC4 post-capture transforms**. It is **planned, not implemented**; the [Phase 5 plan](docs/PHASE5_PLAN.md) defines source/domain checks, observed-readout normalization, demosaic, explicit assumed camera-color mapping, published transforms, and independent numerical/artifact gates. Controlled real-camera characterization remains Phase 6, and performance/reporting remains Phase 7. Published geometry is sourced; actual ALEV4 spectral, optical and noise behaviour remains uncalibrated. LogC4 is a post-capture encoding; a plausible preview or a matching dynamic-range number does not establish sensor equivalence.
+Phase 5 now implements the post-capture color layer described in its [plan](docs/PHASE5_PLAN.md), [design](docs/PHASE5_DESIGN.md), and [usage guide](docs/PHASE5_USAGE.md). Its complete clean-source acceptance and CI evidence must be recorded before declaring the milestone accepted. Controlled real-camera characterization remains Phase 6, and performance/reporting remains Phase 7. Published geometry and transforms are sourced; actual ALEV4 spectral, optical, noise and camera-color behaviour remains uncalibrated. LogC4 is a post-capture encoding; a plausible preview or a matching dynamic-range number does not establish sensor equivalence.
 
 ## Documentation
 
+- [Phase 5 usage](docs/PHASE5_USAGE.md), [design](docs/PHASE5_DESIGN.md), [sources](docs/PHASE5_SOURCES.md), and [color artifacts](docs/PHASE5_ARTIFACTS.md)
+- [Phase 5 development evidence and agent reports](docs/development/phase5/README.md)
 - [Phase 4 completion report](docs/PHASE4_COMPLETION.md) and [retained acceptance evidence](docs/evidence/phase4/README.md)
 - [Phase 4 usage and acceptance commands](docs/PHASE4_USAGE.md)
 - [Phase 4 numerical contract](docs/PHASE4_DESIGN.md), [source register](docs/PHASE4_SOURCES.md), and [typed bundle format](docs/PHASE4_ARTIFACTS.md)
 - [Phase 4 development evidence and agent reports](docs/development/phase4/README.md)
 - [Phase 4 implementation and release plan](docs/PHASE4_PLAN.md)
-- [Phase 5 post-capture color plan](docs/PHASE5_PLAN.md) (not implemented)
+- [Phase 5 post-capture implementation and acceptance plan](docs/PHASE5_PLAN.md)
 - [Phase 3 completion record and retained evidence](docs/PHASE3_COMPLETION.md)
 - [Phase 3 implementation and review ledger](docs/PHASE3_REVIEW_LOG.md)
 - [Phase 3 usage and acceptance commands](docs/PHASE3_USAGE.md)

@@ -1,0 +1,16 @@
+{
+  "source_revision": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+  "source_tree": "59d9ed0b98f6b2f27de414ef28af8cfa3668af60",
+  "status": "passed",
+  "release_accepted": true,
+  "phase": 4,
+  "purpose": "Phase 5 clean-source entry evidence, not Phase 5 acceptance",
+  "runtime": "GNU Octave 9.4.0",
+  "commands": 20,
+  "archive": "entry-e0deb1c-octave-9.4.0.zip",
+  "archive_bytes": 1343476,
+  "archive_sha256": "fd6c4781c130369a28eb402c3303343e6c91411d92e70930cd7e375fa6f02ea0",
+  "source_clean_at_start": true,
+  "source_clean_at_end": true,
+  "finished_utc": "2026-12-01T18:18:27.131664+00:00"
+}

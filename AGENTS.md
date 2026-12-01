@@ -76,6 +76,35 @@ other contributors' changes and coordinate ownership when agents share files.
   release acceptance. Update source, usage, artifact and completion records
   when the implemented contract changes.
 
+## Post-capture color contract
+
+- Reconstruct from recorded single/dual codes and their complete configuration.
+  Use the structured envelope's selected `.readout`, including for spatial
+  exposures; its `.spatial_baseline` is history. Hidden expectations, fixed
+  maps and component draws must not correct observable reconstructions.
+- Require an explicit positive electron reference. Keep signed linear values,
+  conservative ADC-rail usability, clipping diagnostics and physical-state
+  knownness separate. Missing physical evidence remains unknown.
+- Preserve fixed bilinear support and crop-adjusted CFA parity. Reflect about
+  edge sample centers, retain measured own-channel samples, and propagate all
+  contributors; never drop invalid samples and renormalize their weights.
+- Camera RGB becomes AWG4 only through an explicit assumed mapping. Apply its
+  declared white balance then column-vector matrix once. Propagate masks through
+  every exactly nonzero coefficient. Published AWG4 matrices and signed LogC4
+  software curves have separate independently reviewed source vectors.
+- Preserve the typed color artifact identity, binary64 values, masks, units,
+  domains and operation order. Source-backed exports copy original bundles
+  unchanged, verify their original formats, bind actual bytes and replay the
+  observed projection. The exact-source numeric-token policy belongs to the
+  new adapter; it must not silently change earlier readers.
+- Keep previews separate and explicitly assumed. Record exposure, display
+  conversion, clipping, transfer curve and invalid/unknown handling. Preview
+  pixels never replace scientific data or establish a calibrated camera look.
+- Preserve all ten Phase 5 numerical suites and every Phase 1–4 gate. The
+  24-command acceptance runner requires separate-process, nonaliased repeats,
+  independent semantic/preview verification and clean pinned dependencies.
+  Development, core-only and artificial runner controls remain nonrelease.
+
 ## Boundaries and dependencies
 
 This is an independent, uncalibrated research model. Label assumed parameters

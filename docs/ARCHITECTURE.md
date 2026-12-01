@@ -25,6 +25,12 @@ and a distinct typed artifact format. The [design](PHASE4_DESIGN.md),
 separate implemented behavior from executed acceptance. All new parameter
 values and maps are assumed, as recorded in the [source register](PHASE4_SOURCES.md).
 
+Phase 5 implements a separate deterministic post-capture color layer and is
+undergoing integration and acceptance. Its [design](PHASE5_DESIGN.md),
+[usage](PHASE5_USAGE.md), [sources](PHASE5_SOURCES.md), and
+[artifacts](PHASE5_ARTIFACTS.md) define the new contract. Focused development
+checks remain distinct from clean-source release acceptance.
+
 ## Spatial front end and geometry binding
 
 `createSensorGeometry` owns a separate versioned geometry schema: full-grid
@@ -277,6 +283,71 @@ pairs require separate processes and disjoint file identities. Clean source,
 unchanged HEAD and dependency pins are checked; `--development` always leaves
 `release_accepted=false`. See the [full validation contract](VALIDATION.md#phase-4-structured-noise-acceptance-no-camera-required).
 
+## Post-capture development and color domains
+
+`createColorProfile` owns a separate schema. A positive `reference_e` defines
+the explicit electrons-per-camera-linear-unit normalization. Optional mapping
+fields declare a camera-to-AWG4 matrix, white-balance gains, RGB order,
+column-vector convention, illuminant/reference-white assumptions and source
+IDs. These camera parameters are classified as assumed. An absent mapping
+ends development at camera RGB; an identity mapping is still an assumption.
+
+`developSyntheticRaw` composes five deterministic boundaries:
+
+1. `normalizeSyntheticRaw` validates the observed single/dual readouts and
+   complete configuration, reconstructs signed electrons, and divides by the
+   declared reference. It selects enabled structured `.readout`, including in
+   spatial envelopes, and preserves geometry/crop parity. Hidden maps,
+   expectations and component draws never correct the reconstruction.
+2. `demosaicBayerLinear` uses fixed bilinear kernels for all four Bayer patterns
+   and reflection about edge sample centers. Own-channel observations remain
+   exact. Every contributor participates, including invalid observations.
+3. `cameraToAWG4`, when explicitly configured, applies white balance then the
+   declared matrix once. Signed values are retained. Mask dependencies follow
+   every exactly nonzero matrix coefficient, including cancellation cases.
+4. `logC4Encode` encodes the mapped components with the published signed
+   piecewise software curve. It changes neither exposure nor EI nor masks.
+5. The result retains observed inputs, profile, geometry, scientific stages,
+   masks, operation order and explicit synthetic/assumed classifications.
+
+ADC rail usability, actual clipping diagnostics and physical-well saturation
+are distinct. Missing diagnostics remain unknown. An unusable contributor is
+known invalid even when its physical state is unknown; otherwise all required
+contributors must be known before validity is known. Finite fallback values
+remain visible with their masks. Published `awg4ToXYZ`, `awg4ToACES` and
+`logC4Decode` helpers also support analytical vectors independently of sensor
+simulation. The AP0 matrix already includes the specified chromatic adaptation.
+
+The new `ALEV4-SYNTHETIC-COLOR` format retains typed binary64, uint16 and logical
+leaves in explicit little-endian C row-major order. Native validation replays
+the deterministic chain and compares retained values exactly. The independent
+Python reader checks the same mathematical domains with a declared bounded
+binary64 replay policy; it does not share the native implementation. Neither
+validator authenticates random-stream origin or camera capture.
+
+`developSyntheticBundle` validates existing single, dual, spatial and structured
+bundles through their original readers. A source-backed export copies original
+files unchanged beneath `source/`, records exact names/lengths/hashes, and
+replays their selected observation against the color result. Single/dual
+configuration uses the explicitly documented exact-source numeric-token policy
+after original-reader validation; earlier formats and readers are unchanged.
+Publication uses owned staging, readback verification and no overwrite, with
+cleanup limited to entries whose recorded identities still match.
+
+`renderColorPreview` is separate from scientific development. It records an
+assumed exposure/display transform, hard clipping, sRGB transfer and uint8
+quantization, and invalid/unknown counts. An unmapped camera RGB preview needs
+an explicit display assumption. These pixels are neither scientific sensor
+statistics nor a proprietary ARRI display look.
+
+`run_phase5_tests` requires ten Phase 5 suites and the full Phase 4/3/2/1 chain;
+standalone mode remains `core_only`. `run_phase5_acceptance.py` collects 24
+command gates, five fresh-process demo/repeat pairs with nonaliased files,
+independent artifact/preview checks, failure controls and dependency checks.
+Clean unchanged source is a separate release requirement. The [usage guide](PHASE5_USAGE.md)
+documents conservative allocation bounds, which do not establish full-frame
+memory or throughput performance.
+
 ## Dependency responsibilities
 
 - `third_party/isetcam`: scene, optical-image, sensor, pixel, and imaging utilities. The retained uniform adapter and restricted spatial fixtures execute `sceneCreate`, `oiCompute`, and a noiseless Bayer `sensorCompute`; they do not supply an ARRI ALEV4 preset.
@@ -325,9 +396,8 @@ native sensor/pixel configurations, measured ALEV4 OLPF, or calibrated lens MTF.
 
 ## Planned later layers and exclusions
 
-The [Phase 5 plan](PHASE5_PLAN.md) defines the next, unimplemented layer:
-observed-readout normalization, demosaic, an explicit assumed camera-color
-mapping, and documented AWG4/LogC4 transforms. Controlled real-camera
+The [Phase 5 plan](PHASE5_PLAN.md) defines the implemented post-capture layer
+and its remaining complete acceptance requirements. Controlled real-camera
 comparisons remain Phase 6; full-frame performance and public reporting remain
 Phase 7 in the [roadmap](ROADMAP.md). Enabled fully active Open Gate structured
 direct exposure currently exceeds the retained-value guard; supported geometry

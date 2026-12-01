@@ -1,8 +1,10 @@
 # Phase 5 plan: synthetic RAW development and explicit color domains
 
-**Status: PLANNED / unimplemented.** This document adds no callable APIs or
-Phase 5 acceptance claim. Phase 4 is implemented; its complete clean-source
-release acceptance and CI are in progress. Start from its [design](PHASE4_DESIGN.md),
+**Status: IMPLEMENTED; INTEGRATION AND ACCEPTANCE IN PROGRESS.** The 2026-12-01 campaign began from
+`e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47`. The numerical and artifact contracts
+are frozen in [PHASE5_DESIGN.md](PHASE5_DESIGN.md) and
+[PHASE5_ARTIFACTS.md](PHASE5_ARTIFACTS.md). This plan is not an acceptance claim.
+Phase 4 candidate `ad036ef` has retained complete local and CI acceptance. Start from its [design](PHASE4_DESIGN.md),
 [usage](PHASE4_USAGE.md), [artifacts](PHASE4_ARTIFACTS.md), and
 [development record](development/phase4/README.md).
 
@@ -12,19 +14,22 @@ LogC4 encoding. Assumed QE/CFA responses plus a published transform do not
 establish calibrated ARRI color. Sensor statistics remain in their original
 electron/DN domains, independent of demosaic and preview rendering.
 
-## First concrete work and entry evidence
+## Entry evidence and current work
 
-After Phase 4 release evidence is retained, identify that accepted source SHA,
-runtime, dependency pins, complete reports, fresh-process repeats and CI result.
-On the selected clean starting revision, run
-`python3 scripts/run_phase4_acceptance.py --output-root outputs/phase5-entry`
-with a new output directory; retain its receipt and dependency checks. This is
-entry evidence, not Phase 5 acceptance. Do not substitute a core-only run.
+The clean starting revision `e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47`
+passed the complete Phase 4 entry command in GNU Octave 9.4.0: all 20 gates,
+including fresh-process repeats and independent artifact checks. The
+[entry receipt](evidence/phase5/entry/record.json) identifies the source,
+runtime, clean boundaries and retained evidence archive. The
+[development record](development/phase5/README.md) also records the observed
+starting CI state and unchanged dependency pins. This is entry evidence,
+not Phase 5 acceptance. Current work is Phase 5 integration and exact-source
+acceptance with every earlier gate preserved.
 
-The first implementation unit is **5A: freeze sources, domain descriptors and
-independent reference vectors** in proposed `PHASE5_DESIGN.md` and
-`PHASE5_SOURCES.md`, before altering numerical behavior. Resolve the explicit
-normalization/mask contracts below first. No new dependency, camera recording,
+The first implementation unit, **5A: freeze sources, domain descriptors and
+independent reference vectors**, established `PHASE5_DESIGN.md` and
+`PHASE5_SOURCES.md` before numerical implementation. The explicit
+normalization/mask contracts below remain required. No new dependency, camera recording,
 proprietary SDK or large RAW download is needed for these synthetic tests.
 
 ## Source register and freeze
@@ -43,35 +48,43 @@ Only the following primary ARRI material was retrieved for this plan, on
 [arri-logc]: https://www.arri.com/en/learn/camera-systems/image-science/log-c
 
 The PDF filename says `2023-05`, but its cover/version history says 2025-01-23.
-Text, equations, matrices, CTL and table contents were retrieved; this planning
-work did not execute CTL or obtain a local PDF-byte checksum. In 5A, retain the
-reviewed constants/vectors, exact URL/version/sections, retrieval date and their
-checksums; only claim a PDF digest after hashing actual retrieved PDF bytes.
+The original planning work retrieved text, equations, matrices, CTL and tables
+without executing CTL or hashing a local PDF. The 2026-12-01 implementation
+review retrieved and hashed the actual PDF bytes; [PHASE5_SOURCES.md](PHASE5_SOURCES.md)
+records that digest, canonical constants/vectors, source sections and independent
+numerical derivations. CTL execution is still not claimed.
 Review any replacement source explicitly instead of following a mutable URL
 silently. Section 3 is informative hardware encoding; Section 4 supplies the
 third-party software definition [S5-01].
 
 ## Unit 5A — freeze interfaces, units and provenance
 
-The names below are **proposed**, not existing functions. Keep a separate
+The interfaces below are implemented; their detailed schemas are frozen in
+[PHASE5_DESIGN.md](PHASE5_DESIGN.md). Keep a separate
 versioned color configuration; do not add fields to strict sensor, geometry or
 structured-noise schemas. Use existing readers to validate their own formats.
 
-| Proposed interface | Input → output contract |
+| Interface | Input → output contract |
 | --- | --- |
-| `normalizeSyntheticRaw(result, profile)` | Validated single/dual, direct/spatial result → signed camera-linear Bayer mosaic, geometry/CFA and separate masks. |
+| `createColorProfile(overrides)` | Required positive finite `reference_e` and optional complete assumed mapping → validated versioned profile. |
+| `normalizeSyntheticRaw(result, profile, configuration)` | Observed single/dual, direct/spatial/structured result → signed camera-linear Bayer mosaic, geometry/CFA and separate masks; complete configuration is required when the input does not retain it, and supplied/retained configurations must agree after validation. |
 | `demosaicBayerLinear(mosaic, descriptor)` | Bayer mosaic → `H×W×3` linear camera RGB, support and propagated validity. |
-| `cameraToAWG4(camera_rgb, profile)` | Explicit assumed mapping → linear AWG4; absence of a mapping leaves output in camera RGB. |
+| `cameraToAWG4(camera_rgb, profile, masks)` | Explicit assumed mapping and contributor masks → linear AWG4; the composite developer stops at camera RGB when its profile has no mapping. |
+| `awg4ToXYZ(rgb)` / `awg4ToACES(rgb)` | Analytical linear AWG4 arrays whose last dimension is three → same-shape XYZ D65 / adapted ACES AP0 arrays. |
 | `logC4Encode(linear)` / `logC4Decode(encoded)` | Signed relative scene-linear components ↔ floating LogC4-curve values, without exposure adjustment. |
-| `exportColorBundle(result, directory)` / `readColorBundle(directory)` | New synthetic color identity and independently verifiable retained stages. |
+| `exportColorBundle(result, directory, source)` / `readColorBundle(directory)` | New synthetic color identity and independently verifiable retained stages; optional third export argument binds unchanged original source files. |
+| `developSyntheticRaw(result, profile, configuration)` | Composite deterministic development, retaining all scientific stages and masks. |
+| `developSyntheticBundle(source, profile)` | Validated original synthetic files → color result; optional source-backed export preserves original bytes and binds their exact observed projection. |
+| `renderColorPreview(result, options)` | Validated color result → separate display-only uint8 RGB and policy metadata; omitted options require an AWG4 mapping and use zero exposure adjustment and magenta invalid pixels. |
 
 Record channel order, array order, units, source stage, ROI/CFA phase, input
 identity, reference-electron scale, mapping coefficients, white-balance policy,
 color domain, transform source IDs and parameter classification. EI stays
 metadata-only. Exposure seconds, electronic gain and reference scale never
-change implicitly. Freeze finite numeric ranges, allocation bounds and failure
-behavior before implementation; preflight retained input and `H×W×3` working
-arrays. Deterministic processing consumes no RNG and preserves caller state.
+change implicitly. The design freezes finite numeric ranges, allocation bounds
+and failure behavior; implementation preflights retained input and `H×W×3`
+working arrays. Deterministic processing consumes no RNG and preserves caller
+state.
 
 **Acceptance:** reject missing/ambiguous domains, unknown fields, inconsistent
 geometry/CFA, malformed masks, nonfinite values and unsupported ranges; verify
@@ -98,10 +111,12 @@ Derive conservative rail usability from recorded codes; analog simulation truth
 must not turn a rail code into a usable observation.
 When physical saturation evidence is unavailable, record unknown, not false.
 
-Begin with deterministic bilinear Bayer interpolation and fixed local kernels.
+The initial implementation uses deterministic bilinear Bayer interpolation
+and fixed local kernels.
 Preserve observed samples in their own channels. Support all four existing
-Bayer patterns and crop-adjusted parity. Freeze a parity-preserving reflection
-about edge sample centers; require at least two rows and columns initially.
+Bayer patterns and crop-adjusted parity. The frozen boundary policy is
+parity-preserving reflection about edge sample centers, with at least two rows
+and columns required.
 Record the boundary policy and support footprint. Any contributing invalid
 sample makes that output channel invalid; never drop it and renormalize the
 remaining weights. Keep finite fallback values distinguishable by their masks.
@@ -122,8 +137,9 @@ profile with matrix direction, channel order, coefficient precision, any
 diagonal white-balance gains, illuminant/reference-white assumptions and source
 classification. In the initial pipeline, the mapping is **assumed**; even an
 identity matrix must be labeled an assumption. Measured fitting, validation
-and uncertainty estimates belong to Phase 6. Without a profile, stop the color
-pipeline at camera RGB and retain that domain label.
+and uncertainty estimates belong to Phase 6. An explicit profile and electron
+reference are always required. Without a mapping in that profile, stop the
+color pipeline at camera RGB and retain that domain label.
 
 Apply any declared white-balance operation and camera→AWG4 matrix once, in the
 frozen order, using signed floating values. Separately support analytical AWG4
@@ -145,10 +161,10 @@ camera spectral match nor color-chart accuracy.
 
 ## Unit 5D — independent piecewise LogC4 verification
 
-Implement the Section 4 functions [S5-01/S5-03] in the existing MATLAB-language
-layer and an independently written scalar Python oracle for acceptance.
-Freeze `a=(2^18-16)/117.45`, `b=(1023-95)/1023`, `c=95/1023`;
-derive `s` and `t` from Eqs.2b/2c. Encode uses a linear branch below `t` and
+The existing MATLAB-language layer and an independently written scalar Python
+oracle implement the Section 4 functions [S5-01/S5-03]. The frozen constants
+are `a=(2^18-16)/117.45`, `b=(1023-95)/1023`, `c=95/1023`;
+`s` and `t` derive from Eqs.2b/2c. Encode uses a linear branch below `t` and
 the logarithmic branch at/above `t`; decode uses a linear branch below zero
 and the exponential branch at/above zero. Preserve signed values and do not
 clamp either domain to `[0,1]`. The scene-linear curve is EI-independent.
@@ -170,12 +186,13 @@ needs its own explicit quantization contract and is deferred initially.
 
 ## Unit 5E — artifacts, previews and complete acceptance
 
-Freeze a new `ALEV4-SYNTHETIC-COLOR` versioned contract before serialization.
+The new `ALEV4-SYNTHETIC-COLOR` versioned contract is frozen in
+[PHASE5_ARTIFACTS.md](PHASE5_ARTIFACTS.md).
 Preserve original bundles unchanged and bind source payload/manifest hashes.
 Retain normalization, demosaic, camera RGB, assumed mapping, linear AWG4 and
 LogC4 values with exact shapes, channels, units/domains, masks, source versions,
 coefficients, operation order and source/runtime/dependency identities.
-Specify binary64/logical little-endian payloads, explicit C row-major order,
+Specify binary64/uint16/logical little-endian payloads, explicit C row-major order,
 bounded metadata/sample counts, no-overwrite publication and owned cleanup.
 An independent reader must recompute deterministic stages from actual bytes
 and the declared profile/reference constants; repairing a hash must not hide

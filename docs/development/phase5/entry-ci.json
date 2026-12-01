@@ -1,0 +1,47 @@
+{
+  "source_revision": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+  "observed_date": "2026-12-01",
+  "meaning": "Observed existing successful workflow runs, not a rerun or Phase 5 acceptance",
+  "workflows": [
+    {
+      "id": 43803308362,
+      "name": "Phase 2 dual-gain validation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+      "url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/43803308362"
+    },
+    {
+      "id": 43803308317,
+      "name": "Phase 1 numerical validation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+      "url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/43803308317"
+    },
+    {
+      "id": 43803308298,
+      "name": "Phase 3 geometry and optics validation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+      "url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/43803308298"
+    },
+    {
+      "id": 43803308276,
+      "name": "Repository integrity",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+      "url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/43803308276"
+    },
+    {
+      "id": 43803308263,
+      "name": "Phase 4 structured noise validation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+      "url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/43803308263"
+    }
+  ]
+}
