@@ -1,0 +1,461 @@
+{
+  "all_replayed_receipts_byte_identical_to_archived_receipts": true,
+  "all_replayed_receipts_json_equal_to_archived_receipts": true,
+  "all_verifier_processes_exited_zero": true,
+  "all_verifier_stderr_empty": true,
+  "archive": {
+    "bytes": 1623799,
+    "file_count": 530,
+    "inventory_entries": 529,
+    "member_count": 530,
+    "path": "../../local/phase5-local-f58da76.zip",
+    "sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8",
+    "uncompressed_file_bytes": 20399175
+  },
+  "archive_and_retention_inputs_before_after_identical": true,
+  "archive_audit_command": "archive-audit-command.json",
+  "archive_audit_status": "passed",
+  "archive_inputs_after": [
+    {
+      "bytes": 1623799,
+      "identity": [
+        65040,
+        532519,
+        1623799,
+        1796157158793519897,
+        1796157158793519897
+      ],
+      "path": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/local/phase5-local-f58da76.zip",
+      "sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8"
+    },
+    {
+      "bytes": 4604,
+      "identity": [
+        65040,
+        532535,
+        4604,
+        1796157158972864641,
+        1796157158972864641
+      ],
+      "path": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/local/record.json",
+      "sha256": "b59ce641382a94c89f0a94105b6423dbee87aa46fe4c7a56a3883628943981af"
+    },
+    {
+      "bytes": 944,
+      "identity": [
+        65040,
+        532534,
+        944,
+        1796157158972681131,
+        1796157158972681131
+      ],
+      "path": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/local/archive-audit.json",
+      "sha256": "97040c033d817f420c466cd3a3a8ecf1560d6ea42757edfd6543e6734d097283"
+    }
+  ],
+  "authentic_arriraw": false,
+  "calibrated_alev4": false,
+  "candidate_commit": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "candidate_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "commands": [
+    {
+      "archived_receipt_bytes": 624,
+      "archived_receipt_relative_path": "phase1/validation/phase1-acceptance.json",
+      "archived_receipt_sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase1_artifacts.py",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase1",
+        "--expected-commit",
+        "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "--compare-dir",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase1/demo-repeat"
+      ],
+      "byte_identical_to_archived_receipt": true,
+      "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+      "difference": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T20:37:47.448530+00:00",
+      "json_equal_to_archived_receipt": true,
+      "parsed_summary": {
+        "artifact_count": 31,
+        "compared_demo_byte_identical": true,
+        "frame_count": 10,
+        "status": "passed"
+      },
+      "phase": 1,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "started_utc": "2026-12-01T20:37:47.371856+00:00",
+      "stderr": "logs/phase1-replay.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "logs/phase1-replay.stdout.json",
+      "stdout_bytes": 624,
+      "stdout_sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76"
+    },
+    {
+      "archived_receipt_bytes": 5019,
+      "archived_receipt_relative_path": "phase2/validation/phase2-acceptance.json",
+      "archived_receipt_sha256": "2c4da2df9117b91c67b4451d1f0131f5aaa40e4ca801e634a31950fc9e1c3420",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase2_artifacts.py",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase2",
+        "--expected-commit",
+        "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "--compare-dir",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase2/demo-repeat"
+      ],
+      "byte_identical_to_archived_receipt": true,
+      "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+      "difference": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T20:37:47.868981+00:00",
+      "json_equal_to_archived_receipt": true,
+      "parsed_summary": {
+        "artifact_count": 31,
+        "compared_demo_byte_identical": true,
+        "frame_count": 6,
+        "numerical_test_groups": 62,
+        "phase": 2,
+        "runtime": {
+          "name": "GNU Octave",
+          "version": "9.4.0"
+        },
+        "status": "passed"
+      },
+      "phase": 2,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "started_utc": "2026-12-01T20:37:47.398685+00:00",
+      "stderr": "logs/phase2-replay.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "logs/phase2-replay.stdout.json",
+      "stdout_bytes": 5019,
+      "stdout_sha256": "2c4da2df9117b91c67b4451d1f0131f5aaa40e4ca801e634a31950fc9e1c3420"
+    },
+    {
+      "archived_receipt_bytes": 11675,
+      "archived_receipt_relative_path": "phase3/validation/phase3-acceptance.json",
+      "archived_receipt_sha256": "5eaf6d870a00972ae31b82b6dd4ae1d8b895b4cd8e40d664b39649a39e38d870",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase3_artifacts.py",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase3",
+        "--expected-commit",
+        "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "--compare-dir",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase3/demo-repeat"
+      ],
+      "byte_identical_to_archived_receipt": true,
+      "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+      "difference": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T20:37:47.609777+00:00",
+      "json_equal_to_archived_receipt": true,
+      "parsed_summary": {
+        "artifact_count": 66,
+        "compared_demo_byte_identical": true,
+        "frame_count": 8,
+        "numerical_test_groups": 135,
+        "phase": 3,
+        "phase2_numerical_test_groups": 62,
+        "runtime": {
+          "name": "GNU Octave",
+          "version": "9.4.0"
+        },
+        "status": "passed"
+      },
+      "phase": 3,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "started_utc": "2026-12-01T20:37:47.415349+00:00",
+      "stderr": "logs/phase3-replay.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "logs/phase3-replay.stdout.json",
+      "stdout_bytes": 11675,
+      "stdout_sha256": "5eaf6d870a00972ae31b82b6dd4ae1d8b895b4cd8e40d664b39649a39e38d870"
+    },
+    {
+      "archived_receipt_bytes": 25904,
+      "archived_receipt_relative_path": "phase4/validation/phase4-acceptance.json",
+      "archived_receipt_sha256": "2022da98ce4ba367ef5c6559e7f8bfffba074296cba2b433d87b28b1187faebd",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase4_artifacts.py",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase4",
+        "--expected-commit",
+        "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "--compare-dir",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase4/demo-repeat"
+      ],
+      "byte_identical_to_archived_receipt": true,
+      "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+      "difference": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T20:37:47.827930+00:00",
+      "json_equal_to_archived_receipt": true,
+      "parsed_summary": {
+        "artifact_count": 49,
+        "compared_demo_byte_identical": true,
+        "frame_count": 24,
+        "numerical_test_groups": 111,
+        "phase": 4,
+        "phase2_numerical_test_groups": 62,
+        "phase3_numerical_test_groups": 135,
+        "runtime": {
+          "name": "GNU Octave",
+          "version": "9.4.0"
+        },
+        "status": "passed"
+      },
+      "phase": 4,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "started_utc": "2026-12-01T20:37:47.403783+00:00",
+      "stderr": "logs/phase4-replay.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "logs/phase4-replay.stdout.json",
+      "stdout_bytes": 25904,
+      "stdout_sha256": "2022da98ce4ba367ef5c6559e7f8bfffba074296cba2b433d87b28b1187faebd"
+    },
+    {
+      "archived_receipt_bytes": 16048,
+      "archived_receipt_relative_path": "phase5/validation/phase5-acceptance.json",
+      "archived_receipt_sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase5_artifacts.py",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase5",
+        "--expected-commit",
+        "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "--compare-dir",
+        "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase5/demo-repeat"
+      ],
+      "byte_identical_to_archived_receipt": true,
+      "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+      "difference": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-01T20:37:47.737754+00:00",
+      "json_equal_to_archived_receipt": true,
+      "parsed_summary": {
+        "artifact_count": 59,
+        "compared_demo_byte_identical": true,
+        "complete_phase_acceptance": false,
+        "frame_count": 14,
+        "numerical_test_groups": 149,
+        "phase": 5,
+        "phase2_numerical_test_groups": 62,
+        "phase3_numerical_test_groups": 135,
+        "phase4_numerical_test_groups": 111,
+        "phase5_artifact_evidence_complete": true,
+        "release_accepted": false,
+        "runtime": {
+          "name": "GNU Octave",
+          "version": "9.4.0"
+        },
+        "scope": "phase5_artifacts_and_preserved_numerical_evidence",
+        "status": "passed"
+      },
+      "phase": 5,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "started_utc": "2026-12-01T20:37:47.376250+00:00",
+      "stderr": "logs/phase5-replay.stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "logs/phase5-replay.stdout.json",
+      "stdout_bytes": 16048,
+      "stdout_sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353"
+    }
+  ],
+  "extracted_distinct_regular_file_identities": 530,
+  "extracted_file_count": 530,
+  "extracted_files_before_after_identical": true,
+  "finished_utc": "2026-12-01T20:39:24.508352+00:00",
+  "hosted_ci_execution_claimed": false,
+  "native_matlab_execution_claimed": false,
+  "native_numerical_or_aggregate_execution_performed_by_this_task": false,
+  "notes": [
+    "All five actual candidate verifier processes read a fresh extraction of the retained local archive.",
+    "Exact byte identity includes each complete original verifier stdout receipt.",
+    "The original aggregate carries its own execution claims; this independent replay confirms retained bytes and deterministic semantics, not original process authentication.",
+    "The extraction has distinct file identities now; it cannot recover the original filesystem inode history.",
+    "No scientific native suite or Python unit-test suite was rerun."
+  ],
+  "original_aggregate_finished_utc": "2026-12-01T20:32:09.692341+00:00",
+  "original_aggregate_release_accepted": true,
+  "original_aggregate_status": "passed",
+  "original_filesystem_identities_reestablished": false,
+  "original_process_execution_authenticated": false,
+  "phase5_replay_artifact_evidence_complete": true,
+  "phase5_replay_complete_phase_acceptance": false,
+  "phase5_replay_release_accepted": false,
+  "phase5_runner_failure_scenarios": {
+    "phase1": 1,
+    "phase2": 5,
+    "phase3": 43,
+    "phase4": 163,
+    "phase5": 219
+  },
+  "random_stream_origin_authenticated": false,
+  "recorded_artifact_runtime": {
+    "name": "GNU Octave",
+    "version": "9.4.0"
+  },
+  "recorded_artifact_source": {
+    "isetcam_head": "3e0253421752eb72f2d1353327dffd0d433abdaf",
+    "isethdrsensor_head": "ee2dacceb456516de3ecefadd72955154cf3cabe",
+    "repository_head": "f58da7608961410763f1d3dcc2f1302aba7a4968"
+  },
+  "replay_python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "replay_python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schema_version": "1.0",
+  "scope": "retained_local_archive_artifact_semantic_replay",
+  "source_file_count": 9,
+  "source_files_after": [
+    {
+      "bytes": 16233,
+      "candidate_relative_path": "scripts/verify_phase1_artifacts.py",
+      "git_blob": "fda16dbf143258d366b77f08bee284a6ba4d1d78",
+      "identity": [
+        65040,
+        405907,
+        16233,
+        1796155049114720473,
+        1796155049114720473
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase1_artifacts.py",
+      "sha256": "7809b9119daa8dfd169936361227f17be2ac086423e4a388b194701f2b6a6fb0"
+    },
+    {
+      "bytes": 28832,
+      "candidate_relative_path": "scripts/verify_phase2_artifacts.py",
+      "git_blob": "c1509afaf5186c8ade3c4c8e869f9b359f3333a3",
+      "identity": [
+        65040,
+        405908,
+        28832,
+        1796155049114720473,
+        1796155049114720473
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase2_artifacts.py",
+      "sha256": "dbe8b15ab1ff8be56accead6cb1ede8b0004ebc28b46db33e890e411fddb5f08"
+    },
+    {
+      "bytes": 63462,
+      "candidate_relative_path": "scripts/verify_phase3_artifacts.py",
+      "git_blob": "0cdb8669e7effd63be36cba9fe2696bc0c5f9a03",
+      "identity": [
+        65040,
+        405909,
+        63462,
+        1796155049114720473,
+        1796155049114720473
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase3_artifacts.py",
+      "sha256": "a347ab50d0f6c3836fa26d6ab341b79e2b038badd9f9c0b39ec9376c1591f74b"
+    },
+    {
+      "bytes": 93560,
+      "candidate_relative_path": "scripts/verify_phase4_artifacts.py",
+      "git_blob": "352054c12d8c8c3ea1910751bb2e3c794b30165a",
+      "identity": [
+        65040,
+        405910,
+        93560,
+        1796155049114720473,
+        1796155049114720473
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase4_artifacts.py",
+      "sha256": "e1abc6d22549a4d990887d200eca8e0ea88bf9c0b619ba9ad8761b0fd50ea378"
+    },
+    {
+      "bytes": 130997,
+      "candidate_relative_path": "scripts/verify_phase5_artifacts.py",
+      "git_blob": "f5da562bcab89859d430687cfbc0bd7ecf04e8a0",
+      "identity": [
+        65040,
+        405911,
+        130997,
+        1796155049114720473,
+        1796155049114720473
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase5_artifacts.py",
+      "sha256": "8cfb28c1d2c3acc795756c544518d163242559bb165ec9ce0a5b18ae396eae3d"
+    },
+    {
+      "bytes": 19262,
+      "candidate_relative_path": "scripts/phase5_reference.py",
+      "git_blob": "a3b4e693dfeaa7d68d6d44621f76c1ff344886bf",
+      "identity": [
+        65040,
+        405874,
+        19262,
+        1796155049106720527,
+        1796155049106720527
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/phase5_reference.py",
+      "sha256": "97723b22963d83a362dc3c827e632c104c2e2cb54689653572f3e4154b4999bb"
+    },
+    {
+      "bytes": 21007,
+      "candidate_relative_path": "scripts/phase5_report_contract.py",
+      "git_blob": "4040ada0d1cc1ed0830036b4ac9c739a60948c41",
+      "identity": [
+        65040,
+        405875,
+        21007,
+        1796155049109923446,
+        1796155049109923446
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/phase5_report_contract.py",
+      "sha256": "ce18ff3cd2df0780dd2a24267f309a9ea35588fbdb47b8a747709160293b8a5c"
+    },
+    {
+      "bytes": 1074,
+      "candidate_relative_path": "fixtures/phase5/sources.json",
+      "git_blob": "2af79d77b29a8a148e4ac1c6e474177118c7f815",
+      "identity": [
+        65040,
+        405740,
+        1074,
+        1796155049095497924,
+        1796155049095497924
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/fixtures/phase5/sources.json",
+      "sha256": "dba5bfc757fd871d5e68133b6fce75002f83c6d5d7c70d1864bda4ccd654f0c4"
+    },
+    {
+      "bytes": 1329,
+      "candidate_relative_path": "fixtures/phase5/reference-vectors.json",
+      "git_blob": "f1c7a2bb194c817745b38d285ec470b4507df151",
+      "identity": [
+        65040,
+        405739,
+        1329,
+        1796155049095460122,
+        1796155049095460122
+      ],
+      "path": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/fixtures/phase5/reference-vectors.json",
+      "sha256": "072406d278800538bf2e05e6b8fe10874b9d5df320f920c4fbe8769324dbe5e0"
+    }
+  ],
+  "source_files_before_after_identical": true,
+  "started_utc": "2026-12-01T20:37:21.841848+00:00",
+  "status": "passed",
+  "verified_files_per_primary_repeat_tree": [
+    31,
+    31,
+    66,
+    49,
+    59
+  ],
+  "verified_frame_counts": [
+    10,
+    6,
+    8,
+    24,
+    14
+  ],
+  "verifier_process_count": 5
+}

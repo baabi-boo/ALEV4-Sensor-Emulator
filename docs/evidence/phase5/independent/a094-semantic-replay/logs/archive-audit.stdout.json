@@ -1,0 +1,27 @@
+{
+  "archive": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/local/phase5-local-f58da76.zip",
+  "archive_bytes": 1623799,
+  "archive_sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8",
+  "command_count": 24,
+  "directory_count": 0,
+  "file_count": 530,
+  "inventory_entries": 529,
+  "member_count": 530,
+  "original_filesystem_identities_reestablished": false,
+  "original_process_execution_authenticated": false,
+  "receipt_sha256": "2a1c987208dff4b0dc4beb5c7e7f201427c5dd80ecf8d087d4a502c3784375b8",
+  "repeat_check_count": 5,
+  "repeat_files_per_tree": [
+    31,
+    31,
+    66,
+    49,
+    59
+  ],
+  "scope": "archive_integrity_and_receipt_consistency",
+  "semantic_verification_executed": false,
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "source_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "status": "passed",
+  "uncompressed_file_bytes": 20399175
+}

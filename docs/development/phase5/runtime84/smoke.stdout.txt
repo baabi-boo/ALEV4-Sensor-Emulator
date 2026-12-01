@@ -1,0 +1,5 @@
+Package Name  | Version | Installation directory
+--------------+---------+-----------------------
+       image  |  2.14.0 | .../runtime84/usr/share/octave/packages/image-2.14.0
+  statistics  |   1.6.3 | .../usr/share/octave/packages/statistics-1.6.3
+PASS: Octave 8.4 runtime/package smoke

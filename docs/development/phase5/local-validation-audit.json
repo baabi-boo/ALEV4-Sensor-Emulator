@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.0",
+  "audit_status": "passed",
+  "scope": "Read-only audit of the complete exact-source local GNU Octave 9.4.0 aggregate",
+  "observed_started_utc": "2026-12-01T20:33:08.508104+00:00",
+  "observed_finished_utc": "2026-12-01T20:33:09.034719+00:00",
+  "initial_pending_observation": {
+    "observed_finished_utc": "2026-12-01T20:22:21.379205+00:00",
+    "audit_status": "pending_aggregate",
+    "aggregate_status": "running",
+    "recorded_command_count": 3,
+    "completed_zero_exit_commands": 2,
+    "receipt_snapshot": {
+      "bytes": 1745,
+      "sha256": "c85ad057ce390f667786c37200c448b3d4bc185535b71c0be23ae67badfa8daa"
+    },
+    "strict_complete_numerical_report_accepted": false
+  },
+  "input_root": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance-f58da76",
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "source_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "source_observation": {
+    "head_and_tree_match": true,
+    "clean_at_audit_time_including_hidden_index_flags": true,
+    "receipt_source_clean_at_start": true,
+    "receipt_source_clean_at_end": true
+  },
+  "aggregate": {
+    "status": "passed",
+    "release_accepted": true,
+    "development": false,
+    "started_utc": "2026-12-01T19:58:45.517862+00:00",
+    "finished_utc": "2026-12-01T20:32:09.692341+00:00",
+    "elapsed_seconds": 2004.174479,
+    "recorded_command_count": 24,
+    "all_24_commands_exit_zero": true,
+    "commands": [
+      {
+        "label": "dependencies-before",
+        "exit_code": 0
+      },
+      {
+        "label": "python-tests",
+        "exit_code": 0
+      },
+      {
+        "label": "all-numerical-gates",
+        "exit_code": 0
+      },
+      {
+        "label": "phase1-runner-failures",
+        "exit_code": 0
+      },
+      {
+        "label": "phase2-runner-failures",
+        "exit_code": 0
+      },
+      {
+        "label": "phase3-runner-failures",
+        "exit_code": 0
+      },
+      {
+        "label": "phase4-runner-failures",
+        "exit_code": 0
+      },
+      {
+        "label": "phase5-runner-failures",
+        "exit_code": 0
+      },
+      {
+        "label": "phase1-demo",
+        "exit_code": 0
+      },
+      {
+        "label": "phase1-demo-repeat",
+        "exit_code": 0
+      },
+      {
+        "label": "phase1-artifact-verification",
+        "exit_code": 0
+      },
+      {
+        "label": "phase2-demo",
+        "exit_code": 0
+      },
+      {
+        "label": "phase2-demo-repeat",
+        "exit_code": 0
+      },
+      {
+        "label": "phase2-artifact-verification",
+        "exit_code": 0
+      },
+      {
+        "label": "phase3-demo",
+        "exit_code": 0
+      },
+      {
+        "label": "phase3-demo-repeat",
+        "exit_code": 0
+      },
+      {
+        "label": "phase3-artifact-verification",
+        "exit_code": 0
+      },
+      {
+        "label": "phase4-demo",
+        "exit_code": 0
+      },
+      {
+        "label": "phase4-demo-repeat",
+        "exit_code": 0
+      },
+      {
+        "label": "phase4-artifact-verification",
+        "exit_code": 0
+      },
+      {
+        "label": "phase5-demo",
+        "exit_code": 0
+      },
+      {
+        "label": "phase5-demo-repeat",
+        "exit_code": 0
+      },
+      {
+        "label": "phase5-artifact-verification",
+        "exit_code": 0
+      },
+      {
+        "label": "dependencies-after",
+        "exit_code": 0
+      }
+    ],
+    "original_output_file_count": 530,
+    "execution_file_inventory_entries": 529,
+    "original_output_bytes": 20399175,
+    "complete_file_inventory_verified_against_actual_bytes": true,
+    "receipt_bytes": 98252,
+    "receipt_sha256": "2a1c987208dff4b0dc4beb5c7e7f201427c5dd80ecf8d087d4a502c3784375b8"
+  },
+  "python": {
+    "status": "passed",
+    "executed_test_methods": 527,
+    "reported_elapsed_seconds": 66.239,
+    "summary": "OK",
+    "skipped_tests_reported": false
+  },
+  "dependencies": {
+    "before_status": "passed",
+    "after_status": "passed",
+    "pins": {
+      "third_party/isetcam": "3e0253421752eb72f2d1353327dffd0d433abdaf",
+      "third_party/isethdrsensor": "ee2dacceb456516de3ecefadd72955154cf3cabe"
+    }
+  },
+  "numerical": {
+    "report_status": "passed",
+    "phase5_passed": true,
+    "runtime": "GNU Octave",
+    "runtime_version": "9.4.0",
+    "strict_complete_report_check_passed": true,
+    "group_totals": {
+      "phase5": 149,
+      "phase4": 111,
+      "phase3": 135,
+      "phase2": 62,
+      "phase1": 92
+    },
+    "total_distinct_groups": 549,
+    "suite_group_counts": {
+      "phase5": {
+        "profile": 12,
+        "normalization": 19,
+        "demosaic": 16,
+        "mapping": 14,
+        "logc4": 14,
+        "pipeline": 21,
+        "preview": 13,
+        "artifact_io": 21,
+        "demo_contract": 9,
+        "numerical_edges": 10
+      },
+      "phase4": {
+        "config": 9,
+        "core": 11,
+        "noise": 11,
+        "rng": 10,
+        "sequence": 12,
+        "spatial": 10,
+        "artifact_io": 20,
+        "demo_contract": 14,
+        "numerical_edges": 14
+      },
+      "phase3": {
+        "geometry": 12,
+        "geometry_edges": 10,
+        "sampling": 13,
+        "optics": 15,
+        "integration": 12,
+        "spatial_io": 28,
+        "numerical_edges": 17,
+        "demo_contract": 14,
+        "iset_spatial": 14
+      },
+      "phase2": {
+        "core": 9,
+        "config_edges": 7,
+        "noise": 8,
+        "raw_io": 16,
+        "numerical_edges": 8,
+        "spectral_properties": 7,
+        "demo_contract": 7
+      },
+      "phase1": {
+        "core": 13,
+        "config_edges": 4,
+        "spectral_properties": 6,
+        "input_representation": 7,
+        "fixture_edges": 7,
+        "numerical_edges": 6,
+        "poisson_edges": 6,
+        "raw_io": 15,
+        "demo_contract": 5,
+        "provenance_tests": 9,
+        "iset": 14
+      }
+    },
+    "complete_ordered_group_inventories_validated": true,
+    "phase5_artifact_cases": 305,
+    "phase5_geometry_schema_rejection_controls": 64,
+    "phase5_cfa_crop_cases": 16,
+    "iset_evidence": {
+      "phase3_spatial_group_count": 14,
+      "phase3_spatial_fixtures": [
+        "uniform",
+        "ramp",
+        "checker",
+        "edge"
+      ],
+      "phase1_historical_iset_group_count": 14,
+      "phase1_exposure_checks_passed": [
+        "first_exposure",
+        "second_exposure"
+      ],
+      "included_in_549_group_total": true,
+      "not_inferred_from_failure_fixtures": true,
+      "phase1_iset_individual_group_records_not_invented": true
+    }
+  },
+  "runner_failure_harnesses": {
+    "phase1": {
+      "status": "passed",
+      "listed_scenarios": 1,
+      "report_sha256": "a8cd1bb25c28dc2003dce8cebe50c20cd7fed388c7935352ab310b9cfa447a97",
+      "expected_nonzero_child_exits": 1
+    },
+    "phase2": {
+      "status": "passed",
+      "listed_scenarios": 5,
+      "report_sha256": "64da0ba9d29f140acb132b3d25cd53423342db5cb8484c0d26acd706d2d39107",
+      "expected_nonzero_child_exits": 5
+    },
+    "phase3": {
+      "status": "passed",
+      "listed_scenarios": 43,
+      "report_sha256": "ed44a8914bae6ca5c57cee6b1f6bb1e8c6689b270bcfca6f66a216505d37eee3",
+      "expected_nonzero_child_exits": 42,
+      "fixture_suites_only": true,
+      "numerical_acceptance_executed": false
+    },
+    "phase4": {
+      "status": "passed",
+      "listed_scenarios": 163,
+      "report_sha256": "c490b28380f6f23dc8e669ed2b50437164c6b5d033e4ad7738ad8c5cd0ab8dc6",
+      "expected_nonzero_child_exits": 162,
+      "fixture_suites_only": true,
+      "numerical_acceptance_executed": false,
+      "separate_positive_fixture_control_count": 1,
+      "iset_computation_executed": false
+    },
+    "phase5": {
+      "status": "passed",
+      "listed_scenarios": 219,
+      "report_sha256": "7526702d8b62d0894819669b777a8c163ece7d4410950551fdef399566209403",
+      "expected_nonzero_child_exits": 218,
+      "fixture_suites_only": true,
+      "numerical_acceptance_executed": false,
+      "separate_positive_fixture_control_count": 1,
+      "iset_computation_executed": false
+    }
+  },
+  "artifact_verifier_receipts": {
+    "phase1": {
+      "status": "passed",
+      "frames": 10,
+      "files_per_tree": 31,
+      "report_sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76",
+      "compared_demo_byte_identical": true
+    },
+    "phase2": {
+      "status": "passed",
+      "frames": 6,
+      "files_per_tree": 31,
+      "report_sha256": "2c4da2df9117b91c67b4451d1f0131f5aaa40e4ca801e634a31950fc9e1c3420",
+      "compared_demo_byte_identical": true
+    },
+    "phase3": {
+      "status": "passed",
+      "frames": 8,
+      "files_per_tree": 66,
+      "report_sha256": "5eaf6d870a00972ae31b82b6dd4ae1d8b895b4cd8e40d664b39649a39e38d870",
+      "compared_demo_byte_identical": true
+    },
+    "phase4": {
+      "status": "passed",
+      "frames": 24,
+      "files_per_tree": 49,
+      "report_sha256": "2022da98ce4ba367ef5c6559e7f8bfffba074296cba2b433d87b28b1187faebd",
+      "compared_demo_byte_identical": true
+    },
+    "phase5": {
+      "status": "passed",
+      "frames": 14,
+      "files_per_tree": 59,
+      "report_sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353",
+      "compared_demo_byte_identical": true
+    }
+  },
+  "repeat_checks": [
+    {
+      "phase": 1,
+      "actual_file_identities_disjoint_at_audit": true,
+      "directories_distinct_at_audit": true,
+      "primary_file_count": 31,
+      "repeat_file_count": 31,
+      "corresponding_bytes_identical": true,
+      "separate_native_invocations_recorded": true
+    },
+    {
+      "phase": 2,
+      "actual_file_identities_disjoint_at_audit": true,
+      "directories_distinct_at_audit": true,
+      "primary_file_count": 31,
+      "repeat_file_count": 31,
+      "corresponding_bytes_identical": true,
+      "separate_native_invocations_recorded": true
+    },
+    {
+      "phase": 3,
+      "actual_file_identities_disjoint_at_audit": true,
+      "directories_distinct_at_audit": true,
+      "primary_file_count": 66,
+      "repeat_file_count": 66,
+      "corresponding_bytes_identical": true,
+      "separate_native_invocations_recorded": true
+    },
+    {
+      "phase": 4,
+      "actual_file_identities_disjoint_at_audit": true,
+      "directories_distinct_at_audit": true,
+      "primary_file_count": 49,
+      "repeat_file_count": 49,
+      "corresponding_bytes_identical": true,
+      "separate_native_invocations_recorded": true
+    },
+    {
+      "phase": 5,
+      "actual_file_identities_disjoint_at_audit": true,
+      "directories_distinct_at_audit": true,
+      "primary_file_count": 59,
+      "repeat_file_count": 59,
+      "corresponding_bytes_identical": true,
+      "separate_native_invocations_recorded": true
+    }
+  ],
+  "input_report_digests": {
+    "acceptance.json": {
+      "bytes": 98252,
+      "sha256": "2a1c987208dff4b0dc4beb5c7e7f201427c5dd80ecf8d087d4a502c3784375b8"
+    },
+    "phase3/validation/phase3-validation.json": {
+      "bytes": 97837,
+      "sha256": "40a62fc100a77e93cd613d52afc0b628a0b8fb6102656832c2e8f46ad7260fa9"
+    },
+    "phase3/validation/phase3-acceptance.json": {
+      "bytes": 11675,
+      "sha256": "5eaf6d870a00972ae31b82b6dd4ae1d8b895b4cd8e40d664b39649a39e38d870"
+    },
+    "logs/24-dependencies-after.stdout.txt": {
+      "bytes": 230,
+      "sha256": "88bebd83cb2cc337cc5279f8c89547c44b486c040c27a8d01a8f7652118a1ed4"
+    },
+    "logs/02-python-tests.stderr.txt": {
+      "bytes": 94149,
+      "sha256": "6c7d3831402b5a32bf001c4216ff98b12c5f84feec92714cb822f9733b7ae2a7"
+    },
+    "logs/01-dependencies-before.stdout.txt": {
+      "bytes": 230,
+      "sha256": "88bebd83cb2cc337cc5279f8c89547c44b486c040c27a8d01a8f7652118a1ed4"
+    },
+    "phase4/validation/phase4-acceptance.json": {
+      "bytes": 25904,
+      "sha256": "2022da98ce4ba367ef5c6559e7f8bfffba074296cba2b433d87b28b1187faebd"
+    },
+    "phase4/validation/phase4-validation.json": {
+      "bytes": 144591,
+      "sha256": "12320206ca91ef5aa15b60abb6ab836c7d25a7a4f309ed658d05adfa97b1dd0e"
+    },
+    "phase5/validation/phase5-validation.json": {
+      "bytes": 170621,
+      "sha256": "5f52310a84bbd8ea9fc202c943f92fd11eafb1801e75ad6dd4be516c0f9008bc"
+    },
+    "phase5/validation/phase3-runner-failures.json": {
+      "bytes": 17610,
+      "sha256": "ed44a8914bae6ca5c57cee6b1f6bb1e8c6689b270bcfca6f66a216505d37eee3"
+    },
+    "phase5/validation/phase2-runner-failures.json": {
+      "bytes": 1290,
+      "sha256": "64da0ba9d29f140acb132b3d25cd53423342db5cb8484c0d26acd706d2d39107"
+    },
+    "phase5/validation/phase5-runner-failures.json": {
+      "bytes": 88876,
+      "sha256": "7526702d8b62d0894819669b777a8c163ece7d4410950551fdef399566209403"
+    },
+    "phase5/validation/phase4-runner-failures.json": {
+      "bytes": 66066,
+      "sha256": "c490b28380f6f23dc8e669ed2b50437164c6b5d033e4ad7738ad8c5cd0ab8dc6"
+    },
+    "phase5/validation/phase1-runner-failures.json": {
+      "bytes": 235,
+      "sha256": "a8cd1bb25c28dc2003dce8cebe50c20cd7fed388c7935352ab310b9cfa447a97"
+    },
+    "phase5/validation/phase5-acceptance.json": {
+      "bytes": 16048,
+      "sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353"
+    },
+    "phase5/validation/phase4-regression/phase4-validation.json": {
+      "bytes": 144591,
+      "sha256": "12320206ca91ef5aa15b60abb6ab836c7d25a7a4f309ed658d05adfa97b1dd0e"
+    },
+    "phase5/validation/phase4-regression/phase3-regression/phase3-validation.json": {
+      "bytes": 97837,
+      "sha256": "40a62fc100a77e93cd613d52afc0b628a0b8fb6102656832c2e8f46ad7260fa9"
+    },
+    "phase5/validation/phase4-regression/phase3-regression/phase2-regression/phase2-validation.json": {
+      "bytes": 39047,
+      "sha256": "f3609429724ae6bd5a26c29853eccbb908803b6f26a5fa9b646e97033484e72b"
+    },
+    "phase5/validation/phase4-regression/phase3-regression/phase2-regression/phase1-regression/phase1-validation.json": {
+      "bytes": 25075,
+      "sha256": "c6cc1ab7198b67ff09fe6e7b062d2dff8f22e4b4a2cc87174310e9f2b2f7f9fd"
+    },
+    "phase1/validation/phase1-validation.json": {
+      "bytes": 25075,
+      "sha256": "c6cc1ab7198b67ff09fe6e7b062d2dff8f22e4b4a2cc87174310e9f2b2f7f9fd"
+    },
+    "phase1/validation/phase1-acceptance.json": {
+      "bytes": 624,
+      "sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76"
+    },
+    "phase2/validation/phase2-validation.json": {
+      "bytes": 39047,
+      "sha256": "f3609429724ae6bd5a26c29853eccbb908803b6f26a5fa9b646e97033484e72b"
+    },
+    "phase2/validation/phase2-acceptance.json": {
+      "bytes": 5019,
+      "sha256": "2c4da2df9117b91c67b4451d1f0131f5aaa40e4ca801e634a31950fc9e1c3420"
+    }
+  },
+  "complete_local_acceptance_audited": true,
+  "native_or_python_test_suites_rerun_by_this_audit": false,
+  "fresh_semantic_artifact_replay_executed_by_this_audit": false,
+  "archive_packaged_or_audited": false,
+  "hosted_ci_executed_by_this_task": false,
+  "native_matlab_executed": false,
+  "calibrated_alev4": false,
+  "original_outputs_modified": false,
+  "scope_limit": "This verifies original local aggregate receipts, frozen report inventories, actual file hashes and current repeat identities. It does not authenticate execution cryptographically, reexecute scientific suites, perform a new semantic artifact replay, or establish hosted CI/project release closure."
+}

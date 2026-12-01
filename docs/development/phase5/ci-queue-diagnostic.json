@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "read_only_github_queue_diagnosis",
+  "repository": "baabi-boo/ALEV4-Sensor-Emulator",
+  "candidate_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "candidate_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "observations_started_utc": "2026-12-01T20:06:41+00:00",
+  "observations_completed_utc": "2026-12-01T20:07:43+00:00",
+  "conclusion": "queued_cause_not_reported",
+  "actionable_cause_reported_in_inspected_fields": null,
+  "execution_observed": false,
+  "runtime_observed": null,
+  "candidate_ci_acceptance_verified": false,
+  "workflow_mutations_performed": false,
+  "run": {
+    "request_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713",
+    "data": {
+      "id": 46732193713,
+      "name": "Phase 5 synthetic color validation",
+      "head_branch": "main",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "path": ".github/workflows/phase5-tests.yml",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-01T19:57:25Z",
+      "workflow_id": 437461086,
+      "check_suite_id": 126392203586,
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713"
+    }
+  },
+  "checks": {
+    "request_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/commits/f58da7608961410763f1d3dcc2f1302aba7a4968/check-runs",
+    "total_count": 6,
+    "check_runs": [
+      {
+        "id": 142946300614,
+        "name": "octave-validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:26Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732194005/job/142946300614",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946300614/annotations"
+        },
+        "check_suite": {
+          "id": 126392204619
+        }
+      },
+      {
+        "id": 142946297125,
+        "name": "octave-validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193759/job/142946297125",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946297125/annotations"
+        },
+        "check_suite": {
+          "id": 126392203685
+        }
+      },
+      {
+        "id": 142946296776,
+        "name": "octave-validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193765/job/142946296776",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946296776/annotations"
+        },
+        "check_suite": {
+          "id": 126392203680
+        }
+      },
+      {
+        "id": 142946296315,
+        "name": "octave-validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193745/job/142946296315",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946296315/annotations"
+        },
+        "check_suite": {
+          "id": 126392203658
+        }
+      },
+      {
+        "id": 142946296228,
+        "name": "octave-validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/job/142946296228",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946296228/annotations"
+        },
+        "check_suite": {
+          "id": 126392203586
+        }
+      },
+      {
+        "id": 142946295830,
+        "name": "submodule-links",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "details_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193706/job/142946295830",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-runs/142946295830/annotations"
+        },
+        "check_suite": {
+          "id": 126392203550
+        }
+      }
+    ]
+  },
+  "phase5_job": {
+    "request_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/jobs",
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 142946296228,
+        "run_id": 46732193713,
+        "workflow_name": "Phase 5 synthetic color validation",
+        "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+        "run_attempt": 1,
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-01T19:57:25Z",
+        "started_at": "2026-12-01T19:57:25Z",
+        "completed_at": null,
+        "name": "octave-validation",
+        "steps": [],
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": "",
+        "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/job/142946296228"
+      }
+    ]
+  },
+  "pending_deployments": {
+    "request_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/pending_deployments",
+    "data": []
+  },
+  "artifacts": {
+    "request_url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/artifacts",
+    "data": {
+      "total_count": 0,
+      "artifacts": []
+    }
+  },
+  "direct_public_rest_confirmation": {
+    "url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713",
+    "observed_at_utc": "2026-12-01T20:07:16.192373+00:00",
+    "request_headers": {
+      "Cache-Control": "no-cache",
+      "Accept": "application/vnd.github+json"
+    },
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Tue, 01 Dec 2026 20:07:21 GMT",
+      "Age": null,
+      "Cache-Control": "public, max-age=60, s-maxage=60",
+      "ETag": "W/\"39c9de05a5e6c29b44380d56eb21691e5102bee5da7f523e247e1ec1930b76b9\"",
+      "X-GitHub-Request-Id": "E630:1B7B87:14923B4:400548A:6B0F28F8"
+    },
+    "run": {
+      "id": 46732193713,
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713"
+    }
+  },
+  "endpoint_limitations": [
+    {
+      "url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/jobs/142946296228",
+      "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "interpretation": "Connector endpoint routing limitation; not a reported workflow blocker. The permitted run/jobs route supplied the full job metadata."
+    },
+    {
+      "url": "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/check-suites/126392203586",
+      "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "interpretation": "Connector endpoint routing limitation. The permitted commit/check-runs route supplied all six checks."
+    }
+  ],
+  "limitations": [
+    "These are timestamped API observations, not execution or acceptance receipts.",
+    "A queued job's prefilled started_at/run_started_at does not prove any step executed.",
+    "No runner was assigned in the inspected Phase5 job metadata; no executed steps or artifact bytes were available.",
+    "All six inspected check outputs had null title/summary/text and zero annotations. The empty pending_deployments response does not establish the absence of every possible approval or account constraint.",
+    "No billing, concurrency, permission, service-incident or other cause is inferred. GitHub did not report an actionable reason in the inspected fields.",
+    "The direct no-cache public GET confirms the connector's queued result against a fresh successful GitHub HTTP response.",
+    "No workflow rerun/cancel/approval, account/settings/billing change, browser login or other GitHub mutation was performed.",
+    "A later observation is required before recording execution, runtime, completion or success."
+  ]
+}

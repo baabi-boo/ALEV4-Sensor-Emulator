@@ -1,0 +1,14 @@
+{
+  "cause": "The reporting probe supplied its files cell array unwrapped to struct, expanding each bundle diagnostic into one struct per file. The final Python presentation expected one scalar record per bundle.",
+  "complete_phase_acceptance": false,
+  "error": "TypeError: list indices must be integers or slices, not str",
+  "executed_probe_sha256": "5ea82fe9eb9f4d9f054725ea1a9fb1cd800942181a424921cf50144a5fd11732",
+  "native_process_exit_code": 0,
+  "native_read_assertions_passed": true,
+  "original_demo_bytes_and_identities_unchanged": true,
+  "original_machine_outputs_preserved_unchanged": true,
+  "outer_coordination_command_exit_code": 1,
+  "release_accepted": false,
+  "source_simulator_modified": false,
+  "status": "report_shape_correction_required"
+}

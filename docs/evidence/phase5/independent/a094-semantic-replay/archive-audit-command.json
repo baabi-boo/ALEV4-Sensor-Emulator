@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/development/phase5/audit_archive.py",
+    "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/local/phase5-local-f58da76.zip",
+    "--expected-commit",
+    "f58da7608961410763f1d3dcc2f1302aba7a4968",
+    "--expected-tree",
+    "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a"
+  ],
+  "auditor_source": {
+    "bytes": 12988,
+    "identity": [
+      65040,
+      265162,
+      12988,
+      1796155452127580292,
+      1796155452127580292
+    ],
+    "path": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/development/phase5/audit_archive.py",
+    "sha256": "cfd95e3db7157e816eb870c9630eeb7d3d75f48b5cb1097bdf4620910ae0d4a0"
+  },
+  "cwd": "/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator",
+  "exit_code": 0,
+  "finished_utc": "2026-12-01T20:37:22.089759+00:00",
+  "started_utc": "2026-12-01T20:37:21.890996+00:00",
+  "stderr": "logs/archive-audit.stderr.txt",
+  "stdout": "logs/archive-audit.stdout.json"
+}

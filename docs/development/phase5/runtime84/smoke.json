@@ -1,0 +1,14 @@
+{
+  "scope": "local_runtime_readiness_only",
+  "exit_code": 0,
+  "argv": [
+    "/workspace/scratch/396522f6c482/runtime84/bin/octave",
+    "--no-gui",
+    "--quiet",
+    "--eval",
+    "pkg ('prefix','/workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages','/workspace/scratch/396522f6c482/runtime84/usr/lib/x86_64-linux-gnu/octave/packages'); pkg rebuild; pkg list; assert(strcmp(version,'8.4.0')); pkg load image; pkg load statistics; a=uint8([1 2;3 4]); assert(isequal(imresize(a,1),a)); assert(normcdf(0)==0.5); disp('PASS: Octave 8.4 runtime/package smoke');"
+  ],
+  "host": "Debian 13 amd64",
+  "octave_version": "8.4.0",
+  "github_ci_execution": false
+}

@@ -23,7 +23,10 @@ This satisfies the entry requirement; it is not Phase 5 acceptance.
 GNU Octave 9.4.0, image 2.16.0 and statistics 1.7.3 were provisioned in this
 chat's temporary workspace from signed Debian packages. No system installation,
 dependency pin update, upstream source edit or native MATLAB pass is claimed.
-Python is 3.12.14. Runtime provisioning is distinct from test execution.
+The initial workspace used Python 3.12.14. After executor replacement, the
+[interpreter observation](runtime-observation.json) and retention record identify
+Python 3.12.16. Earlier entry results keep their original runtime association.
+Runtime provisioning is distinct from test execution.
 
 The implementation contract is [PHASE5_DESIGN.md](../../PHASE5_DESIGN.md),
 the independently reviewed source register is

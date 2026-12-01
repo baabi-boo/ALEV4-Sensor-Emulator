@@ -1,0 +1,35 @@
+warning: function /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/shadow9/median.m shadows a core library function
+warning: called from
+    /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: function /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/shadow9/mad.m shadows a core library function
+warning: called from
+    /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: function /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/shadow9/var.m shadows a core library function
+warning: called from
+    /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: function /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/shadow9/std.m shadows a core library function
+warning: called from
+    /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+
+warning: function /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/shadow9/mean.m shadows a core library function
+warning: called from
+    /workspace/scratch/396522f6c482/runtime84/usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+

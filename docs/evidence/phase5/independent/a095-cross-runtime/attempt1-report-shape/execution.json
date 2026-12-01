@@ -1,0 +1,746 @@
+{
+  "argv": [
+    "/workspace/scratch/396522f6c482/runtime84/bin/octave",
+    "--no-gui",
+    "--quiet",
+    "--eval",
+    "addpath('/workspace/scratch/396522f6c482/phase5-candidate-f58da76-octave84/matlab'); setup_project(false); addpath('/workspace/scratch/396522f6c482/ALEV4-Sensor-Emulator/docs/evidence/phase5/independent/a095-cross-runtime'); r=a095_read_four('/workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance-f58da76/phase5/demo','9.4.0','8.4.0'); disp(jsonencode(r));"
+  ],
+  "bundle_count": 4,
+  "candidate_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "candidate_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "complete_phase_acceptance": false,
+  "cross_runtime_generation_identity_established": false,
+  "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76-octave84",
+  "elapsed_seconds": 14.50580812699991,
+  "finished_utc": "2026-12-01T20:33:17.768684+00:00",
+  "host": "Debian 13 amd64",
+  "hosted_ci_executed": false,
+  "native_matlab_executed": false,
+  "original_demo_bytes_and_identities_unchanged": true,
+  "original_demo_file_count": 59,
+  "original_demo_inventory": {
+    "color_patches-preview.json": {
+      "bytes": 636,
+      "identity": [
+        65040,
+        532185,
+        636,
+        1796156972172290243,
+        1796156972172290243,
+        1
+      ],
+      "sha256": "b48c3b8da6f6d53b07da5098856c6a05de1466002d50b1c7b338b8ecea2954c8"
+    },
+    "color_patches.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532184,
+        155,
+        1796156972170135633,
+        1796156972170135633,
+        1
+      ],
+      "sha256": "5685864f2c58b97e4ea54f388e58deb1101b87993213550bcb178c463b05dbcb"
+    },
+    "color_patches/color.json": {
+      "bytes": 11159,
+      "identity": [
+        65040,
+        532183,
+        11159,
+        1796156970599548367,
+        1796156970599548367,
+        1
+      ],
+      "sha256": "96081a53db8e9f3ef658fec4243ed2a00e45aaf4a4a4e748c5de5b09e9108310"
+    },
+    "color_patches/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532181,
+        6478,
+        1796156970226787352,
+        1796156970226787352,
+        1
+      ],
+      "sha256": "ce75725e68ec56aff25c2c362cab7395cc1db7a3b549d29beaa112c1df543e15"
+    },
+    "dual_handoff-preview.json": {
+      "bytes": 635,
+      "identity": [
+        65040,
+        532192,
+        635,
+        1796156975891226389,
+        1796156975891226389,
+        1
+      ],
+      "sha256": "f26f0ad355df7f62b1980f7c6f620c9c5d187f5703ca1d92928247349c0d6250"
+    },
+    "dual_handoff.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532191,
+        155,
+        1796156975889409890,
+        1796156975889409890,
+        1
+      ],
+      "sha256": "01b2c56c5b03c4007fbbdceb238c9d385da47d65cd695e4627b12cf5085dbf09"
+    },
+    "dual_handoff/color.json": {
+      "bytes": 13399,
+      "identity": [
+        65040,
+        532190,
+        13399,
+        1796156973882806219,
+        1796156973882806219,
+        1
+      ],
+      "sha256": "674213ce7b7cd71fd1b5ca8ca1accd87365ad427b5bd5f6371309ef46cec57ca"
+    },
+    "dual_handoff/data.bin": {
+      "bytes": 6942,
+      "identity": [
+        65040,
+        532189,
+        6942,
+        1796156973434270241,
+        1796156973434270241,
+        1
+      ],
+      "sha256": "cbfd0eb9ab79dab4224e1e239bf6d2a42a30127ce096acb0475ce1a6e662f51f"
+    },
+    "dual_rails-preview.json": {
+      "bytes": 637,
+      "identity": [
+        65040,
+        532197,
+        637,
+        1796156979675517747,
+        1796156979675517747,
+        1
+      ],
+      "sha256": "f9aeb93081b0b6feae1756d6c2df2e85e146e798306b553cf7e065377e7b5bad"
+    },
+    "dual_rails.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532196,
+        155,
+        1796156979673543860,
+        1796156979673543860,
+        1
+      ],
+      "sha256": "a961d304a005567a0767b318e53c369a7789727d2d65d3f293346b9a5ec8c226"
+    },
+    "dual_rails/color.json": {
+      "bytes": 13399,
+      "identity": [
+        65040,
+        532195,
+        13399,
+        1796156977704226538,
+        1796156977704226538,
+        1
+      ],
+      "sha256": "4ea686090c46e04c63610148c59d7f78b964010c336c924dc1b872429e65d846"
+    },
+    "dual_rails/data.bin": {
+      "bytes": 6942,
+      "identity": [
+        65040,
+        532194,
+        6942,
+        1796156977263577950,
+        1796156977263577950,
+        1
+      ],
+      "sha256": "322a147c5e6657899fd1b84b136338cef25e688db8737add3ca42a631f9cc7d6"
+    },
+    "phase5-demo-summary.json": {
+      "bytes": 14672,
+      "identity": [
+        65040,
+        532137,
+        14672,
+        1796157029459032529,
+        1796157029459032529,
+        1
+      ],
+      "sha256": "966e52ddc4eb97d2de5707699404d638b16e2f1426f88415eb90e1d28c45a212"
+    },
+    "single_dark-preview.json": {
+      "bytes": 635,
+      "identity": [
+        65040,
+        532142,
+        635,
+        1796156948708000717,
+        1796156948708000717,
+        1
+      ],
+      "sha256": "e8ae9b9c1dde7e703f93b007f8ea7d0c32a288209557bb81330a5ae6faa3a359"
+    },
+    "single_dark.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532141,
+        155,
+        1796156948706201702,
+        1796156948706201702,
+        1
+      ],
+      "sha256": "f506b616fbc009faea7efd29334e7a7c5434d193ae910e0adba89493b5eddb37"
+    },
+    "single_dark/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532140,
+        11162,
+        1796156947201009179,
+        1796156947201009179,
+        1
+      ],
+      "sha256": "25fc3ca50bc908a096e3684a1462f63e200fc804b100f0420fb48d8e3f93b54e"
+    },
+    "single_dark/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532139,
+        6478,
+        1796156946825789123,
+        1796156946825789123,
+        1
+      ],
+      "sha256": "7ab7cac52dab77cabed7b831bb975647e77d2b1f27850b120c61ba3d7cad7dc5"
+    },
+    "single_edge-preview.json": {
+      "bytes": 635,
+      "identity": [
+        65040,
+        532179,
+        635,
+        1796156969183086382,
+        1796156969183086382,
+        1
+      ],
+      "sha256": "4fd9c06bd54c06b4c050b4a8754b130283d8ef10e47aeeb95a4a627aad65cf8d"
+    },
+    "single_edge.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532178,
+        155,
+        1796156969181423083,
+        1796156969181423083,
+        1
+      ],
+      "sha256": "a503bdbc2118e496e5ae89b6a5f8cc65dc4babf039e95e058c5115c880a80e34"
+    },
+    "single_edge/color.json": {
+      "bytes": 11873,
+      "identity": [
+        65040,
+        532176,
+        11873,
+        1796156967466767906,
+        1796156967466767906,
+        1
+      ],
+      "sha256": "476347af53ceee30efc89a97cb01ebc4e795bc88441a4b94ed63d9fdb3824a01"
+    },
+    "single_edge/data.bin": {
+      "bytes": 6550,
+      "identity": [
+        65040,
+        532175,
+        6550,
+        1796156967079401353,
+        1796156967079401353,
+        1
+      ],
+      "sha256": "5f3f4fe2dd1fa2046fad86b502f704cd34707a767c09667920da143a77ad339a"
+    },
+    "single_flat_bggr-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532152,
+        634,
+        1796156955507800670,
+        1796156955507800670,
+        1
+      ],
+      "sha256": "d54f8dc4a6cacb9c5249f3db4065ec83001715010a5b241bc5661aa1f8520e8e"
+    },
+    "single_flat_bggr.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532151,
+        155,
+        1796156955505810139,
+        1796156955505810139,
+        1
+      ],
+      "sha256": "237b9603ff711dd0b2f33d792851351b5cfd02ec3b83732f722522f09c1de4fe"
+    },
+    "single_flat_bggr/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532150,
+        11162,
+        1796156953697670667,
+        1796156953697670667,
+        1
+      ],
+      "sha256": "3054ce5723f195134f3824d765bdb6d4d4da1eaafb68ac361c45ba357f4b07ab"
+    },
+    "single_flat_bggr/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532149,
+        6478,
+        1796156953279329568,
+        1796156953279329568,
+        1
+      ],
+      "sha256": "f9e0b8a19c3cc0f6cc923557e83450eccb17d3e90cb4babeca51c147476a5565"
+    },
+    "single_flat_gbrg-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532162,
+        634,
+        1796156962285633811,
+        1796156962285633811,
+        1
+      ],
+      "sha256": "d54f8dc4a6cacb9c5249f3db4065ec83001715010a5b241bc5661aa1f8520e8e"
+    },
+    "single_flat_gbrg.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532161,
+        155,
+        1796156962283649190,
+        1796156962283649190,
+        1
+      ],
+      "sha256": "237b9603ff711dd0b2f33d792851351b5cfd02ec3b83732f722522f09c1de4fe"
+    },
+    "single_flat_gbrg/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532160,
+        11162,
+        1796156960519425474,
+        1796156960519425474,
+        1
+      ],
+      "sha256": "46cf545a6cb668723d57a15ccca5ab7af9cc54853ba1f062eb99b00f27b6b58c"
+    },
+    "single_flat_gbrg/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532159,
+        6478,
+        1796156960102854024,
+        1796156960102854024,
+        1
+      ],
+      "sha256": "379416853e6e315e5122fa90d1fdd124a3dbac2cecd5b5c19bc8b9abe003f4fb"
+    },
+    "single_flat_grbg-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532157,
+        634,
+        1796156958921070453,
+        1796156958921070453,
+        1
+      ],
+      "sha256": "d54f8dc4a6cacb9c5249f3db4065ec83001715010a5b241bc5661aa1f8520e8e"
+    },
+    "single_flat_grbg.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532156,
+        155,
+        1796156958918975863,
+        1796156958918975863,
+        1
+      ],
+      "sha256": "237b9603ff711dd0b2f33d792851351b5cfd02ec3b83732f722522f09c1de4fe"
+    },
+    "single_flat_grbg/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532155,
+        11162,
+        1796156957125107826,
+        1796156957125107826,
+        1
+      ],
+      "sha256": "65ae1a552d7f84daa70c41bfbea6c0f8b42205c1e5491e810ffb2a09026f947c"
+    },
+    "single_flat_grbg/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532154,
+        6478,
+        1796156956712044349,
+        1796156956712044349,
+        1
+      ],
+      "sha256": "05ea3b0d0ee6d0564b9d6c78d118e85815783e008ce27bf5e1148c77bdcb7664"
+    },
+    "single_flat_rggb-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532147,
+        634,
+        1796156952042273990,
+        1796156952042273990,
+        1
+      ],
+      "sha256": "d54f8dc4a6cacb9c5249f3db4065ec83001715010a5b241bc5661aa1f8520e8e"
+    },
+    "single_flat_rggb.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532146,
+        155,
+        1796156952039207518,
+        1796156952039207518,
+        1
+      ],
+      "sha256": "237b9603ff711dd0b2f33d792851351b5cfd02ec3b83732f722522f09c1de4fe"
+    },
+    "single_flat_rggb/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532145,
+        11162,
+        1796156950214008282,
+        1796156950214008282,
+        1
+      ],
+      "sha256": "c027021a1a7f2f10c566b61fa80910160cd3afdf735882021110d5112ed1199a"
+    },
+    "single_flat_rggb/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532144,
+        6478,
+        1796156949803738913,
+        1796156949803738913,
+        1
+      ],
+      "sha256": "6de3cfdeae484497eda7ea1b144666ba9b703a3e3bfb0ef0c5f39e9a56c3b9a3"
+    },
+    "single_ramp_signed-preview.json": {
+      "bytes": 636,
+      "identity": [
+        65040,
+        532172,
+        636,
+        1796156965860091413,
+        1796156965860091413,
+        1
+      ],
+      "sha256": "28c604acc727d1f30e6467535c8040ba5e0653d8e947dc2cf2636f326c695317"
+    },
+    "single_ramp_signed.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532171,
+        155,
+        1796156965858321877,
+        1796156965858321877,
+        1
+      ],
+      "sha256": "c16b13c11309d86cd5b99c7b00cd852ec5ec99fded71d37f83d2a18ae9e9d853"
+    },
+    "single_ramp_signed/color.json": {
+      "bytes": 11877,
+      "identity": [
+        65040,
+        532169,
+        11877,
+        1796156963986955696,
+        1796156963986955696,
+        1
+      ],
+      "sha256": "94f1db0dd0584bd0d199c6b4cd5cec7825b0ac8777711089729281e6728c4c53"
+    },
+    "single_ramp_signed/data.bin": {
+      "bytes": 6550,
+      "identity": [
+        65040,
+        532168,
+        6550,
+        1796156963534996406,
+        1796156963534996406,
+        1
+      ],
+      "sha256": "1dad21aa136fd6c2c315d795bb457968d06ff6f5052e76d4b84a133914dd0697"
+    },
+    "structured_crop_dual-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532206,
+        634,
+        1796157023970774840,
+        1796157023970774840,
+        1
+      ],
+      "sha256": "ae709c6fd58c0889d949c5979b1c2c4673f7074eed9e1d3c1871ed54f134c575"
+    },
+    "structured_crop_dual.ppm": {
+      "bytes": 71,
+      "identity": [
+        65040,
+        532205,
+        71,
+        1796157023969057022,
+        1796157023969057022,
+        1
+      ],
+      "sha256": "09f0105986ac4d29ef63ba88f2187a1165c9a72981945340f615096450989544"
+    },
+    "structured_crop_dual/color.json": {
+      "bytes": 14520,
+      "identity": [
+        65040,
+        532212,
+        14520,
+        1796157006655800077,
+        1796157006655800077,
+        1
+      ],
+      "sha256": "02a72c36cf48cd4d28ebd0794aa821a748012f8870a5498c8a28484e00dc22c8"
+    },
+    "structured_crop_dual/data.bin": {
+      "bytes": 3206,
+      "identity": [
+        65040,
+        532208,
+        3206,
+        1796157005486649526,
+        1796157005486649526,
+        1
+      ],
+      "sha256": "6f704e9981ccfacfc52fd9a429140f386ab474d402f2be779153df79d23c5cb5"
+    },
+    "structured_crop_dual/source/data.bin": {
+      "bytes": 12602,
+      "identity": [
+        65040,
+        532210,
+        12602,
+        1796157005522649259,
+        1796157005522649259,
+        1
+      ],
+      "sha256": "1f73e72f7f7b7295630873e1c73687107726f9b9752810bb1d0ecf591594bf1a"
+    },
+    "structured_crop_dual/source/structured.json": {
+      "bytes": 33657,
+      "identity": [
+        65040,
+        532211,
+        33657,
+        1796157005530649199,
+        1796157005530649199,
+        1
+      ],
+      "sha256": "1bc07d7a2c780903d25199543128eb5721214b60061caca62e911b19cbceed4a"
+    },
+    "structured_crop_single-preview.json": {
+      "bytes": 634,
+      "identity": [
+        65040,
+        532202,
+        634,
+        1796156983079536136,
+        1796156983079536136,
+        1
+      ],
+      "sha256": "afd14a8c9ba08c9bf9409ffb0ecbe6b5cc88284e251b980da37b04db9ae25e2b"
+    },
+    "structured_crop_single.ppm": {
+      "bytes": 71,
+      "identity": [
+        65040,
+        532201,
+        71,
+        1796156983078070270,
+        1796156983078070270,
+        1
+      ],
+      "sha256": "836c885e293d581919152115275c6803a2adf118974ca84864197a040cfb78e9"
+    },
+    "structured_crop_single/color.json": {
+      "bytes": 11845,
+      "identity": [
+        65040,
+        532200,
+        11845,
+        1796156981250078931,
+        1796156981250078931,
+        1
+      ],
+      "sha256": "b815a29377b942e76a1e42b338ee347f97bc5927a7e5f9f5020ba6b25a154ff1"
+    },
+    "structured_crop_single/data.bin": {
+      "bytes": 2966,
+      "identity": [
+        65040,
+        532199,
+        2966,
+        1796156980883847911,
+        1796156980883847911,
+        1
+      ],
+      "sha256": "33f0453941a3968d86e9883ea56cdccb8b24655bb9fbbaf81fcce5ff3d589d8d"
+    },
+    "unknown_physical-preview.json": {
+      "bytes": 635,
+      "identity": [
+        65040,
+        532227,
+        635,
+        1796157029278091586,
+        1796157029278091586,
+        1
+      ],
+      "sha256": "219cf5ff2d6dee0a54b9105373e9042d00a4f475ecf6ff6de36d265e0903f772"
+    },
+    "unknown_physical.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532226,
+        155,
+        1796157029275972185,
+        1796157029275972185,
+        1
+      ],
+      "sha256": "7de16192a0f3f1330750c789ba009b0b4dfcbfc239e7240d7836fafc9318c3f8"
+    },
+    "unknown_physical/color.json": {
+      "bytes": 11162,
+      "identity": [
+        65040,
+        532225,
+        11162,
+        1796157027507830075,
+        1796157027507830075,
+        1
+      ],
+      "sha256": "e2219399c170c13b2c17ac4b4617a6dc4813ed6a59fe527cf38daf541b4563f7"
+    },
+    "unknown_physical/data.bin": {
+      "bytes": 6478,
+      "identity": [
+        65040,
+        532224,
+        6478,
+        1796157027148147745,
+        1796157027148147745,
+        1
+      ],
+      "sha256": "3cd02fc8c79069eb959c0436da17c1aedafe649b52d38af83cdbd8db4089606a"
+    },
+    "unmapped_camera-preview.json": {
+      "bytes": 660,
+      "identity": [
+        65040,
+        532222,
+        660,
+        1796157026149451638,
+        1796157026149451638,
+        1
+      ],
+      "sha256": "84f77925303fc257f8de93d42c2dad18c752e24d16c503f20596ddec8cd79e59"
+    },
+    "unmapped_camera.ppm": {
+      "bytes": 155,
+      "identity": [
+        65040,
+        532221,
+        155,
+        1796157026147843335,
+        1796157026147843335,
+        1
+      ],
+      "sha256": "85fb878ca83a7e1347d9ed0ca0068cf479f2cd6bd3692726abb1c3bf052d81d9"
+    },
+    "unmapped_camera/color.json": {
+      "bytes": 8346,
+      "identity": [
+        65040,
+        532220,
+        8346,
+        1796157025000229546,
+        1796157025000229546,
+        1
+      ],
+      "sha256": "b8dd3f50f5ab6855ddb1d1d1741c03dafe2c038a6cce89e94d6df311fab5d0ff"
+    },
+    "unmapped_camera/data.bin": {
+      "bytes": 3214,
+      "identity": [
+        65040,
+        532219,
+        3214,
+        1796157024744374194,
+        1796157024744374194,
+        1
+      ],
+      "sha256": "fa209f92bdc1b0cba080922ad53ec199084a0b7b93cb915a324283844c78a5c3"
+    }
+  },
+  "original_demo_root": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/outputs/phase5-acceptance-f58da76/phase5/demo",
+  "process_exit_code": 0,
+  "reader_source_clean_before_and_after": true,
+  "release_accepted": false,
+  "runtime_distribution": "Ubuntu noble packages and compatible host libraries",
+  "schema_version": "1.0",
+  "scope": "four_native_color_reads_from_octave_9_4_in_octave_8_4",
+  "started_utc": "2026-12-01T20:33:03.262257+00:00",
+  "status": "passed",
+  "stderr_bytes": 0,
+  "stderr_file": "native.stderr.txt",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_file": "native.stdout.json",
+  "stdout_sha256": "c00830efc5938d8d3e2911d8177696a9966deca9b2477bf0a15cba5c69930c2e"
+}

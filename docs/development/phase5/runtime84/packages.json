@@ -1,0 +1,106 @@
+{
+  "libcxsparse4": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/s/suitesparse/libcxsparse4_7.6.1+dfsg-1build1_amd64.deb",
+    "Package": "libcxsparse4",
+    "SHA256": "1d8a3d16c38979c09d2a968459472073a40debab79695b8c2a17ab0fdde05a27",
+    "Size": "75086",
+    "Version": "1:7.6.1+dfsg-1build1"
+  },
+  "libgraphicsmagick++-q16-12t64": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/g/graphicsmagick/libgraphicsmagick++-q16-12t64_1.4+really1.3.42-1.1build3_amd64.deb",
+    "Package": "libgraphicsmagick++-q16-12t64",
+    "SHA256": "32192bb60b0698df13c3b8b1dee083be233ca14c47cacffc30ceb1e897ad947e",
+    "Size": "116954",
+    "Version": "1.4+really1.3.42-1.1build3"
+  },
+  "libgraphicsmagick-q16-3t64": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/g/graphicsmagick/libgraphicsmagick-q16-3t64_1.4+really1.3.42-1.1build3_amd64.deb",
+    "Package": "libgraphicsmagick-q16-3t64",
+    "SHA256": "e60230a95496b649c3fecd22a74b3e7df095a4386d1f12e3cb7c5194d8c424c2",
+    "Size": "1257164",
+    "Version": "1.4+really1.3.42-1.1build3"
+  },
+  "libhdf5-103-1t64": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/h/hdf5/libhdf5-103-1t64_1.10.10+repack-3.1ubuntu4_amd64.deb",
+    "Package": "libhdf5-103-1t64",
+    "SHA256": "875e7de8aff8e6af3df2ed8b4455f767c3e9b021652a1ee2bd924f76932d22d1",
+    "Size": "1269972",
+    "Version": "1.10.10+repack-3.1ubuntu4"
+  },
+  "libjpeg-turbo8": {
+    "Architecture": "amd64",
+    "Filename": "pool/main/libj/libjpeg-turbo/libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb",
+    "Package": "libjpeg-turbo8",
+    "SHA256": "f68b5b23bc8a1688fb787d2aed7e2cdf895a73022f6a5025e183162dac4500b2",
+    "Size": "149982",
+    "Version": "2.1.5-2ubuntu2"
+  },
+  "libjxl0.7": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/j/jpeg-xl/libjxl0.7_0.7.0-10.2ubuntu6_amd64.deb",
+    "Package": "libjxl0.7",
+    "SHA256": "044cc070d74df8cfb37c2c55693b1806bee6e83b0961b2a01af74e39f69ae910",
+    "Size": "998652",
+    "Version": "0.7.0-10.2ubuntu6"
+  },
+  "libqrupdate1": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/q/qrupdate/libqrupdate1_1.1.2-4build1_amd64.deb",
+    "Package": "libqrupdate1",
+    "SHA256": "9572d931457d49576281e3f17960d79a7484d6dae1de2af748807b41aebffc6f",
+    "Size": "43954",
+    "Version": "1.1.2-4build1"
+  },
+  "libspqr4": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/s/suitesparse/libspqr4_7.6.1+dfsg-1build1_amd64.deb",
+    "Package": "libspqr4",
+    "SHA256": "d5192cfafcc9d9eca9162443985b9ed5f84cc6894bc0136e52060b8e556ccfbe",
+    "Size": "134994",
+    "Version": "1:7.6.1+dfsg-1build1"
+  },
+  "octave": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/o/octave/octave_8.4.0-1build5_amd64.deb",
+    "Package": "octave",
+    "SHA256": "78aced86ae911d97a51fb9535f374188f74642aa1451842770da4abd06caa5f3",
+    "Size": "9966796",
+    "Version": "8.4.0-1build5"
+  },
+  "octave-common": {
+    "Architecture": "all",
+    "Filename": "pool/universe/o/octave/octave-common_8.4.0-1build5_all.deb",
+    "Package": "octave-common",
+    "SHA256": "2ca9fb98c9b09e0a36d9d8a3c6e56bbd3a644116b174819efa4028058dff19ef",
+    "Size": "5925056",
+    "Version": "8.4.0-1build5"
+  },
+  "octave-image": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/o/octave-image/octave-image_2.14.0-5_amd64.deb",
+    "Package": "octave-image",
+    "SHA256": "d9686f48f7c7e0a0462725c1838cf081ac7cf422bc5fce148ee76e25929fe2f9",
+    "Size": "657804",
+    "Version": "2.14.0-5"
+  },
+  "octave-statistics": {
+    "Architecture": "amd64",
+    "Filename": "pool/universe/o/octave-statistics/octave-statistics_1.6.3-1ubuntu2_amd64.deb",
+    "Package": "octave-statistics",
+    "SHA256": "4a4a185b653310b0d1e7ce5ab8de43cee4dc9b9d177a95cab42ee7b779f32a4a",
+    "Size": "94894",
+    "Version": "1.6.3-1ubuntu2"
+  },
+  "octave-statistics-common": {
+    "Architecture": "all",
+    "Filename": "pool/universe/o/octave-statistics/octave-statistics-common_1.6.3-1ubuntu2_all.deb",
+    "Package": "octave-statistics-common",
+    "SHA256": "5bae91ebc6961cb673bb9ad30a65e2507fed6f056953de929cdc74836c45fc73",
+    "Size": "5614054",
+    "Version": "1.6.3-1ubuntu2"
+  }
+}

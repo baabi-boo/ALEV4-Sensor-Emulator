@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "observed_utc": "2026-12-01T20:34:54.335876+00:00",
+  "scope": "post-replacement coordinator interpreter observation",
+  "python_version": "3.12.16",
+  "python_full_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "resolved_executable_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+  "earlier_workspace_python_version": "3.12.14",
+  "notes": [
+    "The execution environment was replaced before the fresh f58 candidate runs.",
+    "The fresh acceptance argv identifies this interpreter path; the aggregate itself does not include a Python version field.",
+    "This observation is separate from the original unmodified acceptance receipt and from the earlier entry run."
+  ]
+}

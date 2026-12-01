@@ -1,0 +1,131 @@
+{
+  "argv_templates_not_executed": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase1_artifacts.py",
+      "{extraction_root}/phase1",
+      "--expected-commit",
+      "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "--compare-dir",
+      "{extraction_root}/phase1/demo-repeat"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase2_artifacts.py",
+      "{extraction_root}/phase2",
+      "--expected-commit",
+      "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "--compare-dir",
+      "{extraction_root}/phase2/demo-repeat"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase3_artifacts.py",
+      "{extraction_root}/phase3",
+      "--expected-commit",
+      "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "--compare-dir",
+      "{extraction_root}/phase3/demo-repeat"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase4_artifacts.py",
+      "{extraction_root}/phase4",
+      "--expected-commit",
+      "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "--compare-dir",
+      "{extraction_root}/phase4/demo-repeat"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase5_artifacts.py",
+      "{extraction_root}/phase5",
+      "--expected-commit",
+      "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "--compare-dir",
+      "{extraction_root}/phase5/demo-repeat"
+    ]
+  ],
+  "artifact_replay_executed": false,
+  "candidate_commit": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "candidate_repository": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+  "candidate_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "expected_retention_directory": "docs/evidence/phase5/local",
+  "hosted_ci_execution_claimed": false,
+  "native_execution_performed_by_this_task": false,
+  "observed_utc": "2026-12-01T20:26:43.043069+00:00",
+  "retained_archive_present": false,
+  "schema_version": "1.0",
+  "scope": "candidate_verifier_source_preparation",
+  "scope_limits": [
+    "The prepared source inventory is a direct Git-object comparison, not an artifact verification result.",
+    "Future replay must inspect the completed retained ZIP, preserve original bytes, and use a new extraction tree.",
+    "Replayed artifact semantics cannot authenticate original process execution, random-stream origin, calibration or hosted CI."
+  ],
+  "source_files": [
+    {
+      "bytes": 16233,
+      "git_blob": "fda16dbf143258d366b77f08bee284a6ba4d1d78",
+      "path": "scripts/verify_phase1_artifacts.py",
+      "sha256": "7809b9119daa8dfd169936361227f17be2ac086423e4a388b194701f2b6a6fb0",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 28832,
+      "git_blob": "c1509afaf5186c8ade3c4c8e869f9b359f3333a3",
+      "path": "scripts/verify_phase2_artifacts.py",
+      "sha256": "dbe8b15ab1ff8be56accead6cb1ede8b0004ebc28b46db33e890e411fddb5f08",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 63462,
+      "git_blob": "0cdb8669e7effd63be36cba9fe2696bc0c5f9a03",
+      "path": "scripts/verify_phase3_artifacts.py",
+      "sha256": "a347ab50d0f6c3836fa26d6ab341b79e2b038badd9f9c0b39ec9376c1591f74b",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 93560,
+      "git_blob": "352054c12d8c8c3ea1910751bb2e3c794b30165a",
+      "path": "scripts/verify_phase4_artifacts.py",
+      "sha256": "e1abc6d22549a4d990887d200eca8e0ea88bf9c0b619ba9ad8761b0fd50ea378",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 130997,
+      "git_blob": "f5da562bcab89859d430687cfbc0bd7ecf04e8a0",
+      "path": "scripts/verify_phase5_artifacts.py",
+      "sha256": "8cfb28c1d2c3acc795756c544518d163242559bb165ec9ce0a5b18ae396eae3d",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 19262,
+      "git_blob": "a3b4e693dfeaa7d68d6d44621f76c1ff344886bf",
+      "path": "scripts/phase5_reference.py",
+      "sha256": "97723b22963d83a362dc3c827e632c104c2e2cb54689653572f3e4154b4999bb",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 21007,
+      "git_blob": "4040ada0d1cc1ed0830036b4ac9c739a60948c41",
+      "path": "scripts/phase5_report_contract.py",
+      "sha256": "ce18ff3cd2df0780dd2a24267f309a9ea35588fbdb47b8a747709160293b8a5c",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 1074,
+      "git_blob": "2af79d77b29a8a148e4ac1c6e474177118c7f815",
+      "path": "fixtures/phase5/sources.json",
+      "sha256": "dba5bfc757fd871d5e68133b6fce75002f83c6d5d7c70d1864bda4ccd654f0c4",
+      "working_copy_matches_candidate": true
+    },
+    {
+      "bytes": 1329,
+      "git_blob": "f1c7a2bb194c817745b38d285ec470b4507df151",
+      "path": "fixtures/phase5/reference-vectors.json",
+      "sha256": "072406d278800538bf2e05e6b8fe10874b9d5df320f920c4fbe8769324dbe5e0",
+      "working_copy_matches_candidate": true
+    }
+  ],
+  "status": "pending_retained_archive"
+}

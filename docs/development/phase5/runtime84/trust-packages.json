@@ -1,0 +1,10 @@
+{
+  "ubuntu-keyring": {
+    "Architecture": "all",
+    "Filename": "pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1-0.2_all.deb",
+    "Package": "ubuntu-keyring",
+    "SHA256": "b2e7ed48431bf9e7978ae810bbdaf253093570d6e3f864e575b7c13554b81174",
+    "Size": "14132",
+    "Version": "2023.11.28.1-0.2"
+  }
+}

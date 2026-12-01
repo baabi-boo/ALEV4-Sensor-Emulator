@@ -1,0 +1,35 @@
+{
+  "archived_receipt_bytes": 624,
+  "archived_receipt_relative_path": "phase1/validation/phase1-acceptance.json",
+  "archived_receipt_sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase1_artifacts.py",
+    "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase1",
+    "--expected-commit",
+    "f58da7608961410763f1d3dcc2f1302aba7a4968",
+    "--compare-dir",
+    "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase1/demo-repeat"
+  ],
+  "byte_identical_to_archived_receipt": true,
+  "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+  "difference": null,
+  "exit_code": 0,
+  "finished_utc": "2026-12-01T20:37:47.448530+00:00",
+  "json_equal_to_archived_receipt": true,
+  "parsed_summary": {
+    "artifact_count": 31,
+    "compared_demo_byte_identical": true,
+    "frame_count": 10,
+    "status": "passed"
+  },
+  "phase": 1,
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "started_utc": "2026-12-01T20:37:47.371856+00:00",
+  "stderr": "logs/phase1-replay.stderr.txt",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "logs/phase1-replay.stdout.json",
+  "stdout_bytes": 624,
+  "stdout_sha256": "47df419cc475448208f79a27a501ba2fcb58abb92d7b7de36a0ee17a96f9ae76"
+}

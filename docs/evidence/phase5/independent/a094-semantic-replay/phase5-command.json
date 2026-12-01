@@ -1,0 +1,48 @@
+{
+  "archived_receipt_bytes": 16048,
+  "archived_receipt_relative_path": "phase5/validation/phase5-acceptance.json",
+  "archived_receipt_sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/396522f6c482/phase5-candidate-f58da76/scripts/verify_phase5_artifacts.py",
+    "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase5",
+    "--expected-commit",
+    "f58da7608961410763f1d3dcc2f1302aba7a4968",
+    "--compare-dir",
+    "/workspace/scratch/396522f6c482/a094-archive-replay-hv1avlpb/phase5/demo-repeat"
+  ],
+  "byte_identical_to_archived_receipt": true,
+  "cwd": "/workspace/scratch/396522f6c482/phase5-candidate-f58da76",
+  "difference": null,
+  "exit_code": 0,
+  "finished_utc": "2026-12-01T20:37:47.737754+00:00",
+  "json_equal_to_archived_receipt": true,
+  "parsed_summary": {
+    "artifact_count": 59,
+    "compared_demo_byte_identical": true,
+    "complete_phase_acceptance": false,
+    "frame_count": 14,
+    "numerical_test_groups": 149,
+    "phase": 5,
+    "phase2_numerical_test_groups": 62,
+    "phase3_numerical_test_groups": 135,
+    "phase4_numerical_test_groups": 111,
+    "phase5_artifact_evidence_complete": true,
+    "release_accepted": false,
+    "runtime": {
+      "name": "GNU Octave",
+      "version": "9.4.0"
+    },
+    "scope": "phase5_artifacts_and_preserved_numerical_evidence",
+    "status": "passed"
+  },
+  "phase": 5,
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "started_utc": "2026-12-01T20:37:47.376250+00:00",
+  "stderr": "logs/phase5-replay.stderr.txt",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "logs/phase5-replay.stdout.json",
+  "stdout_bytes": 16048,
+  "stdout_sha256": "16c1ac532f8f8427524c6ece86687ed31fe55386d2befe3a8e98616486b56353"
+}
