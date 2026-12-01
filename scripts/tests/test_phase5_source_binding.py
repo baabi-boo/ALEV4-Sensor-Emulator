@@ -383,6 +383,105 @@ class SourceBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(verifier.ArtifactError, "exact source binary64"):
             verifier.verify_bundle(path)
 
+    def test_direct_single_bin_qe_shapes_preserve_source_bytes_and_binary64(self):
+        for kind in ("single", "dual"):
+            for values in ([1, .5, .25], [.1, math.nextafter(.5, math.inf), -0.0]):
+                shapes = {"vector": values, "row": [values], "column": [[value] for value in values]}
+                for name, qe in shapes.items():
+                    for wavelength in (550, [550]):
+                        with self.subTest(kind=kind, values=values, shape=name, wavelength=wavelength):
+                            path, _, meta = self.fixture(kind, sensor_changes={
+                                "wavelength_nm": wavelength, "bin_width_nm": 10, "qe": values})
+                            source = path / "source" / "frame.json"
+                            original = json.loads(source.read_text())
+                            sensor = original["sensor"] if kind == "single" else original["configuration"]["sensor"]
+                            sensor["qe"] = qe
+                            structured.write_json(source, original)
+                            repair_source_hashes(path)
+                            before = {item.name: item.read_bytes() for item in (path / "source").iterdir()}
+                            decoded = verifier.verify_bundle(path)
+                            self.assertTrue(decoded["source_binding_checked"])
+                            self.assertEqual(decoded["sensor"]["qe"], [values])
+                            self.assertEqual(struct.pack("<3d", *decoded["sensor"]["qe"][0]),
+                                             struct.pack("<3d", *values))
+                            self.assertEqual(before, {item.name: item.read_bytes()
+                                                      for item in (path / "source").iterdir()})
+                            parsed = verifier._source_json(source)
+                            parsed_before = deepcopy(parsed)
+                            verifier._direct_source({"root": source.parent, "json": {source.name: parsed}},
+                                                    meta["source_binding"])
+                            self.assertEqual(parsed, parsed_before)
+
+    def test_direct_column_qe_still_binds_exact_values_and_spectral_shape(self):
+        for kind in ("single", "dual"):
+            for mutation in ("one_ulp", "zero_sign", "multiple_bins"):
+                with self.subTest(kind=kind, mutation=mutation):
+                    changes = {"wavelength_nm": 550, "bin_width_nm": 10, "qe": [.1, .5, -0.0]}
+                    if mutation == "multiple_bins":
+                        changes = {"wavelength_nm": [450, 550, 650], "bin_width_nm": [10, 10, 10],
+                                   "qe": [[.1, .5, -0.0]] * 3}
+                    path, _, _ = self.fixture(kind, sensor_changes=changes)
+                    source = path / "source" / "frame.json"
+                    original = json.loads(source.read_text())
+                    sensor = original["sensor"] if kind == "single" else original["configuration"]["sensor"]
+                    sensor["qe"] = [[.1], [.5], [-0.0]]
+                    if mutation == "one_ulp":
+                        sensor["qe"][0][0] = math.nextafter(.1, math.inf)
+                    elif mutation == "zero_sign":
+                        sensor["qe"][2][0] = 0.0
+                    structured.write_json(source, original)
+                    repair_source_hashes(path)
+                    message = "QE .*RGB columns" if mutation == "multiple_bins" else "exact source binary64"
+                    with self.assertRaisesRegex(verifier.ArtifactError, message):
+                        verifier.verify_bundle(path)
+
+    def test_ignored_source_values_obey_native_recursive_json_grammar(self):
+        invalid = {"nul": "a\0b", "high_surrogate": "\ud800", "low_surrogate": "\udfff",
+            "bad_surrogate_pair": "\ud800a", "reversed_surrogates": "\udc00\ud800",
+            "separated_surrogates": "\ud800x\udc00", "null": None, "text_array": ["x"],
+            "boolean_array": [True, False], "mixed_boolean_array": [1, False],
+            "object_array": [{"value": 1}], "null_array": [None], "empty_row": [[]],
+            "empty_rows": [[], []], "ragged_matrix": [[1], [2, 3]], "mixed_array": [1, [2]],
+            "cube": [[[1]]]}
+        for kind in ("single", "dual"):
+            for name, value in invalid.items():
+                for nested in (False, True):
+                    with self.subTest(kind=kind, value=name, nested=nested):
+                        path, _, _ = self.fixture(kind)
+                        source = path / "source" / "frame.json"
+                        original = json.loads(source.read_text())
+                        original["description"] = {"nested": value} if nested else value
+                        source.write_text(json.dumps(original, ensure_ascii=True, separators=(",", ":")),
+                                          encoding="utf-8")
+                        repair_source_hashes(path)
+                        with mock.patch.object(verifier, "_source_projection") as projection:
+                            with self.assertRaises(verifier.ArtifactError):
+                                verifier.verify_bundle(path)
+                            projection.assert_not_called()
+
+    def test_ignored_source_values_accept_all_native_json_kinds(self):
+        valid = {"empty_text": "", "whitespace": " \t\n", "escapes": "\x01\b\f\n\r\t\x1f",
+            "unicode": "éλ😀", "literal_escapes": r"\u0000 \ud800", "number": .1, "signed_zero": -0.0,
+            "true": True, "false": False, "object": {},
+            "nested_object": {"text": "λ😀", "flag": True, "numbers": [[1, .5], [.25, -0.0]], "empty": []},
+            "empty_array": [], "vector": [1, .5, -0.0], "singleton_vector": [1], "singleton_matrix": [[1]],
+            "row_matrix": [[1, .5, .25]], "column_matrix": [[1], [.5], [.25]],
+            "matrix": [[1, 2], [3, 4]], "long_vector": list(range(257))}
+        for kind in ("single", "dual"):
+            for name, value in valid.items():
+                for escaped in (False, True):
+                    with self.subTest(kind=kind, value=name, escaped=escaped):
+                        path, _, _ = self.fixture(kind)
+                        source = path / "source" / "frame.json"
+                        original = json.loads(source.read_text())
+                        original["description"] = {"nested": value}
+                        source.write_text(json.dumps(original, ensure_ascii=escaped, separators=(",", ":")),
+                                          encoding="utf-8")
+                        repair_source_hashes(path)
+                        before = source.read_bytes()
+                        self.assertTrue(verifier.verify_bundle(path)["source_binding_checked"])
+                        self.assertEqual(source.read_bytes(), before)
+
     def test_source_knownness_is_not_inferred_from_noiseless_expectations(self):
         for kind in ("single", "spatial"):
             with self.subTest(kind=kind):

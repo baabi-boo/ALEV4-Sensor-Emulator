@@ -1,9 +1,11 @@
 """Independent Python-only controls for Phase 5 report and failure gates.
 
 Phase 5 pass flags below are HANDWRITTEN SYNTHETIC TEST DATA. The nested
-Phase 4 report and Phase 1--4 failure reports are unchanged historical evidence
-from the versioned Phase 4 local record. Their composition is not a Phase 5
-numerical run, release, or evidence of process independence. No native runtime,
+Phase 4 report includes the FULL preserved inventories: 111 Phase 4 groups,
+135 Phase 3 groups, 62 Phase 2 groups, and 92 Phase 1 groups in their original
+report schemas. That report and the Phase 1--4 failure reports are unchanged
+historical evidence from the versioned Phase 4 local record. Their composition
+is not a Phase 5 numerical run, release, or evidence of process independence. No native runtime,
 ignored output or production MATLAB source is read by these tests.
 """
 from copy import deepcopy
@@ -24,6 +26,37 @@ verifier = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(verifier)
 EVIDENCE = ROOT / "docs/evidence/phase4/local/phase4/validation"
 HISTORICAL = json.loads((EVIDENCE / "phase4-validation.json").read_text(encoding="utf-8"))
+
+# Frozen independently of the verifier. The ordered group names themselves
+# come from the unchanged, versioned historical JSON fixture, never candidate
+# MATLAB source or the production report-contract constants.
+PRESERVED_PATHS = {3: ("phase4", "phase3"), 2: ("phase4", "phase3", "phase2"),
+                   1: ("phase4", "phase3", "phase2", "phase1")}
+PRESERVED_SUITES = {
+    3: {"geometry": ("phase3_geometry", 12), "geometry_edges": ("phase3_geometry_edges", 10),
+        "sampling": ("phase3_sampling", 13), "optics": ("phase3_optics", 15),
+        "integration": ("phase3_integration", 12), "spatial_io": ("phase3_artifacts", 28),
+        "numerical_edges": ("phase3_numerical_edges", 17), "demo_contract": ("phase3_demo", 14),
+        "iset_spatial": ("phase3_iset", 14)},
+    2: {"core": ("phase2_core", 9), "config_edges": ("phase2_config", 7),
+        "noise": ("phase2_noise", 8), "raw_io": ("phase2_raw", 16),
+        "numerical_edges": ("phase2_numerical_edges", 8),
+        "spectral_properties": ("phase2_spectral", 7), "demo_contract": ("phase2_demo", 7)},
+}
+# Original Phase 1 identity, count, pass field and optional name-list field.
+PHASE1_SUITES = {
+    "core": ("phase1_core", 13, "passed", "tests"),
+    "config_edges": ("config_edges", 4, "passed", "tests"),
+    "spectral_properties": ("spectral_properties", 6, "passed", "tests"),
+    "input_representation": ("input_representation", 7, "passed", "tests"),
+    "fixture_edges": ("fixture_edges", 7, "passed", "tests"),
+    "numerical_edges": ("numerical_edges", 6, "passed", "tests"),
+    "poisson_edges": ("poisson_edges", 6, "passed", "tests"),
+    "raw_io": (None, 15, "status", "names"),
+    "demo_contract": ("demo_contract", 5, "passed", "tests"),
+    "provenance_tests": ("provenance", 9, "passed", "tests"),
+    "iset": (None, 14, "status", None),
+}
 
 # Independently frozen required inventories. Never use the verifier constants
 # to manufacture positive fixtures: deleting a required group must break tests.
@@ -428,7 +461,11 @@ LAYERS = ((), ("phase4",), ("phase4", "phase3"),
 
 
 def synthetic_report():
-    """Compose test data only; no Phase 5 scientific suite executes here."""
+    """Compose 149 fake Phase 5 groups and FULL original prior inventories.
+
+    Earlier reports are retained verbatim, including Phase 1's string lists
+    and aggregate ISET status/count. No scientific suite executes here.
+    """
     previous = deepcopy(HISTORICAL)
     report = {"schema_version": "1.0", "phase": 5, "status": "passed", "phase5_passed": True,
         "phase4_required": True, "calibrated_alev4": False, "fixture_only": True,
@@ -483,6 +520,25 @@ class Phase5NumericalReportTests(unittest.TestCase):
         self.assertEqual(report, original)
         self.assertEqual(report["phase4"], HISTORICAL)
         self.assertTrue(report["fixture_only"])
+        for phase, suites in PRESERVED_SUITES.items():
+            previous = at(report, PRESERVED_PATHS[phase])
+            for name, (identity, count) in suites.items():
+                with self.subTest(phase=phase, name=name):
+                    self.assertEqual(previous[name]["suite"], identity)
+                    self.assertEqual(previous[name]["test_count"], count)
+                    self.assertEqual(len(previous[name]["tests"]), count)
+            self.assertEqual(sum(count for _, count in suites.values()), 135 if phase == 3 else 62)
+        phase1 = at(report, PRESERVED_PATHS[1])
+        for name, (identity, count, pass_field, name_field) in PHASE1_SUITES.items():
+            with self.subTest(phase=1, name=name):
+                self.assertEqual(phase1[name].get("suite"), identity)
+                self.assertEqual(phase1[name]["test_count"], count)
+                self.assertEqual(phase1[name][pass_field], True if pass_field == "passed" else "passed")
+                if name_field is not None:
+                    self.assertEqual(len(phase1[name][name_field]), count)
+        self.assertEqual(sum(contract[1] for contract in PHASE1_SUITES.values()), 92)
+        self.assertNotIn("tests", phase1["iset"])
+        self.assertNotIn("names", phase1["iset"])
 
     def test_each_required_suite_schema_identity_and_flags(self):
         for name in GROUPS:
@@ -693,7 +749,8 @@ class Phase5NumericalCliTests(unittest.TestCase):
         self.root = Path(temporary.name)
         scripts = self.root / "verifiers"
         scripts.mkdir()
-        for name in [*(f"verify_phase{phase}_artifacts.py" for phase in range(1, 6)), "phase5_reference.py"]:
+        for name in [*(f"verify_phase{phase}_artifacts.py" for phase in range(1, 6)),
+                     "phase5_reference.py", "phase5_report_contract.py"]:
             shutil.copyfile(ROOT / "scripts" / name, scripts / name)
         shutil.copytree(ROOT / "fixtures/phase5", self.root / "fixtures/phase5")
         self.script = scripts / SCRIPT.name
@@ -726,6 +783,21 @@ class Phase5NumericalCliTests(unittest.TestCase):
             report[name]["tests"] = report[name]["tests"][:1]
             with self.subTest(name=name):
                 self.assertIn(name + ": complete frozen", self.fail_cli(report))
+
+    def test_preserved_truncations_with_repaired_counts_fail_before_artifacts(self):
+        for phase, suites in PRESERVED_SUITES.items():
+            for name in suites:
+                report = synthetic_report()
+                gate = at(report, PRESERVED_PATHS[phase])[name]
+                gate["test_count"] = 1
+                gate["tests"] = gate["tests"][:1]
+                with self.subTest(phase=phase, name=name):
+                    self.assertIn(f"Phase {phase} {name}: complete frozen preserved", self.fail_cli(report))
+        for name in PHASE1_SUITES:
+            report = synthetic_report()
+            at(report, PRESERVED_PATHS[1])[name]["test_count"] -= 1
+            with self.subTest(phase=1, name=name):
+                self.assertIn(f"Phase 1 {name}: frozen preserved test count", self.fail_cli(report))
 
     def test_strict_json_rejects_duplicate_nonfinite_and_truncated_reports(self):
         original = json.dumps(synthetic_report())

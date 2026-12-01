@@ -89,6 +89,7 @@ def execute(args: argparse.Namespace) -> dict:
     if not initial_clean and not args.development:
         raise ValueError("Release acceptance requires a clean source worktree without assume-unchanged or "
                          "skip-worktree index flags; use --development for nonrelease checks.")
+    source_tree = git("rev-parse", "HEAD^{tree}")
     output.mkdir(parents=True)
     logs = output / "logs"
     logs.mkdir()
@@ -96,7 +97,7 @@ def execute(args: argparse.Namespace) -> dict:
     report = {
         "schema_version": "1.0", "phase": 5, "status": "running",
         "release_accepted": False, "development": args.development,
-        "source_revision": source, "source_tree": git("rev-parse", "HEAD^{tree}"),
+        "source_revision": source, "source_tree": source_tree,
         "source_clean_at_start": initial_clean,
         "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "commands": [], "repeat_identity_checks": [],

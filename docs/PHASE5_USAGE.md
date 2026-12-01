@@ -6,8 +6,10 @@ codes, divides by an explicit electron reference, demosaics to linear camera
 RGB, and optionally applies a declared assumed camera-to-AWG4 mapping followed
 by the published LogC4 curve. Display previews are separate outputs.
 
-The implementation is under integration. The [development record](development/phase5/README.md)
-identifies executed checks; a working example is not complete release acceptance.
+The implementation and acceptance runner are present and under integration;
+complete clean-source Phase 5 acceptance remains pending. The
+[development record](development/phase5/README.md) identifies executed checks;
+a working example is not complete release acceptance.
 The [numerical contract](PHASE5_DESIGN.md), [source register](PHASE5_SOURCES.md),
 and [artifact contract](PHASE5_ARTIFACTS.md) define exact interfaces and limits.
 All camera mappings and normalization choices here are assumed. Native MATLAB
@@ -179,6 +181,34 @@ inputs, configuration, profile, geometry, stages, masks, shapes, units, and
 domains. It uses little-endian binary64/uint16/logical values and C row-major
 order, including RGB cubes. Existing destinations reject without overwrite.
 
+Profile character-row bounds alone do not guarantee exportable text. The
+color wire requires valid Unicode/UTF-8 and preserves the recorded runtime's
+native character extent. Use correctly encoded ordinary text or decode
+explicit UTF-8 bytes, for example:
+
+```matlab
+mapping.illuminant_assumption = native2unicode(uint8([195 169]), 'UTF-8'); % é
+```
+
+Supply that mapping when creating the profile and developing the result.
+Arbitrary numeric `char` inputs can have different meanings across runtimes.
+In Octave 9.4.0, the isolated byte `char(233)` passes native profile validation
+but fails manifest preflight before any stage or target is created. Malformed
+encoding must be corrected before export; exception identifiers may differ by
+runtime. Valid `é` and `λ😀` round-tripped exactly in the focused Octave probe.
+Native readers compare character extents in the reader's native units, so a
+non-ASCII bundle can reject when moved between Octave and MATLAB. For example,
+Octave records `é` as two UTF-8 bytes, whereas MATLAB decodes one UTF-16 code
+unit. Cross-runtime native I/O is not promised. The independent Python reader
+uses the recorded producer runtime to validate these extents.
+See the [text interoperability contract](PHASE5_ARTIFACTS.md#text-interoperability)
+for native extents, sources and the unverified MATLAB execution boundary.
+
+Native file identity checks inherit the Phase 4 requirement for Octave `lstat`
+or a JVM filesystem exposing file keys and `unix:nlink` for regular files.
+If that attribute view is unavailable, read/export rejects even when a JVM is
+present. See the [filesystem portability limits](PHASE5_ARTIFACTS.md#filesystem-portability).
+
 An independent Python check reads actual bytes and replays development:
 
 ```bash
@@ -207,8 +237,9 @@ under `source/`, records exact names, lengths, and hashes, and verifies that
 developing those files reproduces the retained color result. Source and target
 must be separate. An in-memory observation does not claim original-file hashes.
 
-For single/dual source JSON, the adapter first requires the unchanged original
-reader to succeed, then obtains the exact binary64 configuration from original
+For single/dual source JSON, after bounded inventory and metadata preflight,
+the adapter requires the unchanged original reader to succeed, then obtains
+the exact binary64 configuration from original
 numeric tokens with the Phase 3 reader. This explicit `exact_source_binary64`
 policy avoids inheriting a native general-purpose JSON decoder's one-ULP
 rounding. It does not rewrite source bytes or relax original validation.
@@ -248,13 +279,26 @@ preview metadata, plus a completion summary. It exercises every Bayer pattern,
 dark/flat/ramp/edge/color-patch cases, a dual-gain handoff and rails, cropped
 structured single/dual observations, an unmapped result, and unknown physical
 diagnostics. It requires new output paths and verifies all native readbacks.
+The complete inventory is exactly **59 files**: 58 frame artifacts plus the
+summary. `structured_crop_dual` requires `bundle_observation` binding and two
+unchanged original structured source files; the other thirteen fixtures use
+in-memory binding. Missing, extra, linked, aliased or unrecorded files reject.
+Independent verification replays both scientific stages and preview pixels.
 
 The aggregate acceptance runner requires a clean checkout by default. Its
-24 command gates cover all Phase 5 numerical suites; all preserved Phase 1–4
+**24 command gates** require **ten Phase 5 suites with 149 named groups** plus
+the preserved **400 Phase 1–4 groups** (549 total), including all inherited
 numerical/ISET gates; Python tests and five runner-failure checks; every phase's
 demo, separate-process repeat and independent artifact verification; and
 dependency integrity before and after execution. It records the exact revision,
-commands, exits, runtime, and file hashes. For an edited checkout, add
+commands, exits, runtime, and file hashes. These are current required
+inventories, not a clean acceptance pass claim. The independent verifier checks
+exact Phase 5/4 inventories and uses
+[phase5_report_contract.py](../scripts/phase5_report_contract.py) for strict
+preserved Phase 3/2/1 identities, counts and ordered inventories; earlier
+readers retain their contracts. Release acceptance requires unchanged clean
+source and clean initialized dependencies matching their committed pins.
+For an edited checkout, add
 `--development`; a successful development run leaves `release_accepted=false`.
 
 For a standalone numerical check, call
@@ -262,6 +306,9 @@ For a standalone numerical check, call
 suites but reports `core_only` and leaves `phase5_passed=false`. A full numerical
 pass is also only one part of complete release acceptance. Fresh-process repeats
 must use the same runtime/version and physically distinct artifact files.
+Missing or failed gates, incomplete repeats, artifact-only receipts and
+artificial runner controls do not establish complete release acceptance.
+Native MATLAB has not executed the required gates.
 
 ## Supported sizes and numerical limits
 

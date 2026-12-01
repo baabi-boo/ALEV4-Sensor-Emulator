@@ -325,6 +325,12 @@ Python reader checks the same mathematical domains with a declared bounded
 binary64 replay policy; it does not share the native implementation. Neither
 validator authenticates random-stream origin or camera capture.
 
+An in-memory color result retains the observed codes, complete configuration,
+diagnostic knownness, geometry and explicit profile needed for replay. Its
+schema does not retain capture exposure or simulation seed, and an ordinary
+color export claims no original-file hashes. Source-backed exports preserve
+any original capture history in the copied source files.
+
 `developSyntheticBundle` validates existing single, dual, spatial and structured
 bundles through their original readers. A source-backed export copies original
 files unchanged beneath `source/`, records exact names/lengths/hashes, and
@@ -345,8 +351,11 @@ standalone mode remains `core_only`. `run_phase5_acceptance.py` collects 24
 command gates, five fresh-process demo/repeat pairs with nonaliased files,
 independent artifact/preview checks, failure controls and dependency checks.
 Clean unchanged source is a separate release requirement. The [usage guide](PHASE5_USAGE.md)
-documents conservative allocation bounds, which do not establish full-frame
-memory or throughput performance.
+documents conservative allocation bounds: represented inputs plus 128 values
+per active photosite must fit a 100-million-value budget, and the retained
+result must fit that same replay reservation. Full 4608-by-3164 Open Gate
+color development exceeds this guard. Supported crops do not establish
+full-frame memory or throughput performance.
 
 ## Dependency responsibilities
 

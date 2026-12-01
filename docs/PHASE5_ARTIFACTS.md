@@ -1,8 +1,9 @@
 # Phase 5 synthetic color artifact contract
 
-Status: contract frozen before serialization implementation, 2026-12-01.
-Passing artifacts and release evidence are recorded separately. This is a new
-format; none of the Phase 1–4 formats or file orderings changes.
+Status: implemented contract, frozen before serialization implementation on
+2026-12-01. Complete clean-source Phase 5 acceptance remains pending; the
+[development record](development/phase5/README.md) identifies executed checks.
+This is a new format; none of the Phase 1–4 formats or file orderings changes.
 
 ## Retained pipeline result
 
@@ -59,7 +60,8 @@ The manifest records source Git/dependency observations, runtime and version,
 the reviewed specification date and PDF checksum, the canonical source
 transcription checksum, and `synthetic=true`, `calibrated_alev4=false`,
 `authentic_arriraw=false`. These identities are not evidence of a clean source
-tree or camera calibration; acceptance supplies those separate checks.
+tree or camera calibration. Clean-source and dependency checks belong to
+aggregate acceptance; camera calibration remains outside scope.
 
 Its exact top-level fields are `format`, `schema_version`, `wire_version`,
 `byte_order`, `array_order`, `synthetic`, `calibrated_alev4`,
@@ -73,6 +75,48 @@ Payload fields are `name='data.bin'`, `byte_count`, `sample_count`, and
 `sha256`. In-memory source binding contains exactly
 `kind='in_memory_observation'`. All descriptor and manifest field sets are
 strict; numeric/boolean/string JSON wire kinds must agree with their roles.
+
+### Text interoperability
+
+Native profile validation bounds character-row shape, length, emptiness and
+NULs; acceptance does not make arbitrary runtime byte strings exportable.
+The color manifest requires valid Unicode encoded as UTF-8. Character
+descriptor extents retain the recorded runtime's native units: UTF-8 bytes
+for GNU Octave, UTF-16 code units for MATLAB. MathWorks documents MATLAB's
+[UTF-16 representation](https://www.mathworks.com/help/matlab/matlab_prog/unicode-and-ascii-values.html)
+and [numeric `char` conversion](https://www.mathworks.com/help/matlab/ref/char.html).
+These requirements do not narrow native profile acceptance or change the wire
+format.
+
+The native reader compares the decoded character extent in the **reader's**
+native units; it does not adapt that comparison to the producer runtime.
+Consequently, non-ASCII cross-Octave/MATLAB readback can reject: an Octave `é`
+descriptor has shape `[1 2]`, while MATLAB decodes one UTF-16 code unit.
+Cross-runtime native I/O is not promised. The independent Python reader is
+producer-runtime-aware and validates the recorded shape using UTF-8 bytes for
+Octave or UTF-16 code units for MATLAB. The [static compatibility review](development/phase5/agent-reports/a057.md)
+records this limit; it is not native MATLAB execution evidence.
+
+Manifest preflight precedes staging and publication. The
+[Octave 9.4.0 probe](development/phase5/agent-reports/a034.md) accepted
+`char(233)` during profile construction/development, then rejected its isolated
+non-UTF-8 byte before creating a stage or target. Correctly encoded `é` and
+`λ😀` exported and read back exactly. Encoding failures can expose runtime
+error identifiers, including an empty identifier; no common identifier is
+promised. MATLAB `char(233)` instead denotes U+00E9 according to the cited
+documentation; native MATLAB export/readback remains unverified.
+
+### Filesystem portability
+
+Color I/O reuses the Phase 4 file-identity checks: Octave `lstat`, or a JVM
+filesystem exposing file keys and the Java `unix:nlink` attribute for regular
+files. A filesystem lacking that attribute view rejects read/export even
+when a JVM is available. This inherited requirement is also recorded in the
+[Phase 4 artifact contract](PHASE4_ARTIFACTS.md) and the
+[static compatibility review](development/phase5/agent-reports/a057.md).
+Native MATLAB acceptance remains unverified until MATLAB itself runs the
+required gates; same-runtime intent does not establish cross-runtime native
+I/O portability.
 
 ## Source binding
 
@@ -132,7 +176,8 @@ unrelated files in the original parent directory are outside the selected
 source; the copied `source/` directory contains only the exact required files.
 
 The configuration policy keeps original numerical declarations explicit.
-First, the complete original reader must succeed unchanged. For single/dual
+After bounded inventory and metadata preflight, the complete original reader
+must succeed unchanged. For single/dual
 sources only, this new adapter then parses the original manifest with the
 Phase 3 numeric-token reader and canonicalizes the sensor with the existing
 constructor, including the established single-bin QE row-shape rule. This
@@ -176,6 +221,29 @@ white balance, matrix multiplication and LogC4 from actual bytes. Tests
 include semantic mutations with repaired digests, malformed fields and
 descriptors, incorrect masks, wrong matrix orientation, unknown domains and
 unsafe publication. Equal hashes alone do not establish numerical validity.
+
+Native readback compares binary64 bits exactly. Independent Python replay
+instead declares a bounded allowance for floating arithmetic, with exact
+finite/nonfinite, sign, zero/nonzero and signed-zero associations. For a nonzero
+expected result `x`, the absolute difference must not exceed
+`min(4*n*ulp(abs(x)), (4*n*epsilon)*abs(x))`, where `epsilon` is binary64 machine
+epsilon. There is no absolute tolerance floor; sufficiently small comparisons
+become exact. The operation budgets are:
+
+| Replayed stage | `n` |
+| --- | ---: |
+| Single-gain reconstruction and explicit normalization | 2 |
+| Observed dual-gain merge | 12 |
+| Bilinear neighborhoods | 16 |
+| White balance and matrix mapping | 32 |
+| LogC4 encoding | 64 |
+
+Types, shapes, masks, labels and source associations remain exact. This policy
+allows some one-ULP numerical changes; it is neither bitwise authenticity nor
+a universal portability bound for every ill-conditioned cancellation. The
+verifier records its arithmetic policy in its receipt. Separate native
+roundtrips, analytical anchors and exact same-runtime repeat bytes supply
+different evidence.
 
 Display previews are separate, explicitly assumed visualizations. Their
 exposure, output transform, transfer curve, clipping/tone policy and invalid
@@ -235,11 +303,19 @@ only after every export, exact native readback, preview and hash check succeeds.
 Its completion scope is `all_14_color_bundles_previews_and_native_readbacks`;
 `release_accepted`, `calibrated_alev4` and `authentic_arriraw` remain false.
 
-The complete Python artifact entrypoint also checks the frozen ten-suite
-numerical inventory, the preserved Phase 4/3/2/1 numerical chain, all five
-runner-failure receipts, source/runtime consistency, and any supplied repeat.
+The complete Python artifact entrypoint also checks the frozen ten-suite,
+149-group Phase 5 numerical inventory and the preserved 400 Phase 4/3/2/1
+groups, all five runner-failure receipts, source/runtime consistency, and any
+supplied repeat. Phase 4 retains its frozen inventory check;
+[phase5_report_contract.py](../scripts/phase5_report_contract.py) adds exact
+Phase 3/2/1 suite identities, counts and ordered inventories without changing
+earlier readers. These counts are current requirements, not an executed
+clean-source acceptance claim.
 Only a complete disjoint repeat permits `phase5_artifact_evidence_complete=true`.
 It still reports `complete_phase_acceptance=false` and `release_accepted=false`:
-the aggregate runner separately proves process execution, every earlier demo,
-clean unchanged source and dependency checks. Repeatability is confined to
-the same recorded runtime and version.
+the 24-command aggregate runner separately requires process execution, all five
+phases' separate-process nonaliased demo/repeat pairs, clean unchanged source
+and clean pinned dependencies before and after execution. Core-only results,
+successful development runs, incomplete evidence and artificial runner controls
+remain nonrelease. Repeatability is confined to the same recorded runtime and
+version. Native MATLAB has not executed the required gates.

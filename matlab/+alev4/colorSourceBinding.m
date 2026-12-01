@@ -290,7 +290,12 @@ function [owned_names,owned_identities]=copySource(state,staging,identity)
         requireCopiedInventory(staging,state.binding);
     catch observed
         closeQuietly(input); closeQuietly(output);
-        alev4.colorBundleUtil('removeowned',staging,identity,owned_names,owned_identities);
+        try
+            alev4.colorBundleUtil('removeowned',staging,identity,owned_names,owned_identities);
+        catch
+            % Cleanup must preserve the source-copy exception, including
+            % when a warning about retained foreign content becomes an error.
+        end
         rethrow(observed);
     end
 end

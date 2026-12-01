@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import array
+from copy import deepcopy
 import hashlib
 import importlib.util
 import json
@@ -48,6 +49,7 @@ def _prior(name):
 phase4 = _prior("verify_phase4_artifacts")
 phase3, phase2 = phase4.phase3, phase4.phase2
 reference = _prior("phase5_reference")
+report_contract = _prior("phase5_report_contract")
 ArtifactError = phase4.ArtifactError
 Array, Cell, Char = phase4.Array, phase4.Cell, phase4.Char
 require, number, integer = phase4.require, phase4.number, phase4.integer
@@ -491,11 +493,37 @@ def validate_source_binding(binding):
     return names
 
 
+def _source_json_kind(value):
+    """Match spatialDecodeJson's grammar, including ignored source values."""
+    if isinstance(value, dict):
+        for item in value.values():
+            _source_json_kind(item)
+        return "object"
+    if isinstance(value, list):
+        if not value:
+            return "empty"
+        kinds = {_source_json_kind(item) for item in value}
+        if kinds == {"number"}:
+            return "vector"
+        if kinds == {"vector"} and all(len(row) == len(value[0]) for row in value):
+            return "matrix"
+        raise ArtifactError("Source JSON arrays must be numeric vectors or rectangular numeric matrices")
+    if type(value) is str:
+        phase3.text_value(value, "source JSON string", nonempty=False)
+        return "text"
+    if type(value) is bool:
+        return "boolean"
+    if type(value) in (int, float):
+        return "number"  # The token parser already enforces finite binary64.
+    raise ArtifactError("Source JSON null is unsupported")
+
+
 def _source_json(path):
     """Interpret every original numeric token as binary64, including signed -0.
 
     The original formats have binary64 configuration, not arbitrary Python
-    integers. The earlier strict JSON grammar/key/depth checks are preserved.
+    integers. Match the native source preflight's complete string, leaf and
+    array grammar as well as its existing key/depth checks.
     No legacy native jsondecode approximation enters the color association.
     """
     content = bounded(path, MAX_JSON)
@@ -509,6 +537,7 @@ def _source_json(path):
         raise ArtifactError("Invalid source JSON: " + path.name) from exc
     require(isinstance(result, dict), "Source JSON requires a scalar object")
     phase3._container_depth(result)
+    _source_json_kind(result)
     return result
 
 
@@ -621,7 +650,18 @@ def _direct_source(state, binding):
     phase3.runtime(meta["runtime"])
     number(meta["exposure_s"], "source exposure", 0)
     integer(meta["seed"], "source seed", 0, 2**32 - 1)
-    cfg, sensor = phase3.config(meta["sensor" if kind == "single" else "configuration"], kind)
+    configuration = deepcopy(meta["sensor" if kind == "single" else "configuration"])
+    require(isinstance(configuration, dict), "Original RAW configuration must be an object")
+    sensor = configuration if kind == "single" else configuration.get("sensor")
+    if isinstance(sensor, dict):
+        wave, qe = sensor.get("wavelength_nm"), sensor.get("qe")
+        # Earlier native readers and the new adapter canonicalize all three
+        # singleton-bin QE vectors to one RGB row. The earlier Python parsers
+        # already accept flat/row forms; adapt only the column on this copy.
+        if (not isinstance(wave, list) or len(wave) == 1) and isinstance(qe, list) and len(qe) == 3 \
+                and all(isinstance(row, list) and len(row) == 1 and type(row[0]) in (int, float) for row in qe):
+            sensor["qe"] = [[row[0] for row in qe]]
+    cfg, sensor = phase3.config(configuration, kind)
     dimensions, count = tuple(sensor["image_size"]), math.prod(sensor["image_size"])
     result = {"configuration": cfg, "sensor": sensor, "readout_mode": kind,
               "source_kind": "direct", "geometry": []}
@@ -976,10 +1016,13 @@ def verify_fixture(bundle, name):
     same_plain(plain(bundle["result"]["profile"]), spec["profile"], name + " color profile")
     text(normalized["source_stage"], name + " source stage", spec["source_stage"])
     require(bundle["mapped"] is (name != "unmapped_camera"), name + ": explicit mapping state differs")
+    binding = bundle["metadata"]["source_binding"]
     if name == "structured_crop_dual":
-        binding = bundle["metadata"]["source_binding"]
         require(bundle["source_binding_checked"] is True and binding["kind"] == "bundle_observation"
                 and binding["source_kind"] == "structured", name + ": validated original structured source binding required")
+    else:
+        require(bundle["source_binding_checked"] is False and binding["kind"] == "in_memory_observation"
+                and bundle["source_files"] == [], name + ": frozen demo requires in-memory source binding")
     height, width = spec["image_size"]
     count = height * width
     physical = normalized["masks"]
@@ -1094,8 +1137,8 @@ def verify_demo(directory, source=None, engine=None):
         preview = read_json(metadata_path)
         fields(preview, PREVIEW_FIELDS, name + " preview metadata")
         same_plain(preview, expected_metadata, name + " independently computed preview metadata")
-        # Source-bound frames retain additional original files. Derive every
-        # required path from the validated bundle, never assume four files.
+        # The sole frozen source-bound frame retains two original files.
+        # Derive their paths from the validated bundle and preserve all bytes.
         expected_files = []
         for path in sorted(frame_files, key=lambda path: path.relative_to(directory).as_posix()):
             relative = path.relative_to(directory).as_posix()
@@ -1109,6 +1152,7 @@ def verify_demo(directory, source=None, engine=None):
             "preview_pixels_checked": True,
             **{key: expected_metadata[key] for key in ("invalid_pixel_count", "unknown_reconstruction_pixel_count",
                 "low_clipped_component_count", "high_clipped_component_count")}}
+    require(len(files) == 59, "Frozen Phase 5 demo requires exactly 59 files")
     require(len(files) == len(set(files)) and len({regular(path) for path in files}) == len(files),
             "Demo files are missing or aliased across frames")
     require(entry_snapshot(directory, directory=True) == directory_before
@@ -1752,6 +1796,7 @@ def check_numerical_report(report, expected_commit=None):
     require(isinstance(previous, dict), "Complete Phase 4 numerical prerequisite is missing")
     previous_source, previous_engine, phase4_groups, phase3_groups, phase2_groups = \
         phase4.check_numerical_report(previous, expected_commit)
+    report_contract.check_preserved_reports(previous.get("phase3"), require=require, integer=integer)
     require(source == previous_source and engine == previous_engine, "Earlier phase numerical source/runtime differs")
     return source, engine, groups, phase4_groups, phase3_groups, phase2_groups
 

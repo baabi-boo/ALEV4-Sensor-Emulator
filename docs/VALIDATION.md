@@ -2,6 +2,14 @@
 
 ## Current evidence boundary
 
+**Phase 5 post-capture color development and its acceptance runner are
+implemented; complete clean-source Phase 5 acceptance remains pending.** Its
+current required inventory is ten Phase 5 suites with 149 named groups plus
+the preserved 400 Phase 1–4 groups, and 24 aggregate command gates. These are
+requirements, not executed-pass counts. The [Phase 5 development record](development/phase5/README.md)
+identifies focused checks and entry evidence without relabeling them as release
+acceptance. Native MATLAB has not executed the required gates.
+
 **Phase 4 candidate `ad036efe6bb6d298545055df37cc4b4681c3e8da` passed
 complete clean-source acceptance in GNU Octave 9.4.0 locally and 8.4.0 in CI.**
 Each execution passed all 20 command gates, 316 Python tests, and 400 numerical
@@ -26,17 +34,28 @@ Python 3.10 or newer, and GNU Octave with the `image` package, use a new output
 directory:
 
 ```bash
+python3 scripts/run_phase5_acceptance.py --octave octave --output-root outputs/phase5-release --expected-commit "$(git rev-parse HEAD)"
+```
+
+This is the current complete pipeline: **24 command gates**, all ten Phase 5
+suites and every inherited Phase 1–4 gate, five separate-process demo/repeat
+pairs, independent artifact verification, failure controls and source/dependency
+checks. The [Phase 5 inventory below](#phase-5-implemented-acceptance-gates)
+defines the required evidence. `--development` executes the same gates but
+always leaves `release_accepted=false`; `core_only` numerical results also
+never constitute release acceptance. This command's availability establishes
+no acceptance pass for the current implementation.
+
+### Preserved Phase 4 verification
+
+The earlier complete command remains valid with its existing 20-gate contract:
+
+```bash
 python3 scripts/run_phase4_acceptance.py --octave octave --output-root outputs/phase4-release --expected-commit "$(git rev-parse HEAD)"
 ```
 
-This is the primary complete pipeline: **20 command gates**, all nine Phase 4
-suites and every inherited Phase 1–3 gate, four separate-process demo/repeat
-pairs, independent artifact verification, failure controls and source/dependency
-checks. The [detailed inventory below](#complete-phase-4-release-cli-and-its-20-external-commands)
-defines the required evidence. `--development` executes the same gates but
-always leaves `release_accepted=false`; `core_only` numerical results also
-never constitute release acceptance. The earlier commands below remain valid
-for their respective phases and retain their existing contracts.
+Its [detailed inventory](#complete-phase-4-release-cli-and-its-20-external-commands)
+and all earlier phase commands retain their respective contracts.
 
 ### Accepted Phase 1–3 history
 
@@ -570,7 +589,7 @@ these controls separately from real scientific execution.
 
 ### Complete Phase 4 release CLI and its 20 external commands
 
-Use the [primary command above](#primary-complete-verification). The
+Use the [preserved Phase 4 command above](#preserved-phase-4-verification). The
 [orchestrator](../scripts/run_phase4_acceptance.py) executes the following
 commands in order. `R` is the fresh output root and `S` the observed source SHA.
 Octave expressions use `octave --no-gui --quiet --eval "addpath('matlab'); EXPRESSION"`;
@@ -626,6 +645,63 @@ tree's HEAD does not identify its uncommitted contents. Complete release claims
 require the clean-source receipt and observed CI evidence for the candidate;
 each later source change needs its own relevant evidence.
 
+## Phase 5 implemented acceptance gates
+
+The [numerical runner](../matlab/run_phase5_tests.m) requires **ten Phase 5
+suites and 149 named groups**, followed by the complete preserved numerical
+chain: 111 Phase 4, 135 Phase 3, 62 Phase 2 and 92 Phase 1 groups, including
+both inherited ISETCam prerequisites. The combined requirement is **549
+groups**. A named group can contain several assertions; these counts describe
+the current required inventory, not a completed clean-source execution.
+
+| Report gate | Required groups | Scope |
+| --- | ---: | --- |
+| `profile` | 12 | Explicit reference and mapping assumptions; schema and bounds |
+| `normalization` | 19 | Observed single/dual reconstruction; source selection and diagnostic knownness |
+| `demosaic` | 16 | Fixed bilinear support, Bayer/crop parity and contributor masks |
+| `mapping` | 14 | Explicit white balance/matrix order; independent published AWG4 vectors |
+| `logc4` | 14 | Signed piecewise anchors, thresholds, inverse and roundtrips |
+| `pipeline` | 21 | Complete deterministic stage replay, exact schemas and observed-only inputs |
+| `preview` | 13 | Separate declared display conversion, clipping and invalid/unknown handling |
+| `artifact_io` | 21 | Typed bytes, unchanged original-source binding, semantic corruption and publication |
+| `demo_contract` | 9 | Frozen fixtures, real readbacks, previews, inventories and failure cleanup |
+| `numerical_edges` | 10 | Represented-size guards, finite arithmetic and mask propagation at limits |
+
+The [independent verifier](../scripts/verify_phase5_artifacts.py) freezes exact
+suite identities and ordered group names. Its Phase 4 check preserves that
+phase's frozen inventory, and [phase5_report_contract.py](../scripts/phase5_report_contract.py)
+strictly validates the inherited Phase 3/2/1 identities, counts and ordered
+inventories, including their existing ISET report schemas. Count-matched
+substitutions and truncated reports reject. This stricter prerequisite check
+belongs to Phase 5 acceptance and does not alter earlier readers.
+
+The [aggregate runner](../scripts/run_phase5_acceptance.py) executes **24
+commands**: two dependency checks, Python tests, the complete numerical chain,
+five runner-failure checks, and three commands per phase for the demo,
+separate-process repeat and independent artifact verification. All five pairs
+require physically distinct nonaliased files, complete inventories and exact
+same-runtime/version repeat bytes. Release acceptance requires one unchanged
+clean source revision and clean initialized dependencies matching committed
+pins before and after execution, with commands, exits, runtime, reports and
+hashes retained. Candidate CI must be observed separately; a workflow file or
+an ancestor's result is not evidence for the candidate.
+
+Each Phase 5 demo must contain exactly **59 files** across fourteen fixtures
+and its summary. `structured_crop_dual` must retain its two unchanged original
+structured source files and `bundle_observation` binding; the other thirteen
+fixtures use in-memory binding. Independent verification recomputes scientific
+semantics and every preview pixel and rejects extra, missing, linked, aliased
+or unrecorded artifacts. See the [frozen artifact inventory](PHASE5_ARTIFACTS.md#frozen-demonstration-inventory).
+
+`run_phase5_tests(..., false)` remains `core_only` with `phase5_passed=false`.
+Successful `--development` runs retain `release_accepted=false`. Missing gates,
+failed exits, incomplete repeats and artificial runner controls cannot become
+release evidence; even a full numerical pass or complete artifact receipt
+does not replace aggregate acceptance. Native MATLAB remains unexecuted.
+Native color I/O also has the documented [Unicode and filesystem portability
+limits](PHASE5_ARTIFACTS.md#text-interoperability); cross-runtime native readback
+is not promised.
+
 ## Tests reserved for later phases
 
 - Measured ALEV4 optical response and calibration beyond Phase 3's published
@@ -633,8 +709,9 @@ each later source change needs its own relevant evidence.
 - Measured PRNU/DSNU and dark-current maps, temperature-response laws, camera
   EI policies and correlated temporal noise beyond Phase 4's assumed maps,
   synthetic row/column/frame electronics and independent-frame model.
-- Demosaic/color characterization and neutral/color-chart expectations.
-- AWG4/LogC4 numeric reference vectors and encoding/decoding roundtrips, separate from sensor physics.
+- Measured camera-color characterization, fitted mappings and held-out
+  neutral/color-chart errors beyond Phase 5's synthetic expectations,
+  published AWG4 vectors and signed LogC4 roundtrips.
 - Motion/timing behavior and measured-camera gain, noise, transition/SNR and
   exposure-latitude comparisons under controlled conditions.
 
@@ -642,8 +719,8 @@ Phase 4's [implemented design](PHASE4_DESIGN.md) preserves disabled legacy
 identity, fixed-map crop coordinates and shared-charge simultaneous readout.
 It distinguishes exposure-dependent dark rates from electronic offsets and
 retains explicit assumptions. The recorded candidate passed complete
-clean-source acceptance and CI; [Phase 5 demosaic/color work](PHASE5_PLAN.md)
-is the next implementation phase and remains unimplemented. Enabled full-active
+clean-source acceptance and CI. [Phase 5 demosaic/color work](PHASE5_USAGE.md)
+is implemented with its own pending clean-source acceptance. Enabled full-active
 Open Gate direct structured readout exceeds the current retained-value guard;
 the [documented limits](PHASE4_USAGE.md#supported-sizes-and-allocation-checks)
 and small-fixture evidence do not establish full-frame resource performance.
@@ -691,6 +768,15 @@ its stochastic origin. `core_only`, artificial controls and successful
 development receipts never substitute for clean-source release acceptance;
 the [development record](development/phase4/README.md) retains their separate
 execution limits until final evidence is available.
+
+Phase 5 adds `phase5-validation.json` with its ten suite inventories and nested
+Phase 4/3/2/1 reports, the 59-file `phase5-demo-summary.json` inventory, typed
+color bundles and separate display previews. Its required aggregate evidence
+contains all 24 command exits, five runner-failure receipts and independently
+verified nonaliased demo/repeat pairs for every phase. An artifact verifier's
+`phase5_artifact_evidence_complete=true` still leaves
+`complete_phase_acceptance=false` and `release_accepted=false`; the aggregate
+runner must establish the remaining execution and clean-source requirements.
 
 Observed Git HEADs do not prove a clean worktree or object identity by themselves. The strict dependency script and a clean CI checkout provide the corresponding execution evidence. Unknown provenance is labelled unavailable, not replaced by guessed revisions. Reproducibility applies to the recorded runtime/version; matching random streams across MATLAB and Octave is not promised.
 

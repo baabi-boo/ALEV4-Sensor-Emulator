@@ -4,7 +4,7 @@
 
 **Phase 4 is implemented and candidate `ad036efe6bb6d298545055df37cc4b4681c3e8da` passed complete clean-source acceptance locally and in CI.** Each execution passed 20 command gates, 400 numerical groups and 316 Python tests, in GNU Octave 9.4.0 locally and 8.4.0 in CI. All five candidate workflows passed, and the downloaded CI archive was independently verified. Start with the [completion report](PHASE4_COMPLETION.md), [retained evidence](evidence/phase4/README.md), [usage guide](PHASE4_USAGE.md), [design](PHASE4_DESIGN.md), [parameter sources](PHASE4_SOURCES.md), and [typed artifact contract](PHASE4_ARTIFACTS.md). The [development record](development/phase4/README.md) separates clean candidate acceptance from later targeted checks. All new parameter values and maps are assumed; no ALEV4 calibration, measured ARRI dynamic range, genuine ARRIRAW output or native MATLAB runtime pass is claimed.
 
-Phase 0 is established. Phases 1, 2, and 3 remain complete and acceptance-tested at their recorded historical source revisions. The Phase 3 [completion record](PHASE3_COMPLETION.md), [usage](PHASE3_USAGE.md), [design](PHASE3_DESIGN.md), [parameter sources](PHASE3_SOURCES.md), and [artifact contract](PHASE3_ARTIFACTS.md) describe its spatial layer and executed evidence. Historical accepted Phase 2 source [`ab1c0bad7cbcf993d0b95980214d45f45f59028c`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/ab1c0bad7cbcf993d0b95980214d45f45f59028c) passed in GNU Octave 8.4.0 in GitHub CI and 9.4.0 locally; its [completion report](PHASE2_COMPLETION.md) and [evidence](evidence/phase2-release-record.json) remain preserved. These earlier results do not establish Phase 4 release acceptance. Every earlier gate remains required, and future targets are not completion claims.
+Phase 0 is established. Phases 1, 2, and 3 remain complete and acceptance-tested at their recorded historical source revisions. The Phase 3 [completion record](PHASE3_COMPLETION.md), [usage](PHASE3_USAGE.md), [design](PHASE3_DESIGN.md), [parameter sources](PHASE3_SOURCES.md), and [artifact contract](PHASE3_ARTIFACTS.md) describe its spatial layer and executed evidence. Historical accepted Phase 2 source [`ab1c0bad7cbcf993d0b95980214d45f45f59028c`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/ab1c0bad7cbcf993d0b95980214d45f45f59028c) passed in GNU Octave 8.4.0 in GitHub CI and 9.4.0 locally; its [completion report](PHASE2_COMPLETION.md) and [evidence](evidence/phase2-release-record.json) remain preserved. These earlier results do not establish acceptance of later source revisions. Every earlier gate remains required, and future targets are not completion claims.
 
 | Phase | Goal | State and acceptance evidence |
 | --- | --- | --- |
@@ -17,9 +17,10 @@ Phase 0 is established. Phases 1, 2, and 3 remain complete and acceptance-tested
 | 6 | Real-camera characterization | Planned: controlled exposure brackets, Xyla chart, dark/flat frames, color charts and comparison metrics with uncertainties |
 | 7 | Performance, reproducibility and public reports | Planned: multi-frame benchmark, full example workflows, error bars and reproducible validation assets |
 
-Phases 1–4 are consolidated on the canonical `main` branch. The
-[usage guide](PHASE4_USAGE.md#runtime-and-complete-verification) selects
-`main` explicitly and documents the complete acceptance command.
+Phases 1–4 are consolidated on the canonical `main` branch alongside Phase 5
+development. The [README quick start](../README.md#quick-start) selects `main`
+explicitly; the [Phase 5 usage guide](PHASE5_USAGE.md#demos-and-acceptance-commands)
+documents the current complete acceptance command.
 
 ## Preserved Phase 1 completion gate
 
@@ -155,6 +156,11 @@ Native MATLAB remains unverified until its relevant gates execute.
 ## Phase 5 post-capture color and its release gate
 
 Phase 5 implements observed-readout normalization, deterministic bilinear Bayer demosaic, an explicitly assumed camera-color mapping, published AWG4 matrices and signed LogC4 encoding. Its [detailed plan](PHASE5_PLAN.md), [numerical design](PHASE5_DESIGN.md), and [artifact contract](PHASE5_ARTIFACTS.md) freeze the scientific domains, source binding, masks and failure behavior. Fourteen small fixtures and separate previews exercise these interfaces.
+
+The electron reference, white balance and camera-to-AWG4 mapping are explicit
+assumptions; an absent mapping leaves camera RGB. The current allocation guard
+excludes full 4608-by-3164 Open Gate color development, so the intended scope
+is [bounded research crops](PHASE5_USAGE.md#supported-sizes-and-numerical-limits).
 
 Complete acceptance requires ten Phase 5 numerical suites, every preserved Phase 1–4 numerical/ISET gate, Python and failure-reporting checks, five separate-process demo/repeat pairs with independent byte and semantic verification, and clean pinned dependencies. `scripts/run_phase5_acceptance.py` collects these 24 commands on one identified source revision. Development/core-only checks remain explicitly nonrelease. See the [development record](development/phase5/README.md) for what has actually executed.
 

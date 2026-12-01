@@ -209,7 +209,8 @@ function metrics=testBytes(c)
     assert(strcmp(sha256(uint8([0;1;127;128;255;0])), ...
         '39f8490195555de4f9ffa74f39874d7e5828c184e08bbde1d63a61545cf34b7b'));
     metrics=struct('case_count',4,'rgb_shape',[2 3 3], ...
-        'independent_uint16_samples',6,'independent_rgb_samples',18,'independent_matrix_samples',9);
+        'independent_uint16_samples',6,'rgb_serialization_samples',18, ...
+        'independent_rgb_numeric_anchors',3,'independent_matrix_samples',9);
 end
 
 function metrics=testProducer(c)
@@ -830,16 +831,29 @@ function metrics = testMidwrite(c)
             assert(rmdir(stage,'s')); delete(alev4_p5_fault.relocated);
         else, assert(~alev4.bundlePathExists(stage),[modes{k} ' left an owned stage.']); end
     end
-    alev4_p5_fault.mode='payload_foreign'; alev4_p5_fault.hits=0;
-    warning('error','ALEV4:ColorCleanup');
-    destination=fullfile(scope.parent,'cleanup_warning_as_error');
-    reject(@()alev4.exportColorBundle(c.base.unmapped.result,destination), ...
-        'cleanup warning preserves original exception','ALEV4:InjectedArtifactWrite');
-    warning('off','ALEV4:ColorCleanup');
-    assert(isequal(namesOf(stage),{'foreign'}) && ~alev4.bundlePathExists(destination));
-    assert(strcmp(fileread(fullfile(stage,'foreign')),'preserve foreign')); assert(rmdir(stage,'s'));
-    count=numel(modes)+1;
     source=c.sources.single;
+    for mode={'payload_foreign','source_foreign'}
+        alev4_p5_fault.mode=mode{1}; alev4_p5_fault.hits=0;
+        warning('error','ALEV4:ColorCleanup');
+        destination=fullfile(scope.parent,['cleanup_warning_as_error_' mode{1}]);
+        if strcmp(mode{1},'source_foreign')
+            action=@()alev4.exportColorBundle(source.result,destination,source.descriptor);
+        else, action=@()alev4.exportColorBundle(c.base.unmapped.result,destination); end
+        reject(action,['cleanup warning preserves original exception ' mode{1}], ...
+            'ALEV4:InjectedArtifactWrite');
+        warning('off','ALEV4:ColorCleanup');
+        assert(alev4_p5_fault.hits==1 && ~alev4.bundlePathExists(destination));
+        assert(strcmp(fileread(fullfile(scope.parent,'sentinel')),'preserve parent'));
+        if strcmp(mode{1},'source_foreign')
+            assert(isequal(namesOf(stage),{'source'}) && isequal(namesOf(fullfile(stage,'source')),{'foreign'}));
+            assert(strcmp(fileread(fullfile(stage,'source','foreign')),'preserve nested foreign'));
+        else
+            assert(isequal(namesOf(stage),{'foreign'}));
+            assert(strcmp(fileread(fullfile(stage,'foreign')),'preserve foreign'));
+        end
+        assert(rmdir(stage,'s'));
+    end
+    count=numel(modes)+2;
     for mode={'short_source','throw_source','source_foreign','manifest_source_foreign'}
         alev4_p5_fault.mode=mode{1}; alev4_p5_fault.hits=0;
         destination=fullfile(scope.parent,['target_' mode{1}]);
