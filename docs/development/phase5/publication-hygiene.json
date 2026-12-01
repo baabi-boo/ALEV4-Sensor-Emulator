@@ -1,0 +1,377 @@
+{
+  "observed_utc": "2026-12-01T21:02:56.333106+00:00",
+  "status": "passed_with_documented_size_correction",
+  "scope": "read_only_prepublication_repository_identity_hygiene_and_local_links",
+  "head": "b27811bcc8e78648178f5d4c28bf189fbb86f3e9",
+  "tested_source": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "entry_source": "e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47",
+  "protected": {
+    "leaf_count": 177,
+    "regular_files": 175,
+    "gitlinks": 2,
+    "head_differences": [],
+    "index_differences": [],
+    "worktree_differences": [],
+    "hidden_index_flags": [],
+    "untracked_paths": [],
+    "ignored_file_count": 10,
+    "ignored_suffix_counts": {
+      ".pyc": 10
+    },
+    "submodules": [
+      {
+        "path": "third_party/isetcam",
+        "expected": "3e0253421752eb72f2d1353327dffd0d433abdaf",
+        "actual": "3e0253421752eb72f2d1353327dffd0d433abdaf",
+        "clean": true,
+        "origin": "https://github.com/ISET/isetcam.git"
+      },
+      {
+        "path": "third_party/isethdrsensor",
+        "expected": "ee2dacceb456516de3ecefadd72955154cf3cabe",
+        "actual": "ee2dacceb456516de3ecefadd72955154cf3cabe",
+        "clean": true,
+        "origin": "https://github.com/ISET/isethdrsensor.git"
+      }
+    ]
+  },
+  "preserved_entry_sources": [
+    {
+      "scope": "matlab/.m",
+      "entry_file_count": 98,
+      "identical_in_head": 98,
+      "added_file_count": 30
+    },
+    {
+      "scope": "scripts/.py",
+      "entry_file_count": 23,
+      "identical_in_head": 23,
+      "added_file_count": 15
+    },
+    {
+      "scope": ".github/workflows/.yml",
+      "entry_file_count": 5,
+      "identical_in_head": 5,
+      "added_file_count": 1
+    }
+  ],
+  "publication_scope": {
+    "tracked_paths": 734,
+    "untracked_nonignored_path_count": 31,
+    "added_paths_since_entry": 268,
+    "modified_existing_files_since_entry": 6,
+    "scanned_regular_files": 274,
+    "scanned_bytes": 7213926,
+    "utf8_files": 270,
+    "binary_files": [
+      {
+        "path": "docs/assets/phase5-color-demo.png",
+        "bytes": 292252,
+        "sha256": "9b2548706c95b89a7710dab47f2f1d7925103e85a3a9796dda9e82ded83cea7a"
+      },
+      {
+        "path": "docs/evidence/phase5/entry/entry-e0deb1c-octave-9.4.0.zip",
+        "bytes": 1343476,
+        "sha256": "fd6c4781c130369a28eb402c3303343e6c91411d92e70930cd7e375fa6f02ea0"
+      },
+      {
+        "path": "docs/evidence/phase5/local/phase5-local-f58da76.zip",
+        "bytes": 1623799,
+        "sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8"
+      },
+      {
+        "path": "docs/evidence/phase5/local84/phase5-local84-interrupted-f58da76.zip",
+        "bytes": 328384,
+        "sha256": "fa0e5bab353d20235baef8f3df876132d6c3c3c03713ec2c23e6f4ad5d5b33d7"
+      }
+    ],
+    "mode_or_path_findings": [],
+    "credential_pattern_hits": [],
+    "credential_pattern_categories": [
+      "private_key_header",
+      "github_token_shape",
+      "aws_access_key_shape",
+      "credential_url"
+    ],
+    "all_zip_members_scanned_for_credential_patterns": true,
+    "zip_inventories": [
+      {
+        "path": "docs/evidence/phase5/entry/entry-e0deb1c-octave-9.4.0.zip",
+        "members": 402,
+        "compressed_bytes": 1343476,
+        "uncompressed_bytes": 18400840,
+        "unsafe_names": [],
+        "duplicate_names": [],
+        "symlinks": [],
+        "credential_pattern_hits": [],
+        "receipt_status": "passed",
+        "receipt_release_accepted": true,
+        "receipt_synthetic": true,
+        "receipt_calibrated_alev4": false,
+        "format_declarations": {
+          "ALEV4-SYNTHETIC-RAW": 34,
+          "ALEV4-SYNTHETIC-DUAL-GAIN": 14,
+          "ALEV4-SYNTHETIC-SPATIAL": 16,
+          "ALEV4-SYNTHETIC-STRUCTURED-NOISE": 48
+        },
+        "nonempty_json_parse_errors": [],
+        "true_calibrated_flags": []
+      },
+      {
+        "path": "docs/evidence/phase5/local/phase5-local-f58da76.zip",
+        "members": 530,
+        "compressed_bytes": 1623799,
+        "uncompressed_bytes": 20399175,
+        "unsafe_names": [],
+        "duplicate_names": [],
+        "symlinks": [],
+        "credential_pattern_hits": [],
+        "receipt_status": "passed",
+        "receipt_release_accepted": true,
+        "receipt_synthetic": true,
+        "receipt_calibrated_alev4": false,
+        "format_declarations": {
+          "ALEV4-SYNTHETIC-RAW": 34,
+          "ALEV4-SYNTHETIC-DUAL-GAIN": 14,
+          "ALEV4-SYNTHETIC-SPATIAL": 16,
+          "ALEV4-SYNTHETIC-STRUCTURED-NOISE": 50,
+          "ALEV4-SYNTHETIC-COLOR": 28,
+          "ALEV4-SYNTHETIC-COLOR-PREVIEW": 28
+        },
+        "nonempty_json_parse_errors": [],
+        "true_calibrated_flags": []
+      },
+      {
+        "path": "docs/evidence/phase5/local84/phase5-local84-interrupted-f58da76.zip",
+        "members": 22,
+        "compressed_bytes": 328384,
+        "uncompressed_bytes": 12748356,
+        "unsafe_names": [],
+        "duplicate_names": [],
+        "symlinks": [],
+        "credential_pattern_hits": [],
+        "receipt_status": "running",
+        "receipt_release_accepted": false,
+        "receipt_synthetic": true,
+        "receipt_calibrated_alev4": false,
+        "format_declarations": {},
+        "nonempty_json_parse_errors": [],
+        "true_calibrated_flags": []
+      }
+    ],
+    "largest_files": [
+      {
+        "path": "docs/evidence/phase5/local/phase5-local-f58da76.zip",
+        "bytes": 1623799,
+        "sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/entry/entry-e0deb1c-octave-9.4.0.zip",
+        "bytes": 1343476,
+        "sha256": "fd6c4781c130369a28eb402c3303343e6c91411d92e70930cd7e375fa6f02ea0",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/local84/phase5-local84-interrupted-f58da76.zip",
+        "bytes": 328384,
+        "sha256": "fa0e5bab353d20235baef8f3df876132d6c3c3c03713ec2c23e6f4ad5d5b33d7",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/assets/phase5-color-demo.png",
+        "bytes": 292252,
+        "sha256": "9b2548706c95b89a7710dab47f2f1d7925103e85a3a9796dda9e82ded83cea7a",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/independent/a094-semantic-replay/execution-context.json",
+        "bytes": 222879,
+        "sha256": "dc501f0fab5ad6a0d22ff59eea34df88f48841e54d77af782f9736f5f7face44",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/local/phase5/validation/phase5-validation.json",
+        "bytes": 170621,
+        "sha256": "5f52310a84bbd8ea9fc202c943f92fd11eafb1801e75ad6dd4be516c0f9008bc",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/local84/phase5/validation/phase5-validation.json",
+        "bytes": 170621,
+        "sha256": "7925cce3fcab617455bcfb79d597c21dd8bd43fc47a2287c2dc99df695d0117c",
+        "mode": "100644",
+        "classification": "new"
+      },
+      {
+        "path": "docs/evidence/phase5/local84/phase5/validation/phase4-regression/phase4-validation.json",
+        "bytes": 144591,
+        "sha256": "f8d48e54134078811f9b9d61bc1d118fcb4a0c542e8f35fcec19e3d97d9b2d25",
+        "mode": "100644",
+        "classification": "new"
+      }
+    ],
+    "file_manifest_sha256": "f85d2a8605965bf871c78ad8c362eab71c023c35f72e91467ef1759d46813144"
+  },
+  "local_markdown_links": {
+    "scope": "inline_links_and_reference_definitions_outside_fenced_code",
+    "markdown_file_count": 123,
+    "local_link_count": 592,
+    "external_targets_not_checked": 50,
+    "issues": [],
+    "files_changed_during_check": [],
+    "file_sha256": {
+      "README.md": "9542e2126dc129b792048ec0b8b514868bd6db73e2bc9b58cf96789dad95f835",
+      "docs/ARCHITECTURE.md": "735f05367ac8e9fba4cf2b4422c8659638bdb7c6f7ab4280cf74173339a69981",
+      "docs/PHASE5_ARTIFACTS.md": "4a46fe085006af6e9f04ffdc70c6a06e0dfc966f122988aa7abe142c837a5a81",
+      "docs/PHASE5_COMPLETION.md": "a3038ad143917ebe64244983300cb98344d995ecd9378c06956ad09dd2d9d321",
+      "docs/PHASE5_DESIGN.md": "c018ec1e9e5e49a9b7b705dffe28e5dee2f9a37b321c151729fd667f00d5014d",
+      "docs/PHASE5_PLAN.md": "5a84f1c5e3c3e47a86d45ff822e27ddfd0be07f7026e66351f80fe0c17af0893",
+      "docs/PHASE5_SOURCES.md": "20a0240b5bcca929068b073b65aed785993de0beb2468ff0acff18565a0f164f",
+      "docs/PHASE5_USAGE.md": "ef2f14906e3962cb333d03e6133e7cbd7f152ea0f8d04427b57c5565a2728d24",
+      "docs/PHASE6_PILOT_WORKSHEET.md": "8d3b262c0de9b18a7b9b709ba8e5841396f3c654a26e4f1998382b2fb0cdb826",
+      "docs/PHASE6_PLAN.md": "ee967cdf05b3c90e572ed4a9361adb3466a6c372b76f28ac21271b10c0a0a5c1",
+      "docs/ROADMAP.md": "f11e869097a3abe666571bb8bb63d49c6311d9e01fa2a579bc93dd1afffa0dc7",
+      "docs/VALIDATION.md": "cd01393d9352cf8a1f0a66ddc2a0ba7c62b5b4e337a13fb2b955d01b15d5c507",
+      "docs/development/phase5/ACCEPTANCE_MATRIX.md": "b71438f7135015064df2e8fa35b173d6d96a9c836dc4b092c81ff51914e4528c",
+      "docs/development/phase5/AGENT_LEDGER.md": "c0e63d0f8f2ce3bbf106791d453871fb44fcab3e7d12501a127c2b3a54c5f02c",
+      "docs/development/phase5/EVIDENCE_RETENTION.md": "788d07209e7b20f660cb9c79899ecec25d85e4aeea7669f876586223ee5f54ef",
+      "docs/development/phase5/INTERRUPTION_AND_RECOVERY.md": "c51c7f7c0f3d0fbc8f468ca6fb6d3584642d79716e53663f922b115a7b0c0601",
+      "docs/development/phase5/README.md": "f4c845b662508cb10996d349073b012705b667c5de16c6f0954312f642e8deda",
+      "docs/development/phase5/RESOURCE_LIMITS.md": "54a04de8f3297a5c045d356ee73b32a546a3ddec20723407c2b7cd0b42abc9c5",
+      "docs/development/phase5/REVIEW_FINDINGS.md": "4c6ceb5d7cddd8a7cb6288de5ec8691f2fd2ce3ea940a1df6fa7616da0ba7bec",
+      "docs/development/phase5/agent-reports/a001.md": "efdcb90badfee3284dfdbf9f091ed3efb4ef2c385e1069141ce1b3e2636d85d2",
+      "docs/development/phase5/agent-reports/a002.md": "fb5f2dcfedc6ea014b2068e41de19d39459d7b8dd47035b1accbb11d263b847d",
+      "docs/development/phase5/agent-reports/a003.md": "b9a20f89356aa1ae14e8807f90efe812d2b2c9869f8c1a78af3cb9e98576c493",
+      "docs/development/phase5/agent-reports/a004.md": "5b59d55567b33f4f1ea522109bbca993f72c69ab888f75e1472bf287b57a9549",
+      "docs/development/phase5/agent-reports/a005.md": "cdedba988b9ad648e2db3a722c45e9bc3182ac4d53ed37667e2a5a3f1ca7af43",
+      "docs/development/phase5/agent-reports/a006.md": "25afab79ce22c4e062bb8179b189ba59889bc1374043e208ba7f565dbeac4a5c",
+      "docs/development/phase5/agent-reports/a007.md": "634bcf5c1b7fb34fdb4fffe44cac43e9bd922146338f324c0fdc4aa555b0a790",
+      "docs/development/phase5/agent-reports/a008.md": "6a6d45075a2671480c608d28b8cc4458b7cf7e7e402b2454053b612aabe20bb9",
+      "docs/development/phase5/agent-reports/a009.md": "e08f52757beaa8d87feb8c627b13256c2d30e50f925f9d150ec78d7481a21722",
+      "docs/development/phase5/agent-reports/a010.md": "8c424e2b34dabd1108ed628aab581100627a9aebdf6c77e00fbbddbae0dcb752",
+      "docs/development/phase5/agent-reports/a011.md": "c078ba731b01c972c70f7fcc0b81a5b36b007bb1ffd3f12c2347a8795b192f8b",
+      "docs/development/phase5/agent-reports/a012.md": "a0fc4b0a7014c8f6506d831c8841c49bbf820d0748402d56cee75d46683e8ab5",
+      "docs/development/phase5/agent-reports/a013.md": "65421c793b0c3f7c5e080203a24d1af0cf503814a84d49a9b92d1b4137e76183",
+      "docs/development/phase5/agent-reports/a014.md": "64d4d842e6480fdb7d538dd17a744539a6b1afc15f1645923335920bc89fa16e",
+      "docs/development/phase5/agent-reports/a015.md": "a79b7ea3506f93c7f936c208b54041b8f565b2e15511a5b0a15ec89e5924a716",
+      "docs/development/phase5/agent-reports/a016.md": "b0aa0e0679490c5cc0649362a11ff8b546c7a332b4b9ff529bdbf8db8a307080",
+      "docs/development/phase5/agent-reports/a017.md": "1483413ea8a2474cee721cc2621b4028b276df5b350c03bc51aca0c93f4fbd0d",
+      "docs/development/phase5/agent-reports/a018.md": "f4c318abb667a8ae75e7b221c7a6bd328774d41abc320c12d3d47959aafbb2fd",
+      "docs/development/phase5/agent-reports/a019.md": "81d38eb1fdb9614b8a6797931e124765c171f90e8f4ff6d9291490b536b5f799",
+      "docs/development/phase5/agent-reports/a020.md": "0e19d10188e89b07fc3f535eab74320c6f272d22d0b5b35187e98aef08cc92cd",
+      "docs/development/phase5/agent-reports/a021.md": "6ebce38c9126cb2d8300cf1c00c51ad42aff7d211718bc86475ff9b15c82e5d6",
+      "docs/development/phase5/agent-reports/a022.md": "488fe01ecbca968556dbf29e0997b8fc21d1894e79e589f8b6b70bd8834cd4c2",
+      "docs/development/phase5/agent-reports/a023.md": "b416f658f389c7c471d6d890686ec6d8d0b619c828350b8b314a4f0bc194d1a3",
+      "docs/development/phase5/agent-reports/a024.md": "e8375da9a8476f7fd3c440b2aecb5724b4c1479b2e61d313d92901e91f498529",
+      "docs/development/phase5/agent-reports/a025.md": "129b0c4280443517e1480214427ff82f5d497e912c9babc90dfb46c1d88de207",
+      "docs/development/phase5/agent-reports/a026.md": "8bcc98b8df3acb66ee303544025025bcc0276a2b22a110ad67d3230472aa3e8b",
+      "docs/development/phase5/agent-reports/a027.md": "e227d3c4957b3429031dbf5cb7c8f473a59c9fb99b48628a0f3eab6d03fcea83",
+      "docs/development/phase5/agent-reports/a028.md": "1d05a9cf52862d88399a3388cfde8fe489aeb05eff691eee5b30e6c9b9ddfdce",
+      "docs/development/phase5/agent-reports/a029.md": "93d4e6ca8dd92d781aa7d97d22f5478aff1f7b6e9e45e911d1f66504c21e7f73",
+      "docs/development/phase5/agent-reports/a030.md": "fcddcc3eef34911f5c8c94921f3b693e6a39a3ccd11585f4fae3edd9dba82185",
+      "docs/development/phase5/agent-reports/a031.md": "bcb8dd37c24fb34c0e9b95889b5f6d8a71b4fc71d644e9f4b1e7f2f8e595d16c",
+      "docs/development/phase5/agent-reports/a032.md": "faf598b8bfcc6d3ca0ac1a1b817a5de3c63aff184432f7ef29707dafa751e869",
+      "docs/development/phase5/agent-reports/a033.md": "57254361b1456fe239b9bdc2b0ff2cb4be5e03c82514c42147b3d61b17e39585",
+      "docs/development/phase5/agent-reports/a034.md": "10617a13355086fcf18489510e35f75db382979d69929faca55ec1b9af30bcaf",
+      "docs/development/phase5/agent-reports/a035.md": "278ee55b2b706af3137e9d5d1f2a48624b3953df1b252f8fcb0a5183eb78c460",
+      "docs/development/phase5/agent-reports/a036.md": "d998e188961b83d58ea242b79b24ae33c7357b112a96a21f4d3e0453e095b6a9",
+      "docs/development/phase5/agent-reports/a037.md": "cefc753ec561e4deed9a23c079c0471993586365f1959ce5458893d300c6073a",
+      "docs/development/phase5/agent-reports/a038.md": "b5c949a20d02ed817e75ac0bb74ca3459149597a785e68c1a1748c638964bf8a",
+      "docs/development/phase5/agent-reports/a039.md": "3dcdae49bdbded50f5b0a9a114a6c0713679a7c94781335801f8bd547f0bee2e",
+      "docs/development/phase5/agent-reports/a040.md": "035722a9534cd1311e390703cdd7ed2eae15fb755c6c849dcc0d3fb6857cee86",
+      "docs/development/phase5/agent-reports/a041.md": "3d597e51f50cb4a1dcc1cd71d04204ca7386ec7bd2dec9f5241b8612811d3d2b",
+      "docs/development/phase5/agent-reports/a042.md": "7cc9a98b8bf34113629eba77dc76576fbe0c7b425790cadd5f2e672e3145deed",
+      "docs/development/phase5/agent-reports/a043.md": "bbc1431a60feb8c6b78057223b0d504b9da00593dc217db752dfb7dcc3e3e706",
+      "docs/development/phase5/agent-reports/a044.md": "c939a3e2c7fc9e8c3bca6f29fa86e4d486f59a6b66a3bc6154e482f97732ea73",
+      "docs/development/phase5/agent-reports/a045.md": "2da2ad899a0d6c76a06f28c908793c6081680835bd9fd66dd1e940eded389c0a",
+      "docs/development/phase5/agent-reports/a046.md": "fe13cc8efb8fe444bfedfec5e6cd29df2639b911032356b55d197d608b317686",
+      "docs/development/phase5/agent-reports/a047.md": "e6acc4f3fa5012723bb493cb925d532f8419fe67ddfa2f468e09497025222009",
+      "docs/development/phase5/agent-reports/a048.md": "2be542034204e5407bf71b2bd743d57d400fde9a363a69dcff775862d9984c6f",
+      "docs/development/phase5/agent-reports/a049.md": "e756391626b11d186dcbdc6f5f98275545e72c064017fb83cab1539ad503e806",
+      "docs/development/phase5/agent-reports/a050.md": "568494db6cabfaa8213215847c8792cc9d83c4d22e14c8391d18f947d21b05f9",
+      "docs/development/phase5/agent-reports/a051.md": "32f329dab89b1061903d6ace6c1b3b4e7108ffa28ea37f45172a4af2153e1574",
+      "docs/development/phase5/agent-reports/a052.md": "ee11a13815f175361f84ce3112589aa06d5a44327a46909e1c8228edeea04a24",
+      "docs/development/phase5/agent-reports/a053.md": "97a3cf2ac2e1863fc5f57ebb21ae4421ff9cc5cccdb8bf005cb90b42502f4c58",
+      "docs/development/phase5/agent-reports/a054.md": "2ed5d491eb4dc87d6f47fdbbce49b196c936fded31e6427f506f302235fc45ec",
+      "docs/development/phase5/agent-reports/a055.md": "e25d807bbdfa6200d13135d47a2b8fc9dbf87a8e41df5f102363f195436030d4",
+      "docs/development/phase5/agent-reports/a056.md": "f18e1791eceb09f797a86f56305a640f0e9623be0929c19c91bc116616bb6e04",
+      "docs/development/phase5/agent-reports/a057.md": "0fedd3b071b1fc9c4ab883029bf00267ea399b442b4c96ebc19659f5f044bcc4",
+      "docs/development/phase5/agent-reports/a058.md": "f2eadced33cefb58bd2ec4eaa6a5553fbb889a0073f068d2bab84e4200f24807",
+      "docs/development/phase5/agent-reports/a059.md": "69b4c086bdc84f0ca62bef9aee32e5a60747d76ce1001fb8b1c8877cc16304fe",
+      "docs/development/phase5/agent-reports/a060.md": "9db34eb3676e415042bf0032cfe638ffcfa6fa5393cdbe3604f34b18828dd4c7",
+      "docs/development/phase5/agent-reports/a061.md": "b9f2ecada6ee2ae9ff459d6e887fada12f64957d7d8a4fe1c23b6fb544b0abeb",
+      "docs/development/phase5/agent-reports/a062.md": "a1d763745dfdad44dd919a34a22b3063ddae6d947a9fdad9c1f9fcaa7d215948",
+      "docs/development/phase5/agent-reports/a063.md": "ec7b2a7f108e8e08caeb49617367aaed50ae6e3c2ab4354856be3dff2a22e76c",
+      "docs/development/phase5/agent-reports/a064.md": "da6cb12563aca9a2a7165e974b1836f619028ef1cecaa6e1c4bf59414f3c9ace",
+      "docs/development/phase5/agent-reports/a065.md": "31f2e275bcd2b3443a3d3b4c4774f4ebd04e933eed34382287a91660f7fd3f23",
+      "docs/development/phase5/agent-reports/a066.md": "7f5d858a9fa15923d5f4e7ac959f45e70111f0dc2dd2cec606b8e946faf137b7",
+      "docs/development/phase5/agent-reports/a067.md": "e0aa7f2d65aafcd50aeb51f3614a898442c770d577bb8a4a63d5043321187194",
+      "docs/development/phase5/agent-reports/a068.md": "81145ba55e1978fcf8e3efd5ed4d98ad7438dde0dd05ae0374441a870481f42e",
+      "docs/development/phase5/agent-reports/a069.md": "5c3ee88e1e608d76b0cabcbae10fc612d0bb22e9956bf827669183b0b7c9ca8d",
+      "docs/development/phase5/agent-reports/a070.md": "f686d95266892a6fb63b7ff8c7210df0004dc6c690aa304774728949a1a917ba",
+      "docs/development/phase5/agent-reports/a071.md": "2d4d855b609012e0e9fcd450c089d8efc2a1907740df87cf46299b632c990934",
+      "docs/development/phase5/agent-reports/a072.md": "f8d31a53beabe74f5e18fdf39eb234ebf9e02442a0d515a579f3b21244ed73e4",
+      "docs/development/phase5/agent-reports/a073.md": "278a21ab87ee405d6f9d2fd08c84b31d600debbcd50ff477dd1d0d179dbb5092",
+      "docs/development/phase5/agent-reports/a074.md": "5410c19aa610b623d8e3708bf40e32d05e235c055e95ab5cacac2be0806ba4e0",
+      "docs/development/phase5/agent-reports/a075.md": "c1e49766401f35afe78bb7362546567e8565728d4edbc9fe832912f1bce618a1",
+      "docs/development/phase5/agent-reports/a076.md": "bafe26572a33b1244d8cd56892e0aea5e39768095ab5e8ad0c0989068dceab68",
+      "docs/development/phase5/agent-reports/a077.md": "d051cee9f0a813695a042b4101b9ac80340cea526612527495efef5f95cb3615",
+      "docs/development/phase5/agent-reports/a078.md": "2d1e7cad22c9f303a6cb3c3c45f609f46e82d60f3334b8393eff8b406fcc948e",
+      "docs/development/phase5/agent-reports/a079.md": "e8517d45db9463a03cf6ebe1c3b36828c4fafe61c048580a6aea58381ee28127",
+      "docs/development/phase5/agent-reports/a080.md": "15028323b07114c750a589984a1e1c13f4ef89dcf55d644bc87dca57ba953f23",
+      "docs/development/phase5/agent-reports/a081.md": "6a4d3a8dd595063b692d75f2711282e15168fd9689ca8a28ac5f6ab5838ec696",
+      "docs/development/phase5/agent-reports/a082.md": "560ca4148cc0f38fdb7596475da011cf69ebd1a7e4ab0cee2aed0164a28f0db8",
+      "docs/development/phase5/agent-reports/a083.md": "69393dde325f49458085794cd8e0f40cd05d226bfb7be0e585d5bcb1f316fcb7",
+      "docs/development/phase5/agent-reports/a084.md": "99dff675bfbcbc44521e0a9ea5725b0d055cfd6010cb744903b426633c6de4c1",
+      "docs/development/phase5/agent-reports/a085.md": "ea8ee43837a041f87593ea5e0ef9ec0c6ababad6ffd85de30c3d4ae80e3410d5",
+      "docs/development/phase5/agent-reports/a086.md": "7b6ef6532de5898b0e1b105c572af58bcb310c99c2aa79b041dd70178307b8c1",
+      "docs/development/phase5/agent-reports/a087.md": "0079a463da88df81bedb5f998991d65001b628d3bd3e6f0ef391f70d874a81fe",
+      "docs/development/phase5/agent-reports/a088.md": "fd90b8b96a49e836da3fb313878bb2de7db16a32166f99533baa30c9295ca2bd",
+      "docs/development/phase5/agent-reports/a089.md": "4282c3367caf5b0001b66ff73cb7afdbaa72e94c96897fc89db7b3ee4f97a6c1",
+      "docs/development/phase5/agent-reports/a090.md": "55bccb3114713da791eefad7c5736dbad8dddcfc72b18a9560695d26b4f27043",
+      "docs/development/phase5/agent-reports/a091.md": "38f02927c948864cc72fbc5de88b86d485f92887b33ec42b9aec08dd1f460574",
+      "docs/development/phase5/agent-reports/a092.md": "f7bb4eaa5e69b9efeea2888630eb4db1a7caf2400f0f74e8062688d2f9a3cb32",
+      "docs/development/phase5/agent-reports/a093.md": "0c22448159062a90805212541df786cb97b8f38d4ba90a23657493c461749f81",
+      "docs/development/phase5/agent-reports/a094.md": "26eb978b7f613538b474fef0c1bab9fd6038409708ce5141101de10c205f49e7",
+      "docs/development/phase5/agent-reports/a095.md": "617281ffbdbc4de57c26999a60237348f41a5ae6fd4034a427a0d35fcfd6d325",
+      "docs/development/phase5/agent-reports/a096.md": "03e58995717d97279947ff14baca557bb9dea71b9d88bd4a47c0a212f34ffce4",
+      "docs/development/phase5/agent-reports/a097.md": "25701a08e7f30ed20ce93cfb58b1e7678a39cd7663b863ad31b1e05d747f6ced",
+      "docs/development/phase5/coordinator.md": "65731d63c84088fe85d7082e23a067de358de3493ce18bdd4568bbfc89b508a9",
+      "docs/development/phase5/runtime/README.md": "8b3faac0fc85f9233b346d9bc89abc7c7180cb045095148c7c4e80cc2f358180",
+      "docs/development/phase5/runtime84/README.md": "282e70745e676445c98d9536be3288b18c060a13ec1b6ca0165477d20e8a91b2",
+      "docs/evidence/phase5/README.md": "fa2e5b68c427c4d861f34f5827e590e5241ebfd96b405fd3c8935f1be1224e67",
+      "docs/evidence/phase5/development/failed-local-preflight/README.md": "9c4a8735ad167802de88dce338ee0697b79d7f9d3b27216b38b5a355519d672e",
+      "docs/evidence/phase5/independent/a095-cross-runtime/README.md": "6f7166983da220d4a8b396db02227a9a9b65327dc751466eda521ced5a5190ec",
+      "docs/evidence/phase5/local84/README.md": "9bdf916004da8be4ec02f29dff847c0314366650891fd74afed7fb7c708e7fe6"
+    }
+  },
+  "whitespace_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "excluded_original_raw_log": "docs/development/phase5/runtime84/smoke.stderr.txt",
+    "exclusion_reason": "Original runtime smoke stderr ends with a blank line; preserve raw evidence bytes."
+  },
+  "size_correction": {
+    "path": "docs/evidence/phase5/local84/logs/03-all-numerical-gates.stderr.txt",
+    "bytes": 12080462,
+    "action": "Owner omitted redundant loose convenience copy; full original log and 22-member archive remain unchanged.",
+    "partial_archive_sha256": "fa0e5bab353d20235baef8f3df876132d6c3c3c03713ec2c23e6f4ad5d5b33d7",
+    "readable_original_file_count": 21,
+    "complete_octave84_acceptance": false
+  },
+  "limitations": [
+    "Snapshot of observed working files, not a claim about a future publication commit or later ledger edits.",
+    "This report and its machine-readable record are created after the measured inventory and excluded from its counts.",
+    "Path, byte, mode, synthetic-format declarations and bounded credential patterns do not prove absence of every possible secret or authenticate original execution.",
+    "Markdown syntax coverage is ordinary inline links and reference definitions with conservative GitHub-style heading slugs; no remote URL or renderer execution.",
+    "No native, unit, numerical, hosted CI or calibration execution was performed by this audit."
+  ]
+}

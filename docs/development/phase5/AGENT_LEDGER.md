@@ -1,15 +1,16 @@
 # Phase 5 actual delegation ledger
 
-**In-progress snapshot prepared by delegate 078.** The coordinator had spawned
-**78 distinct workers** by this task's assignment toward the requested 100.
-The environment permits three workers alongside the coordinator, so delegation
-proceeds in successive waves. The coordinator is not included in the count.
-This snapshot does not claim that all 100 requested tasks are complete.
+**Requested delegation campaign complete: 100 distinct workers and 100
+numbered contribution reports, 001–100.** The environment permits three
+workers alongside the coordinator, so the work ran in successive waves.
+The coordinator is not included in the count. Campaign completion is separate
+from overall Phase 5 release acceptance, which remains open pending hosted CI.
 
 The table records actual numbered tasks, not proposed roles or simulated
 reviewers. A failed initial attempt to spawn delegate 028 is not counted; its
-later successful task is counted once. Delegate 068's recovery follow-up is
-the same worker and is also counted once.
+later successful task is counted once. Recovery, monitoring and execution
+follow-ups to existing delegates, including 068, 089, 093, 094 and 095,
+remain the same workers and are each counted once.
 
 ## Reading the evidence
 
@@ -26,12 +27,14 @@ once. Report 063 deliberately makes no unavailable link-count or pass claim.
 The [interruption record](INTERRUPTION_AND_RECOVERY.md) identifies which
 temporary outputs were lost and why the failed first candidate is not accepted.
 
-At the final document check, reports **001–078** are available: **78 numbered
-contribution reports**. Delegate 077's report arrived while this ledger was
-being prepared and is included below. Later workers should extend this ledger
-only after actual delegation and update these snapshot counts against the
-completed reports. Phase completion belongs to the exact source receipts,
-independently of the worker count.
+The final document inventory confirms that reports **001–100** are present,
+nonempty and linked once each in the ordered tables below. Delegate 100
+preserved the earlier 001–078 contribution rows and extended the ledger from
+the actual later reports. Historical pending observations in earlier reports
+keep their original scope; the [acceptance record](../../PHASE5_COMPLETION.md)
+and [evidence index](../../evidence/phase5/README.md) identify the final local
+result and remaining hosted evidence. Delegate 089's completed contribution
+records an interrupted execution, not a complete Octave 8.4 acceptance pass.
 
 ## 001–025 — architecture, implementation and initial checks
 
@@ -126,11 +129,40 @@ independently of the worker count.
 | [077](agent-reports/a077.md) | Requirements mapping; static inventory | Mapped concrete requirements to all ten suites and 24 aggregate gates while leaving final acceptance pending. |
 | [078](agent-reports/a078.md) | Ledger construction; document checks | Recorded actual delegated contributions and separated completed reports, restored history and pending work. |
 
+## 079–100 — execution, retention and final handoff
+
+| Delegate / report | Work and evidence | Contribution |
+| --- | --- | --- |
+| [079](agent-reports/a079.md) | Read-only CI observation | Recorded six exact-candidate queued workflows and the Phase 5 job identity without inferring execution or success. |
+| [080](agent-reports/a080.md) | Evidence-tool implementation; synthetic controls | Added a bounded read-only ZIP auditor for the complete receipt, 24 commands, five repeat inventories and every original output hash. |
+| [081](agent-reports/a081.md) | Executed Git/blob and archive inventory | Verified all 98 earlier MATLAB files, 23 earlier Python files, five earlier workflows and both pinned dependencies were preserved at the implementation candidate. |
+| [082](agent-reports/a082.md) | Documentation draft | Created the implementation and acceptance record while the fresh numerical run was still pending, keeping observed and required results separate. |
+| [083](agent-reports/a083.md) | Original evidence retention | Preserved all three failed dependency-origin preflight files unchanged and kept subsequent corrected-origin observations separate. |
+| [084](agent-reports/a084.md) | Evidence-tool implementation; synthetic controls | Added completed-run packaging with exact original-byte retention, a complete archive and selected unchanged readable copies. |
+| [085](agent-reports/a085.md) | Documentation and local-link checks | Connected public status/navigation to the exact candidate, requirements matrix and unimplemented measurement plan without promoting then-pending execution. |
+| [086](agent-reports/a086.md) | Read-only CI diagnosis | Confirmed queued state through connector and public REST observations; no actionable cause or hosted execution was reported. |
+| [087](agent-reports/a087.md) | Authenticated provisioning; smoke checks | Provisioned separate local Octave 8.4 packages and passed readiness checks, explicitly distinguishing the Debian host from hosted Ubuntu CI. |
+| [088](agent-reports/a088.md) | Static retention-tool review | Checked archive and packaging helpers against the aggregate contract; found no blocking candidate schema mismatch. |
+| [089](agent-reports/a089.md) | Native/Python execution; interrupted evidence retention | Observed gates 1–7 pass, including 527 Python tests and 549 numerical groups in Octave 8.4; preserved all 22 partial files after gate 8 was interrupted, without claiming complete acceptance. |
+| [090](agent-reports/a090.md) | Plotting-helper implementation; focused controls | Added exact-data plotting guarded by candidate verifier/source identities; checked RGB preservation and malformed P6 rejection before final rendering. |
+| [091](agent-reports/a091.md) | Measurement-planning worksheet | Added the blank 16-cell, 256-frame Phase 6 acquisition worksheet without claiming camera access, captures or calibration. |
+| [092](agent-reports/a092.md) | Executed source-identity audit | Verified 177 protected Git leaves and 175 working-file bytes/modes against the tested candidate at the observed documentation checkpoint. |
+| [093](agent-reports/a093.md) | Actual completed-run audit | Checked the successful Octave 9.4 aggregate's 24 exits, 527 Python tests, 549 numerical groups, repeats and all 530 original output files. |
+| [094](agent-reports/a094.md) | Independent archive extraction and semantic replay | Ran all five exact-candidate artifact verifiers on fresh extracted bytes; all exited zero and reproduced the five original stdout receipts byte-for-byte. |
+| [095](agent-reports/a095.md) | Limited native cross-runtime probe | Read four actual Octave 9.4 color bundles with the Octave 8.4 candidate reader, preserving original scientific/source bytes and stating compatibility limits. |
+| [096](agent-reports/a096.md) | Figure refinement and visual inspection | Clarified valid-color versus invalid-replacement magenta; inspected the final fourteen-panel PNG and confirmed panel/input preservation. |
+| [097](agent-reports/a097.md) | Final public evidence documentation | Updated status and replay guidance to the complete local 9.4 pass, interrupted 8.4 attempt and pending hosted release evidence. |
+| [098](agent-reports/a098.md) | Executed publication inventory and local-link audit | Verified protected source, pins, file/archive scope and local links; coordinated removal of a redundant loose warning-log copy while preserving original and archived bytes. |
+| [099](agent-reports/a099.md) | Retained-evidence and public-claim review | Matched eight public-document snapshots to actual complete/partial archives, existing replay/probe records and queued CI evidence; found no material unsupported acceptance claim. |
+| [100](agent-reports/a100.md) | Final ledger and handoff | Reconciled all 100 actual numbered reports, preserved earlier contribution rows, and documented completed campaign work separately from pending release sign-off. |
+
 ## Acceptance remains a separate claim
 
 The [campaign record](README.md), [review findings](REVIEW_FINDINGS.md) and
 [retention guide](EVIDENCE_RETENTION.md) govern evidence interpretation.
-Neither 78 spawned workers nor focused component passes establish an accepted
-Phase 5 release. The complete local/CI commands must identify their exact
-tested source, preserve all earlier gates and retain their actual outputs.
-No entry in this ledger supplies camera calibration or native MATLAB execution.
+The complete local Octave 9.4 run at `f58da76` passed all 24 commands,
+527 Python tests and 549 numerical groups, with retained and independently
+replayed artifacts. The separate Octave 8.4 attempt remains incomplete, and
+the required hosted execution and retained CI archive remain outstanding.
+Neither the 100-worker count nor focused component passes substitutes for
+those gates. No entry supplies camera calibration or native MATLAB execution.

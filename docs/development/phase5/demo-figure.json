@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "scope": "Exact-data display figure identity and visual inspection; no release acceptance claim.",
+  "reviewed_at_utc": "2026-12-01T20:54:20.229976+00:00",
+  "figure": {
+    "path": "docs/assets/phase5-color-demo.png",
+    "sha256": "9b2548706c95b89a7710dab47f2f1d7925103e85a3a9796dda9e82ded83cea7a",
+    "bytes": 292252,
+    "width_pixels": 2080,
+    "height_pixels": 2368
+  },
+  "plot_script": {
+    "path": "docs/development/phase5/plot_color_demo.py",
+    "sha256": "72a5bba6c73fcaee5e1a8bcb5142ac32031e21421101ffab15644dc1966a8233"
+  },
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "demo_summary": {
+    "path_relative_to_candidate_checkout": "outputs/phase5-acceptance-f58da76/phase5/demo/phase5-demo-summary.json",
+    "sha256": "966e52ddc4eb97d2de5707699404d638b16e2f1426f88415eb90e1d28c45a212"
+  },
+  "producer_runtime": {
+    "name": "GNU Octave",
+    "version": "9.4.0"
+  },
+  "frame_count": 14,
+  "independently_verified_demo_file_count": 59,
+  "data_preservation": {
+    "input_file_count": 59,
+    "all_input_bytes_sizes_and_filesystem_identities_unchanged": true,
+    "original_p6_rgb_values_used": true,
+    "display_scaling": "nearest-neighbor",
+    "figure_pixels_unchanged_outside_legend": true,
+    "initial_figure_sha256": "5e3b5600c31c0a4e082213aed189fc4a57fdc85b4759c8bd945f3a6fe5f4e76c",
+    "changed_image_pixel_count": 27599,
+    "changed_image_bounds_xyxy_exclusive": [
+      1457,
+      1990,
+      1938,
+      2246
+    ]
+  },
+  "visual_qa": {
+    "method": "Viewed the original and final PNG; compared rendered pixels and all demo input hashes, sizes and filesystem identities.",
+    "legible_labels": true,
+    "no_observed_label_or_legend_clipping": true,
+    "no_observed_legend_or_footer_overlap": true,
+    "panel_counts_dimensions_and_source_match_demo": true,
+    "legend_clarification": "Magenta can also be a valid color. Use masks/counts to interpret validity. Unknown counts exclude invalid pixels.",
+    "color_patches_interpretation": "Magenta-looking valid colors occur with invalid count 0. No color_patches pixel equals the exact replacement RGB [255, 0, 255]; color alone is not a validity test."
+  },
+  "panels": [
+    {
+      "name": "single_dark",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_flat_rggb",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_flat_bggr",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_flat_grbg",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_flat_gbrg",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_ramp_signed",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "single_edge",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "color_patches",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "dual_handoff",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "dual_rails",
+      "height": 6,
+      "width": 8,
+      "invalid": 36,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 36
+    },
+    {
+      "name": "structured_crop_single",
+      "height": 4,
+      "width": 5,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "structured_crop_dual",
+      "height": 4,
+      "width": 5,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "unmapped_camera",
+      "height": 6,
+      "width": 8,
+      "invalid": 0,
+      "unknown": 0,
+      "exact_magenta_rgb_pixels": 0
+    },
+    {
+      "name": "unknown_physical",
+      "height": 6,
+      "width": 8,
+      "invalid": 8,
+      "unknown": 40,
+      "exact_magenta_rgb_pixels": 8
+    }
+  ],
+  "scientific_scope": {
+    "synthetic": true,
+    "camera_mapping_assumed": true,
+    "release_acceptance_established_by_figure": false,
+    "camera_calibration_established_by_figure": false,
+    "native_matlab_or_github_ci_status_established_by_figure": false
+  }
+}

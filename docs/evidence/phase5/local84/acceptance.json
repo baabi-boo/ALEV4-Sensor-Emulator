@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "phase": 5,
+  "status": "running",
+  "release_accepted": false,
+  "development": false,
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "source_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "source_clean_at_start": true,
+  "started_utc": "2026-12-01T20:16:49.026657+00:00",
+  "commands": [
+    {
+      "label": "dependencies-before",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/verify_submodules.py",
+        "--require-checkout"
+      ],
+      "exit_code": 0,
+      "stdout": "logs/01-dependencies-before.stdout.txt",
+      "stderr": "logs/01-dependencies-before.stderr.txt"
+    },
+    {
+      "label": "python-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "logs/02-python-tests.stdout.txt",
+      "stderr": "logs/02-python-tests.stderr.txt"
+    },
+    {
+      "label": "all-numerical-gates",
+      "argv": [
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave",
+        "--no-gui",
+        "--quiet",
+        "--eval",
+        "addpath('matlab'); r=run_phase5_tests('/workspace/scratch/396522f6c482/phase5-candidate-f58da76-octave84/outputs/phase5-acceptance-octave84/phase5/validation',true); assert(r.phase5_passed);"
+      ],
+      "exit_code": 0,
+      "stdout": "logs/03-all-numerical-gates.stdout.txt",
+      "stderr": "logs/03-all-numerical-gates.stderr.txt"
+    },
+    {
+      "label": "phase1-runner-failures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_runner_failure.py",
+        "--octave",
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave"
+      ],
+      "exit_code": 0,
+      "stdout": "phase5/validation/phase1-runner-failures.json",
+      "stderr": "logs/04-phase1-runner-failures.stderr.txt"
+    },
+    {
+      "label": "phase2-runner-failures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_phase2_runner_failure.py",
+        "--octave",
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave"
+      ],
+      "exit_code": 0,
+      "stdout": "phase5/validation/phase2-runner-failures.json",
+      "stderr": "logs/05-phase2-runner-failures.stderr.txt"
+    },
+    {
+      "label": "phase3-runner-failures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_phase3_runner_failure.py",
+        "--octave",
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave"
+      ],
+      "exit_code": 0,
+      "stdout": "phase5/validation/phase3-runner-failures.json",
+      "stderr": "logs/06-phase3-runner-failures.stderr.txt"
+    },
+    {
+      "label": "phase4-runner-failures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_phase4_runner_failure.py",
+        "--octave",
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave"
+      ],
+      "exit_code": 0,
+      "stdout": "phase5/validation/phase4-runner-failures.json",
+      "stderr": "logs/07-phase4-runner-failures.stderr.txt"
+    },
+    {
+      "label": "phase5-runner-failures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_phase5_runner_failure.py",
+        "--octave",
+        "/workspace/scratch/396522f6c482/runtime84/bin/octave"
+      ],
+      "exit_code": null,
+      "stdout": "phase5/validation/phase5-runner-failures.json",
+      "stderr": "logs/08-phase5-runner-failures.stderr.txt"
+    }
+  ],
+  "repeat_identity_checks": [],
+  "synthetic": true,
+  "calibrated_alev4": false,
+  "native_matlab_executed": false
+}

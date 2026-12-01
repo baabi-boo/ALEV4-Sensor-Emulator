@@ -114,6 +114,9 @@ license. Preserve immutable originals and a separately verified backup.
 This is the next contributor's bounded acquisition ticket; it does not fit or
 release a calibrated profile. Its prerequisites are lawful body access, an
 operator, stable flat source, exposure/temperature log and proven extraction.
+The [blank pilot worksheet](PHASE6_PILOT_WORKSHEET.md) provides the sixteen
+acquisition cells and fields for recording these observations; it contains no
+measured data.
 
 1. Fix one normal recording mode, EI, manual white balance, texture, lens/filter
    state and processing path. Disable ES where available; retain all unavoidable

@@ -1,10 +1,16 @@
 # Phase 5 requirements-to-evidence matrix
 
-**Final exact-source acceptance: PENDING.** This index maps the implemented
+**Local exact-source Octave 9.4 acceptance: PASSED. Overall release acceptance:
+OPEN pending hosted CI.** Candidate `f58da7608961410763f1d3dcc2f1302aba7a4968`
+passed all 24 command gates, 527 Python tests and 549 numerical groups with
+clean source/dependency boundaries. Its [original receipt](../../evidence/phase5/local/acceptance.json)
+and [retained archive and rechecks](../../evidence/phase5/README.md) establish
+that local execution. All six candidate workflows remain queued; a separate
+local Octave 8.4 aggregate was interrupted after gates 1–7; gate 8 and the
+remaining aggregate are incomplete. This index maps the implemented
 [plan](../../PHASE5_PLAN.md), [design](../../PHASE5_DESIGN.md) and
-[artifact contract](../../PHASE5_ARTIFACTS.md) to executable requirements. It
-does not certify the current worktree. The coordinator must replace this status
-only after fresh complete local and CI runs and retained archive verification.
+[artifact contract](../../PHASE5_ARTIFACTS.md) to executable requirements.
+Later documentation revisions do not inherit the candidate's source identity.
 The [entry record](../../evidence/phase5/entry/record.json) certifies the earlier
 Phase 4 baseline at `e0deb1c`; it does not substitute for Phase 5 execution.
 The [first failed run and executor replacement](INTERRUPTION_AND_RECOVERY.md)
@@ -77,21 +83,31 @@ verifier's success alone remain explicitly nonrelease.
 
 ## Final evidence slots and closure
 
-The intended retained receipt paths are
-`docs/evidence/phase5/local/acceptance.json` and
-`docs/evidence/phase5/ci/acceptance.json`; **neither is asserted present or
-accepted by this pending matrix**. Follow the
-[retention guide](EVIDENCE_RETENTION.md) to close these conditions:
+The [local receipt](../../evidence/phase5/local/acceptance.json) and
+[retention record](../../evidence/phase5/local/record.json) are present and passed:
+24 zero-exit commands, 529 inventory entries and all 530 original output files.
+The [independent archive replay](../../evidence/phase5/independent/a094-semantic-replay/result.json)
+ran all five exact-candidate artifact verifiers successfully and reproduced
+all five original stdout receipts byte-for-byte. The separate four-bundle
+[Octave 8.4 reader probe](../../evidence/phase5/independent/a095-cross-runtime/octave84_reads_octave94/execution.json)
+establishes limited format compatibility only.
 
-1. Record the actual tested commit/tree, local and hosted runtime versions,
-   both dependency pins and all 24 zero-exit gates in each complete receipt.
-2. Retain complete original outputs and archives with inventories/digests,
-   observed workflow/job/artifact identities and the actual Python logs.
-3. Independently verify downloaded CI bytes and all repeats using that exact
-   candidate's verifier, imported helpers and frozen fixtures in their required
-   repository layout; retain the recheck result.
-4. Identify any later documentation/evidence commit separately. Its publication
-   cannot relabel the source SHA in an earlier acceptance receipt.
+No completed hosted receipt or CI archive exists. Overall release closure
+still requires observed candidate CI execution, its complete original output
+archive, and independent verification of those downloaded bytes. Follow the
+[retention guide](EVIDENCE_RETENTION.md) and
+[evidence index](../../evidence/phase5/README.md):
+
+1. Preserve the actual tested commit/tree, runtime versions, dependency pins
+   and all 24 zero-exit gates in each complete execution receipt. The local
+   Octave 9.4 execution has met this condition; hosted CI has not.
+2. Retain complete original outputs, inventories/digests, Python logs and
+   workflow/job/artifact identities for the corresponding execution.
+3. Replay downloaded CI bytes and all repeats using the exact candidate's
+   verifiers, imported helpers and frozen fixtures in their repository layout.
+   The completed local-archive replay does not substitute for this future check.
+4. Identify later documentation/evidence commits separately; publication cannot
+   relabel an earlier receipt's source SHA or establish a new execution.
 
 All data remain synthetic, with assumed normalization and camera mapping.
 Acceptance does not establish measured ALEV4 color, a 17-stop result, authentic

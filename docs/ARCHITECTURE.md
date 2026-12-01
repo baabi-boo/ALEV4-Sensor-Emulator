@@ -25,8 +25,16 @@ and a distinct typed artifact format. The [design](PHASE4_DESIGN.md),
 separate implemented behavior from executed acceptance. All new parameter
 values and maps are assumed, as recorded in the [source register](PHASE4_SOURCES.md).
 
-Phase 5 implements a separate deterministic post-capture color layer and is
-undergoing integration and acceptance. Its [design](PHASE5_DESIGN.md),
+Phase 5 implements a separate deterministic post-capture color layer at
+published candidate [`f58da76`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/f58da7608961410763f1d3dcc2f1302aba7a4968).
+Complete local acceptance **PASSED** in GNU Octave 9.4.0: all 24 gates,
+527 Python tests and 549 numerical groups, with retained and independently
+replayed artifacts. Overall release acceptance remains **OPEN** because
+hosted candidate CI is still **QUEUED**. The
+[acceptance record](PHASE5_COMPLETION.md) identifies the tested source and
+separate runtime scopes; the
+[requirements matrix](development/phase5/ACCEPTANCE_MATRIX.md) maps its gates.
+Its [design](PHASE5_DESIGN.md),
 [usage](PHASE5_USAGE.md), [sources](PHASE5_SOURCES.md), and
 [artifacts](PHASE5_ARTIFACTS.md) define the new contract. Focused development
 checks remain distinct from clean-source release acceptance.
@@ -406,8 +414,9 @@ native sensor/pixel configurations, measured ALEV4 OLPF, or calibrated lens MTF.
 ## Planned later layers and exclusions
 
 The [Phase 5 plan](PHASE5_PLAN.md) defines the implemented post-capture layer
-and its remaining complete acceptance requirements. Controlled real-camera
-comparisons remain Phase 6; full-frame performance and public reporting remain
+and its remaining hosted-CI release evidence. Controlled real-camera
+comparisons follow the planned, unimplemented [Phase 6 protocol](PHASE6_PLAN.md),
+beginning with a 256-frame dark/flat feasibility pilot; full-frame performance and public reporting remain
 Phase 7 in the [roadmap](ROADMAP.md). Enabled fully active Open Gate structured
 direct exposure currently exceeds the retained-value guard; supported geometry
 and coordinate-preserving crops do not make that full-frame operation available.

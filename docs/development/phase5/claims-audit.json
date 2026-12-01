@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "status": "review_passed_no_new_acceptance",
+  "scope": "retained_record_consistency_and_public_claim_review",
+  "reviewed_utc": "2026-12-01T21:04:47.328390+00:00",
+  "candidate_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "candidate_tree": "bf69b3a8f014af3e61e3fa5dc0c80d67f620be7a",
+  "checks": {
+    "independent_replay_records": {
+      "existing_verifier_process_records": 5,
+      "all_five_stdout_files_match_original_archive": true,
+      "all_five_stderr_files_empty": true,
+      "native_or_semantic_processes_rerun_by_this_review": false
+    },
+    "limited_native_reader_records": {
+      "bundles": 4,
+      "selected_scientific_files_matched_to_original_archive": 10,
+      "reader_version": "8.4.0",
+      "producer_version": "9.4.0",
+      "hosted_ci_or_full_84_acceptance_established": false
+    },
+    "complete_local94": {
+      "archive_bytes": 1623799,
+      "archive_sha256": "eaf056517727560ea1d697f0b4576ec80f33ff0fbd8e136beac6a398d5fe7fd8",
+      "archive_members": 530,
+      "receipt_inventory_entries": 529,
+      "zero_exit_commands": 24,
+      "python_tests": 527,
+      "numerical_groups": {
+        "phase5": 149,
+        "phase4": 111,
+        "phase3": 135,
+        "phase2": 62,
+        "phase1": 92
+      },
+      "total_numerical_groups": 549,
+      "original_receipt_sha256": "2a1c987208dff4b0dc4beb5c7e7f201427c5dd80ecf8d087d4a502c3784375b8",
+      "reported_source_clean_at_both_boundaries": true,
+      "original_receipt_local_release_accepted": true
+    },
+    "interrupted_local84": {
+      "archive_sha256": "fa0e5bab353d20235baef8f3df876132d6c3c3c03713ec2c23e6f4ad5d5b33d7",
+      "archive_bytes": 328384,
+      "original_files": 22,
+      "readable_original_files": 21,
+      "completed_commands": 7,
+      "incomplete_command": 8,
+      "unstarted_commands": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "original_receipt_unchanged_and_running": true,
+      "original_receipt_release_accepted": false,
+      "original_finished_or_final_inventory_or_ending_clean_fields_present": false,
+      "python_tests": 527,
+      "numerical_groups": {
+        "phase5": 149,
+        "phase4": 111,
+        "phase3": 135,
+        "phase2": 62,
+        "phase1": 92
+      },
+      "total_numerical_groups": 549,
+      "numerical_stderr_bytes_retained_in_archive": 12080462,
+      "complete_acceptance_established": false
+    },
+    "hosted_ci_record": {
+      "observed_utc": "2026-12-01 20:55:03 UTC",
+      "queued_workflows": 6,
+      "detailed_job_scope": "Phase 5 only",
+      "phase5_job_unassigned": true,
+      "phase5_steps": 0,
+      "new_remote_lookup_performed_by_review": false,
+      "hosted_pass_observed": false
+    },
+    "python_version_scope": {
+      "current_version_observation": "3.12.16",
+      "earlier_pre_reset_version": "3.12.14",
+      "aggregate_itself_contains_version_field": false
+    }
+  },
+  "document_snapshots": [
+    {
+      "path": "README.md",
+      "sha256": "9542e2126dc129b792048ec0b8b514868bd6db73e2bc9b58cf96789dad95f835"
+    },
+    {
+      "path": "docs/PHASE5_COMPLETION.md",
+      "sha256": "f960c2e3323f3256e136c0f1b613ccfcab897e1ab0b9ee14480d04847a73edb6"
+    },
+    {
+      "path": "docs/PHASE5_PLAN.md",
+      "sha256": "cecd47272cd26b1fe1a4621fafa6a179a050b27dedff4397afb7add1bf4228e2"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "f11e869097a3abe666571bb8bb63d49c6311d9e01fa2a579bc93dd1afffa0dc7"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "735f05367ac8e9fba4cf2b4422c8659638bdb7c6f7ab4280cf74173339a69981"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "sha256": "cd01393d9352cf8a1f0a66ddc2a0ba7c62b5b4e337a13fb2b955d01b15d5c507"
+    },
+    {
+      "path": "docs/development/phase5/ACCEPTANCE_MATRIX.md",
+      "sha256": "b71438f7135015064df2e8fa35b173d6d96a9c836dc4b092c81ff51914e4528c"
+    },
+    {
+      "path": "docs/evidence/phase5/README.md",
+      "sha256": "fa2e5b68c427c4d861f34f5827e590e5241ebfd96b405fd3c8935f1be1224e67"
+    }
+  ],
+  "public_claim_review": {
+    "overall_release_explicitly_open_pending_hosted_ci": true,
+    "local_accepted_boolean_distinguished_from_project_release": true,
+    "interrupted_84_not_called_complete_or_hosted": true,
+    "reader_probe_limited_to_four_bundles": true,
+    "historical_sources_and_pre_reset_evidence_not_relabeled": true,
+    "native_matlab_camera_calibration_arriraw_full_frame_claims_not_made": true,
+    "later_documentation_commits_not_relabeled_as_tested_candidate": true
+  },
+  "review_implementation_note": "The initial read-only counter assumed every legacy suite had a passed field. Inspection showed preserved Phase 1 raw_io/iset use status instead; the review adapter was corrected. No original records or production code changed.",
+  "limitations": [
+    "Read and compared retained records, archive bytes and published prose; no native suites, Python unit suites or artifact verifier processes were rerun.",
+    "Did not authenticate original process execution, original filesystem inode history, stochastic origin or camera calibration.",
+    "Did not repeat agent 098 repository hygiene, local-link or protected-source inventory.",
+    "Hosted CI remains unexecuted in the saved observation; any later remote status must be observed separately.",
+    "Agent 100 campaign count and final publication identity remain coordinator integration tasks."
+  ],
+  "coordinator_wording_refinement_applied": "Read the revised openings: full original output retention is distinct from independent artifact-semantic replay, without repeating original numerical execution."
+}

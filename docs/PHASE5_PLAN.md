@@ -1,9 +1,19 @@
 # Phase 5 plan: synthetic RAW development and explicit color domains
 
-**Status: IMPLEMENTED; INTEGRATION AND ACCEPTANCE IN PROGRESS.** The 2026-12-01 campaign began from
+**Status: IMPLEMENTED; LOCAL OCTAVE 9.4 ACCEPTANCE PASSED; HOSTED CI PENDING.** The 2026-12-01 campaign began from
 `e0deb1cf4979f3dc9f56cef0f83f163cb4a13b47`. The numerical and artifact contracts
 are frozen in [PHASE5_DESIGN.md](PHASE5_DESIGN.md) and
 [PHASE5_ARTIFACTS.md](PHASE5_ARTIFACTS.md). This plan is not an acceptance claim.
+Published candidate
+[`f58da76`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/f58da7608961410763f1d3dcc2f1302aba7a4968)
+is on `main`. Its complete clean local aggregate passed all 24 command gates,
+527 Python tests and 549 numerical groups in GNU Octave 9.4.0. All original
+outputs are retained, and a separate [independent artifact replay](evidence/phase5/README.md)
+rechecked their deterministic semantics without repeating the original numerical execution.
+Overall release acceptance remains **OPEN** because all six hosted candidate
+workflows remain **QUEUED** at the latest recorded observation. The [implementation and acceptance record](PHASE5_COMPLETION.md)
+identifies the exact source and execution boundary, and the
+[requirements matrix](development/phase5/ACCEPTANCE_MATRIX.md) maps every gate.
 Phase 4 candidate `ad036ef` has retained complete local and CI acceptance. Start from its [design](PHASE4_DESIGN.md),
 [usage](PHASE4_USAGE.md), [artifacts](PHASE4_ARTIFACTS.md), and
 [development record](development/phase4/README.md).
@@ -23,8 +33,16 @@ including fresh-process repeats and independent artifact checks. The
 runtime, clean boundaries and retained evidence archive. The
 [development record](development/phase5/README.md) also records the observed
 starting CI state and unchanged dependency pins. This is entry evidence,
-not Phase 5 acceptance. Current work is Phase 5 integration and exact-source
-acceptance with every earlier gate preserved.
+not Phase 5 acceptance. The new exact-source Phase 5 local acceptance at
+`f58da76` preserves every earlier gate; hosted-CI release evidence remains
+pending. The separate local Octave 8.4 compatibility aggregate was interrupted after
+gates 1–7 passed; gate 8 and the remaining aggregate are incomplete and do
+not replace hosted execution.
+
+Controlled camera measurements belong to the planned, unimplemented
+[Phase 6 protocol](PHASE6_PLAN.md). Its 256-frame dark/flat pilot establishes
+acquisition and extraction feasibility before fitting; it supplies no present
+calibration evidence for this synthetic color layer.
 
 The first implementation unit, **5A: freeze sources, domain descriptors and
 independent reference vectors**, established `PHASE5_DESIGN.md` and

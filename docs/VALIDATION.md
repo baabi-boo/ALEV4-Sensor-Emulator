@@ -2,13 +2,25 @@
 
 ## Current evidence boundary
 
-**Phase 5 post-capture color development and its acceptance runner are
-implemented; complete clean-source Phase 5 acceptance remains pending.** Its
-current required inventory is ten Phase 5 suites with 149 named groups plus
-the preserved 400 Phase 1–4 groups, and 24 aggregate command gates. These are
-requirements, not executed-pass counts. The [Phase 5 development record](development/phase5/README.md)
-identifies focused checks and entry evidence without relabeling them as release
-acceptance. Native MATLAB has not executed the required gates.
+**Phase 5 passed complete clean-source local acceptance in GNU Octave 9.4.0;
+overall release acceptance remains OPEN pending hosted CI.** Published candidate
+[`f58da76`](https://github.com/baabi-boo/ALEV4-Sensor-Emulator/commit/f58da7608961410763f1d3dcc2f1302aba7a4968)
+passed **24 command gates, 527 Python tests in 66.239 seconds and 549 numerical
+groups**. These include all 149 Phase 5 groups and 400 preserved Phase 1–4
+groups, the genuine ISET prerequisites, five failure harnesses and all five
+separate-process demo/repeat pairs. Source and pinned dependencies remained
+clean at both boundaries. The [retained evidence](evidence/phase5/README.md)
+contains all 530 original output files and an independent five-verifier replay.
+
+All six hosted candidate workflows remain **QUEUED** at the latest recorded
+observation. A separate local Octave 8.4 compatibility aggregate was interrupted after
+gates 1–7: 527 Python tests and all 549 numerical groups passed, but gate 8
+and the remaining aggregate are incomplete. This is not hosted-CI execution.
+The [acceptance record](PHASE5_COMPLETION.md) identifies exact source/runtime
+boundaries and the [requirements matrix](development/phase5/ACCEPTANCE_MATRIX.md)
+maps the gates. The [development record](development/phase5/README.md)
+preserves entry and focused checks separately. Native MATLAB has not executed
+the required gates.
 
 **Phase 4 candidate `ad036efe6bb6d298545055df37cc4b4681c3e8da` passed
 complete clean-source acceptance in GNU Octave 9.4.0 locally and 8.4.0 in CI.**
@@ -720,12 +732,17 @@ identity, fixed-map crop coordinates and shared-charge simultaneous readout.
 It distinguishes exposure-dependent dark rates from electronic offsets and
 retains explicit assumptions. The recorded candidate passed complete
 clean-source acceptance and CI. [Phase 5 demosaic/color work](PHASE5_USAGE.md)
-is implemented with its own pending clean-source acceptance. Enabled full-active
+passed its complete local Octave 9.4 acceptance; hosted-CI release evidence
+remains pending. Enabled full-active
 Open Gate direct structured readout exceeds the current retained-value guard;
 the [documented limits](PHASE4_USAGE.md#supported-sizes-and-allocation-checks)
 and small-fixture evidence do not establish full-frame resource performance.
 
 ## Controlled-camera experiments needed
+
+The [Phase 6 plan](PHASE6_PLAN.md) is unimplemented. Its first bounded step is
+a 256-frame dark/flat feasibility pilot with explicit output-domain,
+provenance, stability and extraction checks before fitting or calibration.
 
 | Capture | Characterizes |
 | --- | --- |

@@ -3,8 +3,9 @@
 This register separates actual defects, contract clarifications and focused
 checks from complete release acceptance. Reports identify the source state
 they inspected; a static finding is not described as an executed bypass.
-The clean acceptance record will identify the complete source that executes
-all gates after integration.
+The [retained clean local acceptance](../../evidence/phase5/local/record.json)
+identifies the integrated source that executed all gates: `f58da76`. Its
+complete Octave 9.4.0 run passed; hosted CI remains a separate pending gate.
 
 | Finding | Resolution and executed evidence |
 | --- | --- |
@@ -22,22 +23,28 @@ all gates after integration.
 | [a054](agent-reports/a054.md): public prose attributed exposure/seed history to every color bundle. | Corrected the in-memory versus copied-source history distinction and made full Open Gate rejection under Phase 5 allocation guards explicit. Historical source and acceptance claims remain unchanged. |
 | [a062](agent-reports/a062.md): the future measurement plan needed explicit EMVA General applicability and independent session replication. | [a065](agent-reports/a065.md), restored by [a073](agent-reports/a073.md), required temporal independence and stationary, spatially invariant noise before that analysis; persistent correlation requires a separately declared empirical protocol. Training/selection/held-out roles are distinct from independent session replication. The plan remains unimplemented. |
 | [a064](agent-reports/a064.md): preview counters described different populations ambiguously. | [a066](agent-reports/a066.md), restored by [a073](agent-reports/a073.md), documented disjoint invalid/unknown pixel counts and clipping counts over all display components before invalid-pixel replacement. Renderer behavior is unchanged. |
-| [a067](agent-reports/a067.md): incomplete retained geometry could acquire constructor defaults and lose coordinate identity. | [a068](agent-reports/a068.md) required the exact complete seven-field schema before canonicalization. The 19-group normalization suite passed with 64 new omission/unknown-field rejection controls before executor replacement; the author restored the exact patch afterward. Fresh aggregate execution is still required. |
+| [a067](agent-reports/a067.md): incomplete retained geometry could acquire constructor defaults and lose coordinate identity. | [a068](agent-reports/a068.md) required the exact complete seven-field schema before canonicalization. The 19-group normalization suite passed with 64 new omission/unknown-field rejection controls before executor replacement; the author restored the exact patch afterward. The complete integrated `f58da76` source then passed the fresh Octave 9.4.0 aggregate, including this suite. |
 | First complete candidate: numerical report parsing applied the artifact wire format's 63-character key limit to a 64-character diagnostic. | [a069](agent-reports/a069.md) separated bounded numerical-evidence parsing from unchanged artifact/source parsing. Ten new tests and 46 combined report tests passed after restoration. [a071](agent-reports/a071.md) also shortened the producer diagnostic to 58 characters without changing assertions or frozen group names. The first aggregate remains failed. |
 
 The combined Phase 5 Python regression after the source/report/demo fixes
 passed **201 tests** under Python **3.12.14**, with no skipped tests. This is
 focused integration evidence, not the aggregate clean-source release gate.
-The native Phase 5 inventory remains **149 groups across ten suites**; the
-runner-failure inventory remains **219 scenarios**. The updated native artifact
-group adds one targeted cleanup case; its complete execution belongs to the
-new aggregate receipt.
+The subsequent complete clean-source run at **`f58da76`** passed **527 Python
+tests** under Python **3.12.16**, **149 Phase 5 numerical groups across ten
+suites**, and **400 preserved Phase 1–4 groups** under Octave **9.4.0**. All
+**24 aggregate commands** exited zero, including **219 Phase 5 failure
+scenarios**, complete demos, independent verification and fresh-process
+repeats. The native artifact suite passed **21 groups and 305 cases**, including
+the added cleanup control. The [original aggregate receipt](../../evidence/phase5/local/acceptance.json)
+and [complete archived output record](../../evidence/phase5/local/record.json)
+retain their original source identity; these results do not imply hosted CI
+or native MATLAB execution.
 
 An unexpected executor replacement removed temporary working outputs after the
 first failed aggregate. Saved GitHub commits preserved the implementation and
 entry archive. The [recovery record](INTERRUPTION_AND_RECOVERY.md) distinguishes
-pre-reset observations, reconstructed task reports and the fresh acceptance
-evidence still required; no lost receipt was recreated or relabeled.
+pre-reset observations and reconstructed task reports from the separately
+executed, retained fresh acceptance; no lost receipt was recreated or relabeled.
 
 No review finding established a calibrated camera response, authentic RAW
 capture, measured dynamic range, or native MATLAB execution. Read the exact

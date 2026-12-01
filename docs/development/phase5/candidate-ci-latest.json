@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "scope": "read_only_hosted_workflow_status_observation",
+  "source_revision": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+  "observed_utc": "2026-12-01 20:55:03 UTC",
+  "endpoints": [
+    "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs?head_sha=f58da7608961410763f1d3dcc2f1302aba7a4968&per_page=20",
+    "https://api.github.com/repos/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/jobs"
+  ],
+  "workflows": [
+    {
+      "id": 46732193745,
+      "name": "Phase 2 dual-gain validation",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193745"
+    },
+    {
+      "id": 46732193765,
+      "name": "Phase 4 structured noise validation",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193765"
+    },
+    {
+      "id": 46732193759,
+      "name": "Phase 1 numerical validation",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193759"
+    },
+    {
+      "id": 46732193706,
+      "name": "Repository integrity",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193706"
+    },
+    {
+      "id": 46732194005,
+      "name": "Phase 3 geometry and optics validation",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732194005"
+    },
+    {
+      "id": 46732193713,
+      "name": "Phase 5 synthetic color validation",
+      "head_sha": "f58da7608961410763f1d3dcc2f1302aba7a4968",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-01T19:57:25Z",
+      "updated_at": "2026-12-01T19:57:25Z",
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713"
+    }
+  ],
+  "phase5_jobs": [
+    {
+      "id": 142946296228,
+      "name": "octave-validation",
+      "status": "queued",
+      "conclusion": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-01T19:57:25Z",
+      "completed_at": null,
+      "steps": [],
+      "html_url": "https://github.com/baabi-boo/ALEV4-Sensor-Emulator/actions/runs/46732193713/job/142946296228"
+    }
+  ],
+  "ci_pass_observed": false,
+  "ci_artifact_downloaded_by_this_observation": false,
+  "queue_cause": "Not supplied by these responses; no cause inferred.",
+  "source_identity_note": "This observation is for the implementation candidate, not any later documentation/evidence commit."
+}
